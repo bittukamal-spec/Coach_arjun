@@ -48,7 +48,7 @@ test('sign-in is in the header menu (no separate header button)', () => {
 });
 
 test('the five icon tags avoid claims we cannot back', () => {
-  assert.deepEqual(site.tags.map(t => t.label), ['Science backed', 'Any sport', '2-minute reps', 'Private to you', 'English & Hinglish']);
+  assert.deepEqual(site.tags.map(t => t.label), ['Science backed', 'Any sport', 'Quick reps', 'Private to you', 'English & Hinglish']);
   assert.doesNotMatch(siteText, /made by sport psych|reviewed by a sport psych|used by .*athletes/i);
 });
 
@@ -94,7 +94,7 @@ test('Sound familiar? cards: five real moments, each with a title, a Hinglish qu
 
 test('Made in India tiles are plain facts (no user counts or ratings)', () => {
   assert.match(landing, /data-testid="site-made-in-india"/);
-  assert.deepEqual(site.madeTiles.map(x => x.big), ['India', '24/7', '2 min', 'Hinglish']);
+  assert.deepEqual(site.madeTiles.map(x => x.big), ['India', '24/7', 'Quick', 'Hinglish']);
   assert.doesNotMatch(JSON.stringify(site.madeTiles), /\d+\s*\+|athletes use|users|rated/i);
 });
 
@@ -107,6 +107,10 @@ test('every Start free button says no card is needed', () => {
 
 test('words are sport-neutral — no single-sport jargon', () => {
   assert.doesNotMatch(siteText, /\b(over|bat|batting|wicket|innings|bowl(?:er|ing)?)\b/i);
+});
+
+test('no time claims anywhere on the website (founder, Nov 2026)', () => {
+  assert.doesNotMatch(siteText, /\d+\s*-?\s*min(ute)?s?\b/i);
 });
 
 test('no audio, fake social proof or invented results', () => {
