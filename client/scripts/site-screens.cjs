@@ -138,6 +138,9 @@ async function main() {
   await shot('practice', '/my-practice', 'simran');
   await shot('tools', '/tools', 'rohan');
   await shot('train', '/train', 'meera');
+  // Final "Ready to play your best?" phone: the Mind Challenge start screen
+  // (a challenge is due, so the intro shows), shown nowhere else on the site.
+  await shot('challenge', '/mind-challenge', 'aarav', { '/api/mind-challenge': { latest: null, previous: null, nextAt: null, canTake: true } });
   await browser.close();
 }
 main().catch(e => { console.error(e); process.exit(1); });

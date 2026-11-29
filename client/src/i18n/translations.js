@@ -566,7 +566,7 @@ export const translations = {
         { q: 'Can I cancel?', a: 'Yes, any time from your account. You keep Premium until the end of the period you paid for. See our Refund policy for refunds.' },
       ],
       finalTitle: 'Ready to play your best?',
-      finalPhotoAlt: 'The Arjun app on a phone, showing a chat with Arjun',
+      finalPhotoAlt: 'The Arjun app on a phone, showing the Mind Challenge: How strong is your mind game?',
       footerPrivacy: 'Privacy',
       footerTerms: 'Terms',
       footerRefund: 'Refund',

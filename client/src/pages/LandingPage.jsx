@@ -20,6 +20,7 @@ const SCREENS = {
   practice: { src: '/site-screens/practice.jpg', bg: '#EFF3FF' },
   tools:    { src: '/site-screens/tools.jpg',    bg: '#EFF3FF' },
   train:    { src: '/site-screens/train.jpg',    bg: '#EFF3FF' },
+  challenge: { src: '/site-screens/challenge.jpg', bg: '#101533' },
 };
 
 // ─── Public website (Playbook redesign, Nov 2026) ─────────────────────────────
@@ -272,6 +273,24 @@ function LandingPage() {
           </div>
         </section>
 
+        {/* ── Is AI coaching safe? ──────────────────────────────────────── */}
+        <section className="relative overflow-hidden bg-[#DDF7EE] py-10 text-inkblock lg:py-16">
+          <SceneBackdrop scene="court" height="h-[340px] lg:h-[420px]" position="40% 50%" fadeVia="via-[#DDF7EE]/70" fadeTo="to-[#DDF7EE]" className="[&_.scene-photo]:!opacity-70" />
+          <div className="relative mx-auto flex max-w-3xl flex-col items-center px-5 text-center">
+            <Teer pose="notes" height={168} motion="float" className="drop-shadow-[0_12px_18px_rgba(16,21,51,0.15)]" />
+            <h2 className={`mt-3 ${H2}`}>{t.safeTitle}</h2>
+            <p className="mt-2 text-[15px] leading-relaxed text-[#4A5273]">{t.safeSub}</p>
+            <ul className="mt-5 w-full space-y-2.5 text-left">
+              {t.safePoints.map(p => (
+                <li key={p.title} className="flex items-start gap-3 rounded-[18px] border border-white bg-white/80 px-4 py-3.5 backdrop-blur-md">
+                  <CheckDot className="mt-px h-[22px] w-[22px] shrink-0" tone="mint" />
+                  <span className="flex flex-col gap-0.5"><span className="text-[16px] font-bold leading-snug">{p.title}</span><span className="text-[14px] leading-snug text-[#4A5273]">{p.text}</span></span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
         {/* ── Who built Arjun: the founder, real photo + real credentials ── */}
         <section className="bg-dark-400 py-10 lg:py-16" data-testid="site-founder">
           <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 px-5 text-center lg:flex-row lg:items-start lg:gap-10 lg:text-left">
@@ -297,26 +316,8 @@ function LandingPage() {
           </div>
         </section>
 
-        {/* ── Is AI coaching safe? ──────────────────────────────────────── */}
-        <section className="relative overflow-hidden bg-[#DDF7EE] py-10 text-inkblock lg:py-16">
-          <SceneBackdrop scene="court" height="h-[340px] lg:h-[420px]" position="40% 50%" fadeVia="via-[#DDF7EE]/70" fadeTo="to-[#DDF7EE]" className="[&_.scene-photo]:!opacity-70" />
-          <div className="relative mx-auto flex max-w-3xl flex-col items-center px-5 text-center">
-            <Teer pose="notes" height={168} motion="float" className="drop-shadow-[0_12px_18px_rgba(16,21,51,0.15)]" />
-            <h2 className={`mt-3 ${H2}`}>{t.safeTitle}</h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-[#4A5273]">{t.safeSub}</p>
-            <ul className="mt-5 w-full space-y-2.5 text-left">
-              {t.safePoints.map(p => (
-                <li key={p.title} className="flex items-start gap-3 rounded-[18px] border border-white bg-white/80 px-4 py-3.5 backdrop-blur-md">
-                  <CheckDot className="mt-px h-[22px] w-[22px] shrink-0" tone="mint" />
-                  <span className="flex flex-col gap-0.5"><span className="text-[16px] font-bold leading-snug">{p.title}</span><span className="text-[14px] leading-snug text-[#4A5273]">{p.text}</span></span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        {/* ── Start for free (its own section, no price) — same mint as the safety band, split by a line ── */}
-        <section className="relative overflow-hidden bg-[#DDF7EE] pb-12 pt-4 text-inkblock lg:pb-16">
+        {/* ── Start for free (its own section, no price) — mint like the safety band; the founder section sits between them ── */}
+        <section className="relative overflow-hidden bg-[#DDF7EE] pb-12 pt-10 text-inkblock lg:pb-16 lg:pt-16">
           <span className="absolute -bottom-12 -left-8 h-[120px] w-[120px] rounded-full bg-mint" aria-hidden="true" />
           <div className="relative mx-auto flex max-w-md flex-col items-center gap-4 px-5 text-center" data-testid="site-free-section">
             <span className="flex h-14 w-14 items-center justify-center" aria-hidden="true"><ArjunLogo size={56} /></span>
@@ -373,7 +374,7 @@ function LandingPage() {
         <section className="bg-sun pb-8 pt-10 text-inkblock">
           <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 px-5 text-center lg:flex-row lg:text-left">
             <div role="img" aria-label={t.finalPhotoAlt} className="flex justify-center lg:shrink-0" data-testid="final-phone">
-              <PhoneFrame maxWidth={200} share={0.5}><RealScreen {...SCREENS.coach} /></PhoneFrame>
+              <PhoneFrame maxWidth={200} share={0.5}><RealScreen {...SCREENS.challenge} /></PhoneFrame>
             </div>
             <div className="flex w-full flex-col gap-3 lg:pl-6">
               <h2 className="text-[26px] leading-tight font-extrabold">{t.finalTitle}</h2>
