@@ -636,10 +636,10 @@ describe('Mind Journal AI-access popover', () => {
     expect(screen.queryByTestId('mj-ai-access-popover')).toBeNull();
 
     const panel = await openPopover();
-    expect(within(panel).getByText('Use reflections to personalise coaching')).toBeTruthy();
+    expect(within(panel).getByText('Use reflections to personalize coaching')).toBeTruthy();
     expect(within(panel).getByText('Arjun can use your 10 most recent reflections to give more relevant coaching. You can turn this off anytime.')).toBeTruthy();
     expect(within(panel).getByText('Share recent reflections')).toBeTruthy();
-    expect(within(panel).getByText('Only used to personalise your coaching — never to score you.')).toBeTruthy();
+    expect(within(panel).getByText('Only used to personalize your coaching — never to score you.')).toBeTruthy();
     // Still on Mind Journal — an anchored popover, not navigation.
     expect(screen.getByTestId('pathname').textContent).toBe('/mind-journal');
     expect(screen.getByTestId('mj-recent-section')).toBeTruthy();

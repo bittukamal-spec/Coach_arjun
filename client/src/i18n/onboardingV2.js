@@ -62,7 +62,7 @@ export const onboardingV2En = {
   },
   stages: { about: 'About you', performance: 'Your performance', goals: 'Your world' },
   screens: {
-    sport: { title: 'What sport do you play?', subtitle: 'Pick your main sport so Arjun can personalise your coaching.' },
+    sport: { title: 'What sport do you play?', subtitle: 'Pick your main sport so Arjun can personalize your coaching.' },
     sportRole: { title: 'What sport do you play?', subtitle: 'Pick your sport, then your role.', uses: 'speak your sport — examples, plans and drawings.' },
     level: { title: 'Level', subtitle: 'Pick one', uses: 'pitch the coaching right — simple when you’re starting, sharper at state and national level.' },
     firstSignal: { title: 'When it happens, what do you notice first?', subtitle: 'Go with your gut.', uses: 'pick your first tool — body → Pressure Reset, thoughts → Self-Talk Cards and cue words, feelings → Mind Journal.' },
@@ -249,10 +249,10 @@ export const onboardingV2En = {
   },
   customRecovery: RECOVERY_EN,
   firstSignal: { body: 'My body — tight shoulders, fast heartbeat, heavy legs', thoughts: 'My thoughts — “don’t mess up”, replaying the mistake', feelings: 'My feelings — angry, scared, frustrated', notSure: 'Not sure yet' },
-  whatHelps: { music: 'Music', slowBreathing: 'Slow breathing', talking: 'Talking to someone', routine: 'A set routine', praying: 'Praying', visualising: 'Visualising', beingAlone: 'Being alone', nothingYet: 'Nothing yet' },
+  whatHelps: { music: 'Music', slowBreathing: 'Slow breathing', talking: 'Talking to someone', routine: 'A set routine', praying: 'Praying', visualising: 'Visualizing', beingAlone: 'Being alone', nothingYet: 'Nothing yet' },
   trainingTime: { morning: 'Morning', afternoon: 'Afternoon', evening: 'Evening', varies: 'It varies' },
   contextualPressures: {
-    ownExpectations: 'My own expectations', coachBehaviour: 'Coach feedback or behaviour', familyExpectations: 'Family expectations',
+    ownExpectations: 'My own expectations', coachBehaviour: 'Coach feedback or behavior', familyExpectations: 'Family expectations',
     comparison: 'Comparison with other athletes', selectionPressure: 'Selection pressure', schoolWork: 'School, exams or work',
     moneyTravel: 'Money, travel or facilities', injuryCondition: 'Injury or physical condition', socialMedia: 'Social media or public judgment',
     nothingOutside: 'Nothing outside the performance itself', different: 'Something else',

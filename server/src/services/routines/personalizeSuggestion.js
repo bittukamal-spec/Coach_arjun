@@ -121,7 +121,7 @@ function buildUserPrompt({ input, window, room, ruleKinds, context, language }) 
   if (c.profile) {
     const p = c.profile;
     if (p.whatMatters) about.push(`- What matters to them: ${clip(p.whatMatters)}`);
-    if (p.possiblePattern) about.push(`- A pattern they recognised (tentative): ${clip(p.possiblePattern)}`);
+    if (p.possiblePattern) about.push(`- A pattern they recognized (tentative): ${clip(p.possiblePattern)}`);
     if (p.whatHelps) about.push(`- What already helps them: ${clip(p.whatHelps)}`);
   }
   for (const m of (c.memories || []).slice(0, MAX_MEMORIES)) {

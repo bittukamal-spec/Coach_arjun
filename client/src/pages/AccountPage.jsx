@@ -630,7 +630,7 @@ function AccountPage({ view = 'main' }) {
                 className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 bg-dark-700 border border-dark-500 hover:bg-dark-600 text-ink font-semibold rounded-xl transition-all disabled:opacity-50"
               >
                 {cancelLoading
-                  ? (hi ? 'रद्द हो रहा है…' : 'Cancelling…')
+                  ? (hi ? 'रद्द हो रहा है…' : 'Canceling…')
                   : (hi ? 'हाँ, रद्द करें' : 'Yes, Cancel')}
               </button>
             </div>

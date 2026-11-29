@@ -76,11 +76,11 @@ const CHAPTER_NOTES = {
   confidence: { name: 'Confidence', skill: 'replacing a pressure thought with their own Focus Card words', practise: 'building a Focus Card' },
   routine: { name: 'Same every time', skill: 'a short routine before and between moments', practise: 'building a Ritual routine' },
   bounce: { name: 'Bounce back', skill: 'the 5-second reset after a mistake', practise: 'a Quick Rep reset' },
-  picture: { name: 'Picture it', skill: 'seeing the next performance going well (visualisation)', practise: 'a visualisation' },
+  picture: { name: 'Picture it', skill: 'seeing the next performance going well (visualization)', practise: 'a visualization' },
 };
 const STEP_NOTES = {
   learn: 'read the 2-minute lesson',
-  practise: 'practise it once in the app',
+  practise: 'practice it once in the app',
   play: 'use it in a real match or training',
   reflect: 'write a short Mind Journal reflection on how it went',
 };

@@ -35,7 +35,7 @@ test('Coach note: chapter + next step, the match tomorrow, and nothing when ther
   const note = buildPathCoachSection({ path, match: { nextDay: '2026-11-23' } }, today);
   assert.match(note, /Path and next match \(internal\)/);
   assert.match(note, /Bounce back/);
-  assert.match(note, /practise it once in the app/);
+  assert.match(note, /practice it once in the app/);
   assert.match(note, /only when it fits/);
   assert.match(note, /TOMORROW/);
   assert.match(note, /no "must win" talk/);

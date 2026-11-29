@@ -136,7 +136,7 @@ async function generateSessionSummary(sessionId, userId) {
     const r = await anthropic.messages.create({
       model: process.env.ANTHROPIC_MODEL || 'claude-haiku-4-5-20251001',
       max_tokens: 150,
-      system: 'You are Arjun, a mental performance coach. Summarise this coaching session in 2-3 sentences. Write in second person ("You talked about...", "You worked on..."). Be specific about what was discussed and any insight or action that came up. Do not use bullet points. Keep it warm and concrete. Output only the summary text.',
+      system: 'You are Arjun, a mental performance coach. Summarize this coaching session in 2-3 sentences. Write in second person ("You talked about...", "You worked on..."). Be specific about what was discussed and any insight or action that came up. Do not use bullet points. Keep it warm and concrete. Output only the summary text.',
       messages: [{ role: 'user', content: transcript }],
     });
     return r.content[0].text;

@@ -24,7 +24,7 @@ function TermsPage() {
 
         <div className="mb-8 rounded-[18px] bg-[#FFE6E0] px-4 py-3.5 text-inkblock">
           <p className="mb-1 text-[14px] font-semibold">Important — read this first</p>
-          <p className="text-[14px] leading-relaxed text-[#3B1108]">Arjun is a <strong className="text-inkblock">mental performance coaching tool for athletes</strong>. It is <strong className="text-inkblock">not</strong> a medical service, therapy, counselling, or a substitute for professional mental health care. If you are experiencing a mental health crisis, please contact a qualified professional or a crisis helpline.</p>
+          <p className="text-[14px] leading-relaxed text-[#3B1108]">Arjun is a <strong className="text-inkblock">mental performance coaching tool for athletes</strong>. It is <strong className="text-inkblock">not</strong> a medical service, therapy, counseling, or a substitute for professional mental health care. If you are experiencing a mental health crisis, please contact a qualified professional or a crisis helpline.</p>
         </div>
 
         <LegalSection title="1. Acceptance of terms">
@@ -48,7 +48,7 @@ function TermsPage() {
           <p>Athletes aged <strong className="text-ink">13–17</strong> require verified parent/guardian consent before they can use Arjun's protected AI coaching features. See <button onClick={() => navigate('/privacy')} className="text-brand-400 hover:text-brand-700 underline underline-offset-2">Section 8 (Minors)</button> of our Privacy Policy for how this works.</p>
           <p>Certain messages — for example ones describing distress, self-harm, or safety concerns — may trigger a safety guidance message with helpline and support contacts (see Section 9 below). This is automated pattern-based guidance, not a monitored or professionally reviewed crisis service, and it is <strong className="text-ink">not</strong> continuously monitored by a person. Do not assume a human is reading every message or that a guardian will automatically be contacted.</p>
           <p>If you or someone you know is in immediate danger, <strong className="text-ink">contact a trusted adult or emergency services directly</strong> — do not rely on Arjun for emergencies.</p>
-          <p>Arjun does not use advertising or behavioural tracking for any user, including minors — see our <button onClick={() => navigate('/privacy')} className="text-brand-400 hover:text-brand-700 underline underline-offset-2">Privacy Policy</button> for details. Athletes and guardians can request account and data deletion at any time from Settings → Account → Delete Account, or by contacting us — see Section 5 (Your account) and our Privacy Policy for how deletion works.</p>
+          <p>Arjun does not use advertising or behavioral tracking for any user, including minors — see our <button onClick={() => navigate('/privacy')} className="text-brand-400 hover:text-brand-700 underline underline-offset-2">Privacy Policy</button> for details. Athletes and guardians can request account and data deletion at any time from Settings → Account → Delete Account, or by contacting us — see Section 5 (Your account) and our Privacy Policy for how deletion works.</p>
         </LegalSection>
 
         <LegalSection title="4. Eligibility">

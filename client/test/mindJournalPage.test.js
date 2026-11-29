@@ -826,7 +826,7 @@ test('AI access: the popover renders the frozen copy through translations, in bo
       assert.ok(value.length > 0);
     }
   }
-  assert.equal(translations.en.mindJournal.aiAccess.heading, 'Use reflections to personalise coaching');
+  assert.equal(translations.en.mindJournal.aiAccess.heading, 'Use reflections to personalize coaching');
   assert.equal(
     translations.en.mindJournal.aiAccess.body,
     'Arjun can use your 10 most recent reflections to give more relevant coaching. You can turn this off anytime.'

@@ -53,7 +53,7 @@ function buildInsightPrompt(data, user, prevChanges, recentCheckIns) {
   // Experience + level
   const levelNote = user.experienceLevel ? `\nLevel: ${user.experienceLevel}.` : '';
 
-  return `You are Arjun, a mental performance coach for Indian athletes. Write a personalised post-event review.
+  return `You are Arjun, a mental performance coach for Indian athletes. Write a personalized post-event review.
 
 Athlete: ${name}. Sport: ${sport}.${levelNote} Language: ${lang}.
 Event: ${eventType || 'session'}. Result: ${resultType || 'unspecified'}.

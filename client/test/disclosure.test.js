@@ -123,7 +123,7 @@ test('TermsPage: covers the required accurate points without overclaiming', () =
   assert.match(termsPageSrc, /helpline and support contacts/);
   assert.match(termsPageSrc, /not.*continuously monitored/);
   assert.match(termsPageSrc, /contact a trusted adult or emergency services directly/);
-  assert.match(termsPageSrc, /does not use advertising or behavioural tracking/);
+  assert.match(termsPageSrc, /does not use advertising or behavioral tracking/);
   assert.match(termsPageSrc, /request account and data deletion/);
 });
 

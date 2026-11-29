@@ -25,7 +25,7 @@ const prisma = new PrismaClient();
 
 const FALLBACKS = {
   nerves: {
-    en: "You've taken the first and most important step — recognising that your mind is as trainable as your body. Pre-match nerves affect even the best athletes in the world, and the difference between those who freeze and those who fly is a system, not a talent. Over the coming sessions, Arjun will help you build that system — breath by breath, routine by routine. Your mental game starts right here.",
+    en: "You've taken the first and most important step — recognizing that your mind is as trainable as your body. Pre-match nerves affect even the best athletes in the world, and the difference between those who freeze and those who fly is a system, not a talent. Over the coming sessions, Arjun will help you build that system — breath by breath, routine by routine. Your mental game starts right here.",
     hi: "आपने पहला और सबसे जरूरी कदम उठाया है — यह स्वीकार करना कि आपका दिमाग भी उतना ही प्रशिक्षित हो सकता है जितना आपका शरीर। मैच से पहले नर्वसनेस दुनिया के सर्वश्रेष्ठ एथलीटों को भी होती है। अर्जुन आपकी मदद करेगा एक मजबूत प्री-मैच रूटीन बनाने में — सांस दर सांस, कदम दर कदम।",
   },
   failure: {
@@ -37,7 +37,7 @@ const FALLBACKS = {
     hi: "खेल में एक पल की बेध्यानी कई अच्छे मिनटों को बर्बाद कर सकती है। लेकिन फोकस एक तोहफा नहीं — यह एक कौशल है जो अभ्यास से आता है। अर्जुन आपको वे खास तकनीकें देगा जिससे आप जल्दी अपने ज़ोन में पहुंचें और देर तक टिकें।",
   },
   family_pressure: {
-    en: "Playing with the weight of others' expectations is one of the hardest mental challenges in sport — especially in India, where family sacrifice and athletic ambition are deeply intertwined. You're not alone in this, and there's a way to honour those relationships while protecting your performance headspace. Arjun will help you find that balance.",
+    en: "Playing with the weight of others' expectations is one of the hardest mental challenges in sport — especially in India, where family sacrifice and athletic ambition are deeply intertwined. You're not alone in this, and there's a way to honor those relationships while protecting your performance headspace. Arjun will help you find that balance.",
     hi: "दूसरों की उम्मीदों के बोझ के साथ खेलना खेल की सबसे कठिन मानसिक चुनौतियों में से एक है। आप इसमें अकेले नहीं हैं, और ऐसा रास्ता है जिससे आप रिश्तों का सम्मान भी कर सकते हैं और अपने खेल पर भी ध्यान दे सकते हैं। अर्जुन आपको वो संतुलन खोजने में मदद करेगा।",
   },
   injury: {
