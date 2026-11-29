@@ -63,3 +63,9 @@ test('Coach prompt: one main question per reply, choices allowed, value first, a
   assert.match(prompt, /Did I ask at most one main question/);
   assert.match(prompt, /## Crisis detection and emotional safety/);
 });
+
+test('English Coach prompt asks for American spelling (founder, Nov 2026)', () => {
+  const prompt = buildSystemPrompt({ name: 'A', sport: 'Cricket', language: 'en' }, [], [], null, {});
+  assert.match(prompt, /Use American spelling in English words \(practice, color, behavior, personalize, center\), never British spelling/);
+  assert.match(prompt, /## Crisis detection and emotional safety/);
+});
