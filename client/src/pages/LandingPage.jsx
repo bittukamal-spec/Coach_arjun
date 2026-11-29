@@ -19,6 +19,7 @@ const SCREENS = {
   focus:    { src: '/site-screens/focus.jpg',    bg: '#FFBBAE' },
   practice: { src: '/site-screens/practice.jpg', bg: '#EFF3FF' },
   tools:    { src: '/site-screens/tools.jpg',    bg: '#EFF3FF' },
+  train:    { src: '/site-screens/train.jpg',    bg: '#EFF3FF' },
 };
 
 // ─── Public website (Playbook redesign, Nov 2026) ─────────────────────────────
@@ -219,11 +220,12 @@ function LandingPage() {
           <ol className="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 lg:mx-auto lg:max-w-5xl lg:justify-between lg:overflow-visible" aria-label={t.howTitle}>
             {[
               { key: 'chat', el: <RealScreen {...SCREENS.coach} />, label: s.talk.label },
+              { key: 'plan', el: <RealScreen {...SCREENS.train} />, label: s.plan.label },
               { key: 'card', el: <RealScreen {...SCREENS.focus} />, label: s.card.label },
               { key: 'results', el: <RealScreen {...SCREENS.practice} />, label: s.results.label },
             ].map((step, i) => (
               <li key={step.key} className="flex shrink-0 snap-center flex-col items-center gap-3">
-                <div aria-hidden="true"><PhoneFrame maxWidth={236} share={0.6}>{step.el}</PhoneFrame></div>
+                <div aria-hidden="true"><PhoneFrame maxWidth={220} share={0.6}>{step.el}</PhoneFrame></div>
                 <p className="flex items-center gap-2 text-[17px] font-semibold">
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-500 text-[13px] font-bold text-white" aria-hidden="true">{i + 1}</span>
                   {step.label}
