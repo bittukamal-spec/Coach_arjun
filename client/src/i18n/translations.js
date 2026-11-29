@@ -480,7 +480,7 @@ export const translations = {
       tags: [
         { key: 'science', label: 'Science backed' },
         { key: 'sport', label: 'Any sport' },
-        { key: 'reps', label: '2-minute reps' },
+        { key: 'reps', label: 'Quick reps' },
         { key: 'private', label: 'Private to you' },
         { key: 'lang', label: 'English & Hinglish' },
       ],
@@ -500,10 +500,10 @@ export const translations = {
             { from: 'you', text: 'Nervous. My hands shake at the start.' },
             { from: 'arjun', text: "That's normal. Let's calm your body first. Try this:" },
           ],
-          cardTag: 'Practice from Arjun', cardTitle: 'Breathing reset · 2 min', cardCta: 'Start',
+          cardTag: 'Practice from Arjun', cardTitle: 'Breathing reset', cardCta: 'Start',
         },
         plan: { label: 'Follow your training plan' },
-        card: { label: 'Practise in 2 minutes', tag: 'Your focus card', title: 'After a mistake', cue: 'Next play', steps: ['Breathe out slowly', 'Say your cue word', 'Focus on the next play'], done: 'Practised 3 times' },
+        card: { label: 'Practise the skill', tag: 'Your focus card', title: 'After a mistake', cue: 'Next play', steps: ['Breathe out slowly', 'Say your cue word', 'Focus on the next play'], done: 'Practised 3 times' },
         results: { label: 'See what works', title: 'My practice', week: 'This week',
           items: [
             { name: 'Breathing', when: 'Before the match', status: 'It helped', strong: true, tone: 'mint' },
@@ -511,7 +511,7 @@ export const translations = {
             { name: 'Routine', when: 'Warm-up', status: 'A little', tone: 'sky' },
           ],
           helpedLabel: 'Helped in play', helpedOf: 'of 4 practices' },
-        breathe: { label: 'Practise in 2 minutes', round: 'Round 2 of 4', action: 'Breathe out', count: '4', hint: 'Slow and long, through your mouth' },
+        breathe: { label: 'Practise the skill', round: 'Round 2 of 4', action: 'Breathe out', count: '4', hint: 'Slow and long, through your mouth' },
         week: { label: 'See what works', day: 'Sunday evening', greeting: 'Hi Rohan', title: 'This week',
           practicesLabel: 'Practices', journalLabel: 'Journal', helped: 'Helped', helpedValue: '3 of 4',
           fromArjun: 'From Arjun', practice: 'Breathing reset', practiceSub: 'Before the start of your match', start: 'Start practice',
@@ -521,9 +521,9 @@ export const translations = {
       // quotes show Arjun gets how Indian athletes talk). Founder, Nov 2026.
       // Founder, Nov 2026: this section is now "Why Arjun" (the old tick table is gone).
       whyTitle: 'Why Arjun',
-      whySub: 'Built on sport psychology principles, by a sport psychology consultant, for Indian athletes. Real moments, real mental skills, and a plan you can use in your next match.',
+      whySub: 'Built on sport psychology principles, for Indian athletes. Real moments, real mental skills, and a plan you can use in your next match.',
       familiar: [
-        { key: 'nerves', title: 'Match nerves', quote: '“Match se pehle haath kaanp rahe hain.”', text: 'Calm your body before the start with a 2-minute breathing reset.', tags: ['Pre-match nerves', "Can't sleep", 'Shaky start'] },
+        { key: 'nerves', title: 'Match nerves', quote: '“Match se pehle haath kaanp rahe hain.”', text: 'Calm your body before the start with a breathing reset.', tags: ['Pre-match nerves', "Can't sleep", 'Shaky start'] },
         { key: 'mistake', title: 'After a mistake', quote: '“Ek galti ke baad dimaag wahi atak jaata hai.”', text: 'A quick reset so one error doesn’t turn into three.', tags: ['Bounce back', 'Next play', 'Self-talk'] },
         { key: 'selection', title: 'Selection pressure', quote: '“Trials kal hai, sab kuch isi pe hai.”', text: 'Stay on your process when one day feels like everything.', tags: ['Trials', 'Selection', 'Big matches'] },
         { key: 'family', title: 'Family & coach', quote: '“Papa har match dekhte hain. Galti nahi honi chahiye.”', text: 'Play for yourself, not for the voices in your head.', tags: ['Family hopes', 'Coach feedback', 'Comparison'] },
@@ -535,7 +535,7 @@ export const translations = {
       madeTiles: [
         { key: 'india', big: 'India', label: 'Built here', text: 'For every sport, from cricket to kabaddi' },
         { key: 'anytime', big: '24/7', label: 'Any time', text: 'Before training, after a match, late at night' },
-        { key: 'quick', big: '2 min', label: 'Quick practices', text: 'Fit them in before you play' },
+        { key: 'quick', big: 'Quick', label: 'Practices', text: 'Fit them in before you play' },
         { key: 'lang', big: 'Hinglish', label: 'Talk your way', text: 'Arjun replies the way you write' },
       ],
       noCard: 'No card needed. Free to start.',
