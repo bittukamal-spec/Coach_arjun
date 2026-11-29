@@ -19,3 +19,10 @@ target size, e.g. a headless-browser screenshot with a transparent background):
 
 The founder dashboard has its own copy: founder-dashboard/public/teer-mark.svg.
 Colours: blue #1B4DFF, shade #1238C9, sun #FFC629, ink #101533, iris #6B3A1E.
+
+Nov 2026: the manifest and index.html now point at copies with new names
+(teer-icon-192.png, teer-icon-512.png, teer-icon-maskable-512.png,
+teer-apple-touch-180.png) so phones that installed the app with the old logo
+see a changed manifest and refresh their home-screen icon. Keep the pwa-icon-*
+and apple-touch-icon-180 files: founder emails link to pwa-icon-192.png.
+Regenerate both names together.

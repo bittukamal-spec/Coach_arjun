@@ -320,6 +320,16 @@ test('the app opens on the launch screen: logo, name, the line and loading dots 
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html, /class="arjun-splash"/);
   assert.match(html, /Train your mind like a pro/);
+  assert.match(html, /class="arjun-splash__dots"/);
+});
+
+test('the installed app holds the launch screen briefly on open, even when already signed in', () => {
+  const app = src('App.jsx');
+  assert.match(app, /const launchHold = useLaunchHold\(\);/);
+  assert.match(app, /if \(loading \|\| launchHold\) \{/);
+  const hook = src('hooks/useLaunchHold.js');
+  assert.match(hook, /display-mode: standalone/);
+  assert.match(hook, /sessionStorage/);
 });
 
 test('Home and Train have no logo bar: the account button sits beside the page title', () => {

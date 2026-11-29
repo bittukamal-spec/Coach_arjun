@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Menu, X, ChevronDown, FlaskConical, Globe, Timer, Lock, MessageCircle, Check } from 'lucide-react';
+import { ArrowRight, Menu, X, ChevronDown, FlaskConical, Globe, Timer, Lock, MessageCircle, Check, HeartPulse, RotateCcw, ClipboardList, Users, Crosshair, MapPin, Clock } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { translations } from '../i18n/translations';
 import { ArjunLogo } from '../components/ArjunLogo';
@@ -37,7 +37,21 @@ const BODY = 'text-[15px] leading-relaxed text-slt';
 const H2 = 'text-[26px] leading-tight font-extrabold tracking-[-0.02em] lg:text-[34px]';
 const TAG_ICONS = { science: FlaskConical, sport: Globe, reps: Timer, private: Lock, lang: MessageCircle };
 const TAG_TONES = { science: 'bg-sky', sport: 'bg-mint', reps: 'bg-sun', private: 'bg-blush', lang: 'bg-coral' };
-const HELP_TONES = ['bg-[#FFE08A]', 'bg-[#FFC2B5]', 'bg-[#C9F3E5]', 'bg-[#DCE5FF]', 'bg-[#FFD6EF]'];
+// "Sound familiar?" cards: one flat colour block each (Playbook blocks).
+const FAMILIAR = {
+  nerves:    { Icon: HeartPulse,    tone: 'bg-mint' },
+  mistake:   { Icon: RotateCcw,     tone: 'bg-coral' },
+  selection: { Icon: ClipboardList, tone: 'bg-sun' },
+  family:    { Icon: Users,         tone: 'bg-sky' },
+  focus:     { Icon: Crosshair,     tone: 'bg-blush' },
+};
+// "Made in India" tiles: soft tints of the same blocks.
+const MADE = {
+  india:   { Icon: MapPin,        tone: 'bg-[#DCE5FF]' },
+  anytime: { Icon: Clock,         tone: 'bg-[#C9F3E5]' },
+  quick:   { Icon: Timer,         tone: 'bg-[#FFE08A]' },
+  lang:    { Icon: MessageCircle, tone: 'bg-[#FFD6EF]' },
+};
 const ROTATE_MS = 4500;
 
 function prefersReducedMotion() {
@@ -159,6 +173,7 @@ function LandingPage() {
               {t.startFree}
               <ArrowRight size={18} strokeWidth={2.6} aria-hidden="true" />
             </button>
+            <p className="mt-2 hidden text-[14px] text-slt lg:block" data-testid="site-no-card">{t.noCard}</p>
           </div>
 
           <div className="mt-6 flex flex-col items-center lg:mt-0">
@@ -200,6 +215,7 @@ function LandingPage() {
             {t.startFree}
             <ArrowRight size={18} strokeWidth={2.6} aria-hidden="true" />
           </button>
+          <p className="mt-2 text-[14px] text-slt lg:hidden" data-testid="site-no-card">{t.noCard}</p>
 
           <ul className="mt-6 grid w-full grid-cols-5 gap-1 lg:col-span-2 lg:mx-auto lg:mt-10 lg:max-w-2xl" aria-label={t.tagsLabel}>
             {t.tags.map(tag => {
@@ -237,12 +253,51 @@ function LandingPage() {
               </li>
             ))}
           </ol>
+        </section>
+
+        {/* ── Sound familiar? Real moments, in the athlete's own words ──── */}
+        <section className="py-10 lg:py-16" data-testid="site-familiar">
           <div className="mx-auto max-w-5xl px-5">
-            <p className={`mt-6 mb-2 ${BODY}`}>{t.helpsLabel}</p>
-            <ul className="flex flex-wrap gap-2">
-              {t.helps.map((h, i) => (
-                <li key={h} className={`rounded-full px-3 py-2 text-[15px] text-inkblock ${HELP_TONES[i % HELP_TONES.length]}`}>{h}</li>
-              ))}
+            <h2 className={H2}>{t.familiarTitle}</h2>
+            <p className={`mt-2 ${BODY}`}>{t.familiarSub}</p>
+          </div>
+          <ul className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 lg:mx-auto lg:grid lg:max-w-5xl lg:grid-cols-3 lg:overflow-visible" aria-label={t.familiarTitle}>
+            {t.familiar.map(card => {
+              const { Icon, tone } = FAMILIAR[card.key];
+              return (
+                <li key={card.key} className={`flex w-[80%] max-w-[320px] shrink-0 snap-center flex-col rounded-[24px] p-5 text-inkblock lg:w-auto lg:max-w-none ${tone}`}>
+                  <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/70" aria-hidden="true"><Icon size={24} strokeWidth={2.2} /></span>
+                  <h3 className="mt-4 text-[20px] font-extrabold leading-tight">{card.title}</h3>
+                  <p className="mt-2 text-[16px] font-semibold italic leading-snug">{card.quote}</p>
+                  <p className="mt-2 text-[15px] leading-snug text-inkblock/80">{card.text}</p>
+                  <ul className="mt-4 flex flex-wrap gap-1.5">
+                    {card.tags.map(tag => (
+                      <li key={tag} className="rounded-full bg-white/60 px-3 py-1.5 text-[13px] font-semibold">{tag}</li>
+                    ))}
+                  </ul>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        {/* ── Made in India, for Indian athletes: four fact tiles ──────────── */}
+        <section className="bg-dark-400 py-10 lg:py-16" data-testid="site-made-in-india">
+          <div className="mx-auto max-w-5xl px-5">
+            <h2 className={`text-center ${H2}`}>{t.madeTitle}</h2>
+            <p className={`mt-2 text-center ${BODY}`}>{t.madeSub}</p>
+            <ul className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+              {t.madeTiles.map(tile => {
+                const { Icon, tone } = MADE[tile.key];
+                return (
+                  <li key={tile.key} className={`flex flex-col items-center rounded-[22px] px-3 py-5 text-center text-inkblock ${tone}`}>
+                    <Icon size={24} strokeWidth={2.2} aria-hidden="true" />
+                    <p className="mt-2 text-[26px] font-extrabold leading-none tracking-[-0.02em]">{tile.big}</p>
+                    <p className="mt-1.5 text-[15px] font-bold">{tile.label}</p>
+                    <p className="mt-1 text-[13px] leading-snug text-inkblock/75">{tile.text}</p>
+                  </li>
+                );
+              })}
             </ul>
           </div>
         </section>
@@ -351,6 +406,7 @@ function LandingPage() {
               {t.freeCta}
               <ArrowRight size={18} strokeWidth={2.6} aria-hidden="true" />
             </button>
+            <p className="-mt-1 text-[14px] text-[#4A5273]" data-testid="site-no-card">{t.noCard}</p>
             <Link to="/premium" data-testid="site-premium-link" className="flex min-h-[44px] items-center px-2 text-[15px] underline underline-offset-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
               {t.freeMore}
             </Link>
@@ -399,6 +455,7 @@ function LandingPage() {
               >
                 {t.startFree}
               </button>
+              <p className="text-[14px] font-semibold text-inkblock/80 lg:self-start" data-testid="site-no-card">{t.noCard}</p>
             </div>
           </div>
         </section>

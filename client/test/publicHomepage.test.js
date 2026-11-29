@@ -83,6 +83,26 @@ test('the founder section shows the real founder: photo, name and only their rea
   assert.doesNotMatch(site.founderTitle + site.founderText + site.founderRole, /psychologist\b|therap/i);
 });
 
+test('Sound familiar? cards: five real moments, each with a title, a Hinglish quote, a line and tags', () => {
+  assert.match(landing, /data-testid="site-familiar"/);
+  assert.equal(site.familiar.length, 5);
+  for (const c of site.familiar) {
+    assert.ok(c.title && c.quote && c.text, `card ${c.key} is complete`);
+    assert.ok(c.tags.length >= 3 && c.tags.length <= 4, `card ${c.key} has 3–4 tags`);
+  }
+});
+
+test('Made in India tiles are plain facts (no user counts or ratings)', () => {
+  assert.match(landing, /data-testid="site-made-in-india"/);
+  assert.deepEqual(site.madeTiles.map(x => x.big), ['India', '24/7', '2 min', 'Hinglish']);
+  assert.doesNotMatch(JSON.stringify(site.madeTiles), /\d+\s*\+|athletes use|users|rated/i);
+});
+
+test('every Start free button says no card is needed', () => {
+  assert.equal(site.noCard, 'No card needed. Free to start.');
+  assert.equal((landing.match(/data-testid="site-no-card"/g) || []).length, 4);
+});
+
 // ── 2. Content stays honest ─────────────────────────────────────────────────
 
 test('words are sport-neutral — no single-sport jargon', () => {

@@ -172,7 +172,7 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(title, {
       body,
-      icon: '/brand/arjun/pwa-icon-192.png',
+      icon: '/brand/arjun/teer-icon-192.png',
       data: { url: route },
     })
   );

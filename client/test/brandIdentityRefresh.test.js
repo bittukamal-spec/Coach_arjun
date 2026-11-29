@@ -78,11 +78,11 @@ test('the browser favicon references the recoloured mark at the same established
 
 // ── 2 & 3. PWA icons ─────────────────────────────────────────────────────
 
-test('the PWA manifest points at the 192 and 512 icons, wiring unchanged by the colour refresh', () => {
-  assert.match(viteConfig, /src: 'brand\/arjun\/pwa-icon-192\.png',\s*sizes: '192x192', type: 'image\/png'/);
-  assert.match(viteConfig, /src: 'brand\/arjun\/pwa-icon-512\.png',\s*sizes: '512x512', type: 'image\/png'/);
-  assert.ok(exists('public/brand/arjun/pwa-icon-192.png'), 'missing pwa-icon-192.png on disk');
-  assert.ok(exists('public/brand/arjun/pwa-icon-512.png'), 'missing pwa-icon-512.png on disk');
+test('the PWA manifest points at the 192 and 512 icons (new file names so installed apps refresh their icon)', () => {
+  assert.match(viteConfig, /src: 'brand\/arjun\/teer-icon-192\.png',\s*sizes: '192x192', type: 'image\/png'/);
+  assert.match(viteConfig, /src: 'brand\/arjun\/teer-icon-512\.png',\s*sizes: '512x512', type: 'image\/png'/);
+  assert.ok(exists('public/brand/arjun/teer-icon-192.png'), 'missing teer-icon-192.png on disk');
+  assert.ok(exists('public/brand/arjun/teer-icon-512.png'), 'missing teer-icon-512.png on disk');
 });
 
 // ── 4. Maskable icon ─────────────────────────────────────────────────────
@@ -90,19 +90,26 @@ test('the PWA manifest points at the 192 and 512 icons, wiring unchanged by the 
 test('the maskable icon is its own dedicated asset with purpose: maskable', () => {
   assert.match(
     viteConfig,
-    /src: 'brand\/arjun\/pwa-icon-maskable-512\.png',\s*sizes: '512x512', type: 'image\/png', purpose: 'maskable'/,
+    /src: 'brand\/arjun\/teer-icon-maskable-512\.png',\s*sizes: '512x512', type: 'image\/png', purpose: 'maskable'/,
   );
   const maskableLine = viteConfig.split('\n').find((l) => l.includes("purpose: 'maskable'"));
-  assert.ok(maskableLine.includes('pwa-icon-maskable-512.png'));
-  assert.ok(exists('public/brand/arjun/pwa-icon-maskable-512.png'), 'missing pwa-icon-maskable-512.png on disk');
+  assert.ok(maskableLine.includes('teer-icon-maskable-512.png'));
+  assert.ok(exists('public/brand/arjun/teer-icon-maskable-512.png'), 'missing teer-icon-maskable-512.png on disk');
 });
 
 // ── 5. Apple touch icon ──────────────────────────────────────────────────
 
-test('the apple touch icon uses the 180px asset at the same established path', () => {
-  assert.match(indexHtml, /<link rel="apple-touch-icon" href="\/brand\/arjun\/apple-touch-icon-180\.png" \/>/);
-  assert.match(viteConfig, /'brand\/arjun\/apple-touch-icon-180\.png'/);
-  assert.ok(exists('public/brand/arjun/apple-touch-icon-180.png'), 'missing apple-touch-icon-180.png on disk');
+test('the apple touch icon uses the 180px Teer asset', () => {
+  assert.match(indexHtml, /<link rel="apple-touch-icon" href="\/brand\/arjun\/teer-apple-touch-180\.png" \/>/);
+  assert.match(viteConfig, /'brand\/arjun\/teer-apple-touch-180\.png'/);
+  assert.ok(exists('public/brand/arjun/teer-apple-touch-180.png'), 'missing teer-apple-touch-180.png on disk');
+});
+
+test('icons got new file names, and the old files stay for links that already point at them', () => {
+  for (const old of ['pwa-icon-192.png', 'pwa-icon-512.png', 'pwa-icon-maskable-512.png', 'apple-touch-icon-180.png']) {
+    assert.ok(exists(`public/brand/arjun/${old}`), `old icon ${old} must stay on disk`);
+    assert.doesNotMatch(viteConfig, new RegExp(`src: 'brand/arjun/${old.replace('.', '\\.')}'`));
+  }
 });
 
 // ── 6. The mark is Teer's head (founder pick "Calm smile", Nov 2026) ─────
@@ -229,7 +236,7 @@ test('the removed raster asset files no longer exist on disk', () => {
 test('no source file references an obsolete purple Arjun brand asset (from before the original refresh either)', () => {
   const forbidden = [
     'arjun-source.svg',
-    'apple-touch-icon-180x180',
+    'teer-apple-touch-180x180',
     'maskable-icon-512x512',
     'pwa-192x192.png',
     'pwa-512x512.png',
@@ -243,7 +250,7 @@ test('no source file references an obsolete purple Arjun brand asset (from befor
 test('the obsolete purple asset files stay deleted from public/', () => {
   for (const rel of [
     'public/arjun-source.svg',
-    'public/apple-touch-icon-180x180.png',
+    'public/teer-apple-touch-180x180.png',
     'public/maskable-icon-512x512.png',
     'public/pwa-192x192.png',
     'public/pwa-512x512.png',
