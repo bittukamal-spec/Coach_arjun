@@ -521,7 +521,7 @@ export const translations = {
       // quotes show Arjun gets how Indian athletes talk). Founder, Nov 2026.
       // Founder, Nov 2026: this section is now "Why Arjun" (the old tick table is gone).
       whyTitle: 'Why Arjun',
-      whySub: 'Built on sport psychology principles, for Indian athletes. Real moments, real mental skills, and a plan you can use in your next match.',
+      whySub: 'Built on sport psychology principles, for Indian athletes. Real moments, real mental skills, and a personalized mental training plan.',
       familiar: [
         { key: 'nerves', title: 'Match nerves', quote: '“Match se pehle haath kaanp rahe hain.”', text: 'Calm your body before the start with a breathing reset.', tags: ['Pre-match nerves', "Can't sleep", 'Shaky start'] },
         { key: 'mistake', title: 'After a mistake', quote: '“Ek galti ke baad dimaag wahi atak jaata hai.”', text: 'A quick reset so one error doesn’t turn into three.', tags: ['Bounce back', 'Next play', 'Self-talk'] },
