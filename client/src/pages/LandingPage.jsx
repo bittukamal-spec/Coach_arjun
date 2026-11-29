@@ -19,6 +19,8 @@ const SCREENS = {
   focus:    { src: '/site-screens/focus.jpg',    bg: '#FFBBAE' },
   practice: { src: '/site-screens/practice.jpg', bg: '#EFF3FF' },
   tools:    { src: '/site-screens/tools.jpg',    bg: '#EFF3FF' },
+  train:    { src: '/site-screens/train.jpg',    bg: '#EFF3FF' },
+  challenge: { src: '/site-screens/challenge.jpg', bg: '#101533' },
 };
 
 // ─── Public website (Playbook redesign, Nov 2026) ─────────────────────────────
@@ -219,11 +221,12 @@ function LandingPage() {
           <ol className="mt-6 flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 lg:mx-auto lg:max-w-5xl lg:justify-between lg:overflow-visible" aria-label={t.howTitle}>
             {[
               { key: 'chat', el: <RealScreen {...SCREENS.coach} />, label: s.talk.label },
+              { key: 'plan', el: <RealScreen {...SCREENS.train} />, label: s.plan.label },
               { key: 'card', el: <RealScreen {...SCREENS.focus} />, label: s.card.label },
               { key: 'results', el: <RealScreen {...SCREENS.practice} />, label: s.results.label },
             ].map((step, i) => (
               <li key={step.key} className="flex shrink-0 snap-center flex-col items-center gap-3">
-                <div aria-hidden="true"><PhoneFrame maxWidth={236} share={0.6}>{step.el}</PhoneFrame></div>
+                <div aria-hidden="true"><PhoneFrame maxWidth={220} share={0.6}>{step.el}</PhoneFrame></div>
                 <p className="flex items-center gap-2 text-[17px] font-semibold">
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-500 text-[13px] font-bold text-white" aria-hidden="true">{i + 1}</span>
                   {step.label}
@@ -288,8 +291,33 @@ function LandingPage() {
           </div>
         </section>
 
-        {/* ── Start for free (its own section, no price) — same mint as the safety band, split by a line ── */}
-        <section className="relative overflow-hidden bg-[#DDF7EE] pb-12 pt-4 text-inkblock lg:pb-16">
+        {/* ── Who built Arjun: the founder, real photo + real credentials ── */}
+        <section className="bg-dark-400 py-10 lg:py-16" data-testid="site-founder">
+          <div className="mx-auto flex max-w-3xl flex-col items-center gap-5 px-5 text-center lg:flex-row lg:items-start lg:gap-10 lg:text-left">
+            <img
+              src="/site-founder.webp"
+              alt={t.founderPhotoAlt}
+              width={144}
+              height={144}
+              loading="lazy"
+              className="h-36 w-36 shrink-0 rounded-full object-cover ring-4 ring-sun ring-offset-4 ring-offset-dark-400"
+            />
+            <div>
+              <p className="text-[13px] font-bold uppercase tracking-[0.08em] text-brand-500">{t.founderEyebrow}</p>
+              <h2 className={`mt-1 ${H2}`}>{t.founderTitle}</h2>
+              <p className={`mt-3 ${BODY}`}>{t.founderText}</p>
+              <ul className="mt-4 flex flex-wrap justify-center gap-2 lg:justify-start">
+                {t.founderPoints.map(p => (
+                  <li key={p} className="flex items-center gap-1.5 rounded-full bg-[#DCE5FF] px-3 py-2 text-[14px] text-inkblock"><CheckDot className="h-5 w-5" tone="mint" />{p}</li>
+                ))}
+              </ul>
+              <p className="mt-4 text-[16px] font-bold">{t.founderName}<span className="font-normal text-[#4A5273]"> · {t.founderRole}</span></p>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Start for free (its own section, no price) — mint like the safety band; the founder section sits between them ── */}
+        <section className="relative overflow-hidden bg-[#DDF7EE] pb-12 pt-10 text-inkblock lg:pb-16 lg:pt-16">
           <span className="absolute -bottom-12 -left-8 h-[120px] w-[120px] rounded-full bg-mint" aria-hidden="true" />
           <div className="relative mx-auto flex max-w-md flex-col items-center gap-4 px-5 text-center" data-testid="site-free-section">
             <span className="flex h-14 w-14 items-center justify-center" aria-hidden="true"><ArjunLogo size={56} /></span>
@@ -346,7 +374,7 @@ function LandingPage() {
         <section className="bg-sun pb-8 pt-10 text-inkblock">
           <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 px-5 text-center lg:flex-row lg:text-left">
             <div role="img" aria-label={t.finalPhotoAlt} className="flex justify-center lg:shrink-0" data-testid="final-phone">
-              <PhoneFrame maxWidth={200} share={0.5}><RealScreen {...SCREENS.coach} /></PhoneFrame>
+              <PhoneFrame maxWidth={200} share={0.5}><RealScreen {...SCREENS.challenge} /></PhoneFrame>
             </div>
             <div className="flex w-full flex-col gap-3 lg:pl-6">
               <h2 className="text-[26px] leading-tight font-extrabold">{t.finalTitle}</h2>

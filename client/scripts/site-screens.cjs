@@ -24,7 +24,35 @@ const user = { id: 'demo', name: 'Rohan Sharma', sport: 'cricket', onboardingDon
 const now = Date.now();
 const iso = (minsAgo) => new Date(now - minsAgo * 60000).toISOString();
 
+// The training plan (Train + Home "Next step") and Mind Challenge, built with
+// the server's own rules so the demo matches the real app: first chapter
+// (Calm) half done, a Mind Challenge already played (no rematch due yet).
+const { buildPath } = require('../../server/src/services/path/pathService');
+const { scoreChallenge } = require('../../server/src/services/path/mindChallenge');
+const PATH = {
+  ...buildPath({
+    order: ['calm', 'focus', 'confidence', 'routine', 'bounce', 'picture'],
+    steps: [
+      { chapterKey: 'calm', stepKey: 'learn', outcome: null, doneAt: new Date(now - 3 * 864e5) },
+      { chapterKey: 'calm', stepKey: 'practise', outcome: null, doneAt: new Date(now - 2 * 864e5) },
+    ],
+  }),
+  match: { nextDay: null, type: null, lastDay: null, lastFeel: null },
+  plan: null,
+  personal: { firstSignal: 'body', pressures: ['selection_pressure'], helps: ['music'], trainingTime: 'evening' },
+};
+const MC_POINTS = { calm: 2, focus: 4, confidence: 3, routine: 4, bounce: 2, picture: 3 };
+const MC = (() => {
+  const { levels, mindLevel, strongest, growFirst } = scoreChallenge(MC_POINTS);
+  return {
+    latest: { id: 'mc1', levels, mindLevel, strongest, growFirst, focusSkill: 'calm', nextMatch: 'this_week', createdAt: iso(60 * 24 * 4) },
+    previous: null, nextAt: new Date(now + 24 * 864e5).toISOString(), canTake: false,
+  };
+})();
+
 const DEMO = {
+  '/api/path': PATH,
+  '/api/mind-challenge': MC,
   '/api/auth/me': { user },
   '/api/sessions': { sessions: [{ id: 's1', sessionType: 'general', createdAt: iso(60) }] },
   '/api/prescriptions/active': { prescription: {
@@ -109,6 +137,10 @@ async function main() {
   await shot('focus', '/focus-deck', 'kabir', { '/api/self-talk/cards': TENNIS_CARDS });
   await shot('practice', '/my-practice', 'simran');
   await shot('tools', '/tools', 'rohan');
+  await shot('train', '/train', 'meera');
+  // Final "Ready to play your best?" phone: the Mind Challenge start screen
+  // (a challenge is due, so the intro shows), shown nowhere else on the site.
+  await shot('challenge', '/mind-challenge', 'aarav', { '/api/mind-challenge': { latest: null, previous: null, nextAt: null, canTake: true } });
   await browser.close();
 }
 main().catch(e => { console.error(e); process.exit(1); });

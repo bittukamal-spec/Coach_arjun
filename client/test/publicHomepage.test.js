@@ -60,12 +60,24 @@ test('the hero is the app on a phone, rotating through three real screens', () =
 
 test('the final section shows a real app screenshot on a phone, not a stock photo', () => {
   assert.match(landing, /aria-label=\{t\.finalPhotoAlt\}/);
-  assert.match(landing, /<RealScreen \{\.\.\.SCREENS\.coach\} \/>/);
+  assert.match(landing, /<PhoneFrame maxWidth=\{200\} share=\{0\.5\}><RealScreen \{\.\.\.SCREENS\.challenge\} \/>/);
   assert.doesNotMatch(landing, /\/photos\//);
 });
 
 test('the Say hi pill is see-through so it never hides the phone screen', () => {
   assert.match(landing, /bg-brand-500\/55 [^"]*backdrop-blur-md/);
+});
+
+test('the founder section shows the real founder: photo, name and only their real credentials', () => {
+  assert.match(landing, /data-testid="site-founder"/);
+  assert.match(landing, /src="\/site-founder\.webp"/);
+  // Founder sits right after "Is AI coaching safe?" (founder, Nov 2026).
+  assert.ok(landing.indexOf('Is AI coaching safe?') < landing.indexOf('data-testid="site-founder"'));
+  assert.ok(landing.indexOf('data-testid="site-founder"') < landing.indexOf('data-testid="site-free-section"'));
+  assert.equal(site.founderTitle, 'Built by a sport psychology consultant');
+  assert.deepEqual(site.founderPoints, ['M.Sc. Sport & Exercise Psychology', '7 years with athletes', 'Competitive cricketer']);
+  // A consultant, never "psychologist" (a protected title) and never therapy.
+  assert.doesNotMatch(site.founderTitle + site.founderText + site.founderRole, /psychologist\b|therap/i);
 });
 
 // ── 2. Content stays honest ─────────────────────────────────────────────────
