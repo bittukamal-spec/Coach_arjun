@@ -68,6 +68,15 @@ test('the Say hi pill is see-through so it never hides the phone screen', () => 
   assert.match(landing, /bg-brand-500\/55 [^"]*backdrop-blur-md/);
 });
 
+test('the founder section shows the real founder: photo, name and only their real credentials', () => {
+  assert.match(landing, /data-testid="site-founder"/);
+  assert.match(landing, /src="\/site-founder\.webp"/);
+  assert.equal(site.founderTitle, 'Built by a sport psychology consultant');
+  assert.deepEqual(site.founderPoints, ['M.Sc. Sport & Exercise Psychology', '7 years with athletes', 'Competitive cricketer']);
+  // A consultant, never "psychologist" (a protected title) and never therapy.
+  assert.doesNotMatch(site.founderTitle + site.founderText + site.founderRole, /psychologist\b|therap/i);
+});
+
 // ── 2. Content stays honest ─────────────────────────────────────────────────
 
 test('words are sport-neutral — no single-sport jargon', () => {

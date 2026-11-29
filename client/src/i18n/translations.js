@@ -532,6 +532,14 @@ export const translations = {
         { label: 'Knows your sport', arjun: true, inPerson: true },
         { label: 'Deep personal problems', arjun: false, inPerson: true },
       ],
+      // Founder section (founder-approved, Nov 2026: real person, real credentials).
+      founderEyebrow: 'Who built Arjun',
+      founderTitle: 'Built by a sport psychology consultant',
+      founderText: "I've worked with athletes as a sport psychology consultant for seven years, and played cricket competitively most of my life. Again and again I met athletes who were ready to play but stuck in their head, and couldn't find help that was affordable or fit their sport. Arjun is the coach I wanted them to have: there any time, on their phone.",
+      founderPoints: ['M.Sc. Sport & Exercise Psychology', '7 years with athletes', 'Competitive cricketer'],
+      founderName: 'Prabhanshu Kamal',
+      founderRole: 'Founder',
+      founderPhotoAlt: 'Prabhanshu Kamal, founder of Arjun',
       safeTitle: 'Is AI coaching safe?',
       safeSub: "Yes, and it's on your side.",
       // Each point: a short bold title + one plain line (easy to skim).
