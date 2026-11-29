@@ -38,7 +38,7 @@ export default defineConfig({
         'brand/arjun/favicon-16.png',
         'brand/arjun/favicon-32.png',
         'brand/arjun/favicon-48.png',
-        'brand/arjun/apple-touch-icon-180.png',
+        'brand/arjun/teer-apple-touch-180.png',
       ],
       manifest: {
         name: 'Arjun — Mental Coach',
@@ -52,9 +52,12 @@ export default defineConfig({
         start_url: '/',
         categories: ['health', 'fitness', 'sports'],
         icons: [
-          { src: 'brand/arjun/pwa-icon-192.png',          sizes: '192x192', type: 'image/png' },
-          { src: 'brand/arjun/pwa-icon-512.png',          sizes: '512x512', type: 'image/png' },
-          { src: 'brand/arjun/pwa-icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+          // New file names (Nov 2026) so phones that installed the app with
+          // the old logo notice the change and refresh the home-screen icon.
+          // The old pwa-icon-*.png files stay (founder emails link to one).
+          { src: 'brand/arjun/teer-icon-192.png',          sizes: '192x192', type: 'image/png' },
+          { src: 'brand/arjun/teer-icon-512.png',          sizes: '512x512', type: 'image/png' },
+          { src: 'brand/arjun/teer-icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
         ],
       },
       // `workbox` (runtimeCaching etc.) is a generateSW-only option — it is

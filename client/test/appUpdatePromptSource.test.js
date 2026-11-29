@@ -199,7 +199,7 @@ test('AppUpdatePrompt is wired into App.jsx exactly once, not inside a specific 
 
 test('AppUpdatePrompt is not gated behind ProtectedRoute or a single route — it is rendered before the loading branch and before <Routes>', () => {
   const constIdx = app.indexOf('const updatePrompt = <AppUpdatePrompt />;');
-  const loadingIdx = app.indexOf('if (loading)');
+  const loadingIdx = app.indexOf('if (loading || launchHold)');
   const routesIdx = app.indexOf('<Routes>');
   assert.ok(constIdx !== -1, 'AppUpdatePrompt must be captured before both branches');
   assert.ok(constIdx < loadingIdx, 'must be defined before the loading branch');

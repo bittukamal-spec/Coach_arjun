@@ -15,7 +15,7 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/brand/arjun/favicon-16.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/brand/arjun/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="/brand/arjun/favicon-48.png" />
-    <link rel="apple-touch-icon" href="/brand/arjun/apple-touch-icon-180.png" />
+    <link rel="apple-touch-icon" href="/brand/arjun/teer-apple-touch-180.png" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -35,11 +35,18 @@
       .arjun-splash__art{position:relative;width:200px;height:200px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px}
       .arjun-splash__halo{position:absolute;top:12px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.7)}
       .arjun-splash__art img{position:relative}
+      .arjun-splash__dots{position:absolute;bottom:calc(6rem + env(safe-area-inset-bottom));display:flex;gap:8px}
+      .arjun-splash__dots span{width:9px;height:9px;border-radius:50%;background:#1B4DFF;animation:arjunDot 1.2s ease-in-out infinite}
+      .arjun-splash__dots span:nth-child(2){animation-delay:150ms}
+      .arjun-splash__dots span:nth-child(3){animation-delay:300ms}
+      @keyframes arjunDot{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
+      @media (prefers-reduced-motion: reduce){.arjun-splash__dots span{animation:none;opacity:.6}}
       @media (prefers-color-scheme: dark){
         .arjun-splash{background-color:#0D1026;background:radial-gradient(120% 60% at 50% 0%,rgba(255,186,140,.18) 0%,rgba(255,186,140,0) 60%),radial-gradient(90% 55% at 50% 100%,rgba(27,77,255,.2) 0%,rgba(27,77,255,0) 70%),#0D1026}
         .arjun-splash__halo{background:rgba(255,255,255,.1)}
         .arjun-splash__name{color:#9DB4FF}
         .arjun-splash__line{color:#B3BAD6}
+        .arjun-splash__dots span{background:#9DB4FF}
       }
     </style>
 
@@ -51,6 +58,7 @@
         <div class="arjun-splash__art"><span class="arjun-splash__halo"></span><img src="/brand/teer/teer-wave.webp" width="149" height="190" alt="" /></div>
         <p class="arjun-splash__name">Arjun</p>
         <p class="arjun-splash__line">Train your mind like a pro</p>
+        <div class="arjun-splash__dots" aria-hidden="true"><span></span><span></span><span></span></div>
       </div>
     </div>
     <script type="module" src="/src/main.jsx"></script>

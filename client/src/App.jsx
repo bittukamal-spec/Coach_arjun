@@ -1,4 +1,5 @@
 import LaunchScreen from './components/LaunchScreen';
+import { useLaunchHold } from './hooks/useLaunchHold';
 import ScrollManager from './components/ScrollManager';
 import WebsiteLightTheme from './components/WebsiteLightTheme';
 import { Routes, Route, Navigate } from 'react-router-dom';
@@ -62,6 +63,9 @@ import { translations } from './i18n/translations';
 function App() {
   const { loading, language, user } = useAuth();
   const t = translations[language];
+  // Installed app: show the Teer launch screen briefly on open, even when
+  // the athlete is already signed in (hooks/useLaunchHold.js).
+  const launchHold = useLaunchHold();
   useTheme(); // initializes data-theme on <html> from localStorage
 
   // Mounted once here, above every route — internally a no-op (no touch,
@@ -75,7 +79,7 @@ function App() {
   // real waiting service worker exists (see AppUpdatePrompt.jsx).
   const updatePrompt = <AppUpdatePrompt />;
 
-  if (loading) {
+  if (loading || launchHold) {
     return (
       <>
         {updatePrompt}

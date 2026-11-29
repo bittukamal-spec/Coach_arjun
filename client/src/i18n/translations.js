@@ -517,8 +517,27 @@ export const translations = {
           fromArjun: 'From Arjun', practice: 'Breathing reset', practiceSub: 'Before the start of your match', start: 'Start practice',
           talk: 'Talk to Arjun', journalRow: 'Mind Journal' },
       },
-      helpsLabel: 'Helps with',
-      helps: ['Match nerves', 'After a mistake', 'Losing focus', 'Self-doubt', 'Selection pressure', 'Match-day prep'],
+      // "Sound familiar?" — real moments in the athlete's own words (Hinglish
+      // quotes show Arjun gets how Indian athletes talk). Founder, Nov 2026.
+      familiarTitle: 'Sound familiar?',
+      familiarSub: 'The pressure Indian athletes really feel. Tell Arjun in English or Hinglish.',
+      familiar: [
+        { key: 'nerves', title: 'Match nerves', quote: '“Match se pehle haath kaanp rahe hain.”', text: 'Calm your body before the start with a 2-minute breathing reset.', tags: ['Pre-match nerves', "Can't sleep", 'Shaky start'] },
+        { key: 'mistake', title: 'After a mistake', quote: '“Ek galti ke baad dimaag wahi atak jaata hai.”', text: 'A quick reset so one error doesn’t turn into three.', tags: ['Bounce back', 'Next play', 'Self-talk'] },
+        { key: 'selection', title: 'Selection pressure', quote: '“Trials kal hai, sab kuch isi pe hai.”', text: 'Stay on your process when one day feels like everything.', tags: ['Trials', 'Selection', 'Big matches'] },
+        { key: 'family', title: 'Family & coach', quote: '“Papa har match dekhte hain. Galti nahi honi chahiye.”', text: 'Play for yourself, not for the voices in your head.', tags: ['Family hopes', 'Coach feedback', 'Comparison'] },
+        { key: 'focus', title: 'Losing focus', quote: '“Crowd ki awaaz mein game bhool jaata hoon.”', text: 'Focus words that bring you back to the next action.', tags: ['Distractions', 'Focus words', 'In the moment'] },
+      ],
+      // "Made in India" tiles — facts only, no made-up numbers.
+      madeTitle: 'Made in India, for Indian athletes',
+      madeSub: 'Your sports, your pressures, your language.',
+      madeTiles: [
+        { key: 'india', big: 'India', label: 'Built here', text: 'For every sport, from cricket to kabaddi' },
+        { key: 'anytime', big: '24/7', label: 'Any time', text: 'Before training, after a match, late at night' },
+        { key: 'quick', big: '2 min', label: 'Quick practices', text: 'Fit them in before you play' },
+        { key: 'lang', big: 'Hinglish', label: 'Talk your way', text: 'Arjun replies the way you write' },
+      ],
+      noCard: 'No card needed. Free to start.',
       whyTitle: 'Why Arjun',
       whySub: 'A coach in your pocket for the everyday ups and downs of sport. For deep personal problems, a real expert is the right call.',
       whyCols: { arjun: 'Arjun', inPerson: 'Face to face' },
