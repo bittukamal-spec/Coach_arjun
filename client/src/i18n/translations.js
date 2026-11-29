@@ -540,6 +540,8 @@ export const translations = {
       founderName: 'Prabhanshu Kamal',
       founderRole: 'Founder',
       founderPhotoAlt: 'Prabhanshu Kamal, founder of Arjun',
+      founderLinkedIn: 'Connect on LinkedIn',
+      opensNewTab: '(opens in a new tab)',
       safeTitle: 'Is AI coaching safe?',
       safeSub: "Yes, and it's on your side.",
       // Each point: a short bold title + one plain line (easy to skim).

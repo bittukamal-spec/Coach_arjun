@@ -23,6 +23,9 @@ const SCREENS = {
   challenge: { src: '/site-screens/challenge.jpg', bg: '#101533' },
 };
 
+// The founder's public LinkedIn profile (founder-provided, Nov 2026).
+const FOUNDER_LINKEDIN = 'https://www.linkedin.com/in/prabhanshu-kamal';
+
 // ─── Public website (Playbook redesign, Nov 2026) ─────────────────────────────
 // Founder-approved mock-ups ("Arjun public pages"): a phone showing the real
 // app is the hero (its screen changes every few seconds), the same three
@@ -312,6 +315,17 @@ function LandingPage() {
                 ))}
               </ul>
               <p className="mt-4 text-[16px] font-bold">{t.founderName}<span className="font-normal text-[#4A5273]"> · {t.founderRole}</span></p>
+              <a
+                href={FOUNDER_LINKEDIN}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="founder-linkedin"
+                className="mt-3 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#0A66C2] px-5 text-[15px] font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2"
+              >
+                <span className="flex h-5 w-5 items-center justify-center rounded-[4px] bg-white text-[12px] font-extrabold leading-none text-[#0A66C2]" aria-hidden="true">in</span>
+                {t.founderLinkedIn}
+                <span className="sr-only"> {t.opensNewTab}</span>
+              </a>
             </div>
           </div>
         </section>

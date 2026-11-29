@@ -71,6 +71,9 @@ test('the Say hi pill is see-through so it never hides the phone screen', () => 
 test('the founder section shows the real founder: photo, name and only their real credentials', () => {
   assert.match(landing, /data-testid="site-founder"/);
   assert.match(landing, /src="\/site-founder\.webp"/);
+  // LinkedIn link: the founder's real profile, opens safely in a new tab.
+  assert.match(landing, /const FOUNDER_LINKEDIN = 'https:\/\/www\.linkedin\.com\/in\/prabhanshu-kamal';/);
+  assert.match(landing, /href=\{FOUNDER_LINKEDIN\}\s+target="_blank"\s+rel="noopener noreferrer"/);
   // Founder sits right after "Is AI coaching safe?" (founder, Nov 2026).
   assert.ok(landing.indexOf('Is AI coaching safe?') < landing.indexOf('data-testid="site-founder"'));
   assert.ok(landing.indexOf('data-testid="site-founder"') < landing.indexOf('data-testid="site-free-section"'));
