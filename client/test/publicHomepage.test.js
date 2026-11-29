@@ -129,6 +129,9 @@ test('the page stays honest that Arjun is not therapy (the old tick table is gon
 
 test('Why Arjun heads the real-moment cards; How Arjun helps shows each step name above its phone', () => {
   assert.equal(site.whyTitle, 'Why Arjun');
+  // Founder pick: starts with the principles, no time claim.
+  assert.match(site.whySub, /^Built on sport psychology principles/);
+  assert.doesNotMatch(site.whySub, /minute|min\b/i);
   assert.match(landing, /data-testid="site-familiar"[\s\S]*?\{t\.whyTitle\}/);
   const li = landing.slice(landing.indexOf('<li key={step.key}'), landing.indexOf('</li>', landing.indexOf('<li key={step.key}')));
   assert.ok(li.indexOf('{step.label}') < li.indexOf('<PhoneFrame'), 'label sits above the phone');
