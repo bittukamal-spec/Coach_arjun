@@ -25,7 +25,7 @@ function PrivacyPage() {
 
         <LegalSection title="2. What data we collect">
           <p><strong className="text-ink">Account data:</strong> Your name, email address, and password (stored as a secure hash — we never see your actual password).</p>
-          <p><strong className="text-ink">Profile data:</strong> Your sport, competition level, experience level, primary mental challenge, and goals — information you provide during onboarding to personalise coaching.</p>
+          <p><strong className="text-ink">Profile data:</strong> Your sport, competition level, experience level, primary mental challenge, and goals — information you provide during onboarding to personalize coaching.</p>
           <p><strong className="text-ink">Check-in data:</strong> Daily mood, focus, and confidence ratings (1–5 scale) and optional written reflections you submit.</p>
           <p><strong className="text-ink">Coaching conversations:</strong> Messages you exchange with Arjun. These are stored to maintain conversation context and allow Arjun to remember important things about you over time.</p>
           <p><strong className="text-ink">Usage data:</strong> Your login timestamps and app activity (streaks, check-in dates). We do not use third-party analytics.</p>
@@ -34,7 +34,7 @@ function PrivacyPage() {
         <LegalSection title="3. How we use your data">
           <p>We use your data for the following purposes:</p>
           <ul className="list-disc list-inside space-y-2 ml-2">
-            <li>To provide personalised AI mental performance coaching through Arjun</li>
+            <li>To provide personalized AI mental performance coaching through Arjun</li>
             <li>To track your progress and show you trends over time</li>
             <li>To send you transactional emails (welcome email, password reset)</li>
             <li>To maintain your account and authenticate you securely</li>

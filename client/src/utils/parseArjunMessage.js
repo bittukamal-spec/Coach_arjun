@@ -55,7 +55,7 @@ const RAW_APP_TOOL_CONFIG = {
   'focus-lock': {
     label: 'Focus Lock',
     sub: '60-second focus rep.',
-    why: 'Practise using your focus words under distraction.',
+    why: 'Practice using your focus words under distraction.',
     cta: 'Train focus words',
     icon: 'Target',
     iconColor: '#1B4DFF',
@@ -65,8 +65,8 @@ const RAW_APP_TOOL_CONFIG = {
   'reset-rally': {
     label: 'Reset Rally',
     sub: '60-second rep',
-    why: 'Practise the next-action reset after a mistake.',
-    cta: 'Practise reset',
+    why: 'Practice the next-action reset after a mistake.',
+    cta: 'Practice reset',
     icon: 'RefreshCw',
     iconColor: '#1B4DFF',
     bgColor: '#EBF3FC',
@@ -95,7 +95,7 @@ const RAW_APP_TOOL_CONFIG = {
   'skill-focus-self-talk': {
     label: 'Focus / Focus Words',
     sub: 'Learn how to bring your mind back to one focus word.',
-    why: 'A short path to build and practise your own focus words.',
+    why: 'A short path to build and practice your own focus words.',
     cta: 'Start now',
     icon: 'GraduationCap',
     iconColor: '#1B4DFF',

@@ -188,7 +188,7 @@ function sessionTitle(toolId, user) {
     case 'reflect_like_an_athlete':
       return 'Reflect Like an Athlete';
     case 'focus_deck':
-      return 'Practise Your Self-Talk Cards';
+      return 'Practice Your Self-Talk Cards';
     default:
       return PLAN_TOOLS[toolId]?.label || 'Mental Rep';
   }
@@ -210,7 +210,7 @@ function sessionReason(toolId, user, shapeKey) {
     case 'focus_card_builder':      return shapeKey === 'confidence'
       ? `Because ${challengeText} — your own words beat borrowed motivation.`
       : `Turning your pressure thoughts into your own words locks the skill in.`;
-    case 'reset_rally':             return `Practising the reset in a game makes it automatic when a real mistake happens.`;
+    case 'reset_rally':             return `Practicing the reset in a game makes it automatic when a real mistake happens.`;
     case 'reflect_like_an_athlete': return `One honest takeaway per session is how athletes actually improve.`;
     case 'focus_deck':              return `Reviewing your saved Self-Talk Cards keeps the words sharp for match day.`;
     default: return null;

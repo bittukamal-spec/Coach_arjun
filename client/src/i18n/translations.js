@@ -83,7 +83,7 @@ export const translations = {
       },
       game: {
         title: 'Quick focus game',
-        line: 'Tap only the blue balls. Don’t tap the other colours. You have 15 seconds.',
+        line: 'Tap only the blue balls. Don’t tap the other colors. You have 15 seconds.',
         ready: 'Ready when you are.',
         go: 'Go',
         hits: (n) => `Hits ${n}`,
@@ -136,7 +136,7 @@ export const translations = {
         summaryBest: (skill, meaning) => `You are strongest at ${skill} — ${meaning.toLowerCase()}.`,
         summaryGrow: (skill, meaning) => `${skill} is your best place to grow (${meaning.toLowerCase()}). Your training plan starts there.`,
         summaryUp: (list) => `Since your challenge before: ${list} went up. Your practice is working.`,
-        summaryNext: (skill) => `Until the next one, practise ${skill} a little each week — that is what moves the level.`,
+        summaryNext: (skill) => `Until the next one, practice ${skill} a little each week — that is what moves the level.`,
         continueDone: 'Back to my training plan',
       },
       invest: {
@@ -210,7 +210,7 @@ export const translations = {
       playHelped: 'Yes — it helped',
       playTried: 'I tried it',
       playNotYet: 'Not yet',
-      practiseNow: 'Practise now',
+      practiseNow: 'Practice now',
       learnNow: 'Start the lesson',
       lessonMinutes: '2 min',
       lessonNext: 'Next',
@@ -345,7 +345,7 @@ export const translations = {
             cards: [
               'Before a big moment your heart races and your hands shake. That is your body getting ready to play — not a sign you will fail.',
               'A long, slow breath out tells your body it is safe. Breathe in for 4, out for 6.',
-              'Practise it when you are calm, so it works when you are nervous.',
+              'Practice it when you are calm, so it works when you are nervous.',
             ],
             takeaway: 'Long breath out = calm body.',
           },
@@ -387,14 +387,14 @@ export const translations = {
             cards: [
               'Top athletes do the same small things before every {unit}. That is a routine.',
               'A routine gives your mind a job, so there is less room for worry.',
-              'Keep it short — 3 steps, like breathe, get set, say your word. Practise it in training first.',
+              'Keep it short — 3 steps, like breathe, get set, say your word. Practice it in training first.',
             ],
             takeaway: 'Same steps, every time.',
           },
         },
         bounce: {
           title: 'Bounce back', line: 'Reset fast after a mistake',
-          practise: 'Practise your reset', route: '/mental-rep',
+          practise: 'Practice your reset', route: '/mental-rep',
           play: 'Use your reset after the next mistake you make',
           lesson: {
             title: 'The 5-second reset',
@@ -413,7 +413,7 @@ export const translations = {
           lesson: {
             title: 'Train your brain before you play',
             cards: [
-              'When you clearly imagine doing a skill, your brain practises it almost like the real thing.',
+              'When you clearly imagine doing a skill, your brain practices it almost like the real thing.',
               'Before you play, close your eyes for a minute. See, hear and feel yourself doing it well.',
               'Picture it through your own eyes, at real speed, going right.',
             ],
@@ -438,7 +438,7 @@ export const translations = {
       levelsNextLine: (title, n) => `Now go deeper: ${title}, level ${n}.`,
       chapterLevels: {
         calm: {
-          2: { lesson: { title: 'Calm between moments', cards: ['In a match there is no time for 3 minutes of breathing. You need a fast version.', 'Between each {unit}, take one long breath out — longer than the breath in. That is enough to settle your body.', 'Practise it in training first, so your body knows it when the match starts.'], takeaway: 'One long breath out between every {unit}.' }, practise: 'Do a Pressure Reset, then try one fast breath out', play: 'Use one long breath out between moments in a match' },
+          2: { lesson: { title: 'Calm between moments', cards: ['In a match there is no time for 3 minutes of breathing. You need a fast version.', 'Between each {unit}, take one long breath out — longer than the breath in. That is enough to settle your body.', 'Practice it in training first, so your body knows it when the match starts.'], takeaway: 'One long breath out between every {unit}.' }, practise: 'Do a Pressure Reset, then try one fast breath out', play: 'Use one long breath out between moments in a match' },
           3: { lesson: { title: 'When your heart is racing', cards: ['In the biggest moments — a final, a trial — your heart races faster than ever. That is normal.', 'Name it: "This is my body getting ready." Then two long breaths out and drop your shoulders.', 'Say "{focusWord}" and go. You do not need to feel calm to play well — just steady.'], takeaway: 'Name it, breathe out twice, go.' }, practise: 'Do a Pressure Reset picturing your biggest match', play: 'Use it in your biggest moment: a final, a trial or a tight finish' },
         },
         focus: {
@@ -446,20 +446,20 @@ export const translations = {
           3: { lesson: { title: 'Focus when people are watching', cards: ['Selectors, parents, a crowd — when people watch, your mind starts playing for them.', 'Notice it: "I am thinking about them." Then come back: one breath, your spot, "{focusWord}".', 'You cannot control who watches. You can control your next {unit}.'], takeaway: 'Notice, breathe, back to your spot.' }, practise: 'Do a Mind Warm-up picturing people watching you', play: 'Use it when people are watching — a trial or a big crowd' },
         },
         confidence: {
-          2: { lesson: { title: 'Talk to yourself during the match', cards: ['Confidence is not a feeling you wait for. It is what you say to yourself in the moment.', 'Pick one strong line from your Self-Talk Card and say it before key moments.', 'If a worried thought comes, answer it like a teammate: "Yes, that was a miss. Next {unit}."'], takeaway: 'Answer the worry like a teammate.' }, practise: 'Practise your Self-Talk Card out loud', play: 'Say your strong line before key moments in a match' },
+          2: { lesson: { title: 'Talk to yourself during the match', cards: ['Confidence is not a feeling you wait for. It is what you say to yourself in the moment.', 'Pick one strong line from your Self-Talk Card and say it before key moments.', 'If a worried thought comes, answer it like a teammate: "Yes, that was a miss. Next {unit}."'], takeaway: 'Answer the worry like a teammate.' }, practise: 'Practice your Self-Talk Card out loud', play: 'Say your strong line before key moments in a match' },
           3: { lesson: { title: 'Confidence after a bad day', cards: ['After a bad match or being dropped, the voice in your head gets loud.', 'Write down 3 things you did well this month. Proof beats feelings.', 'Read your list before the next big match, then say your strong line.'], takeaway: 'Proof beats feelings.' }, practise: 'Add proof of what you do well to your Self-Talk Card', play: 'Read your proof list before your next big match' },
         },
         routine: {
           2: { lesson: { title: 'A short routine between moments', cards: ['Before the match you have time. During the match you have seconds.', 'Make a 3-second version: one breath, one small action (like fixing your grip), your focus word.', 'Use it between every {unit}, good or bad.'], takeaway: 'Breath, action, word — every {unit}.' }, practise: 'Build a short routine for between moments', play: 'Use your short routine between every {unit} in a match' },
-          3: { lesson: { title: 'Keep your routine when it gets tense', cards: ['Under pressure, players rush and skip their routine — right when they need it most.', 'In big moments, slow it down on purpose. Same steps, same speed.', 'Your routine feels the same in training and in a final. That is what makes it safe.'], takeaway: 'Big moment? Same routine, same speed.' }, practise: 'Practise your routine picturing a tense moment', play: 'Keep your routine in the tensest moment of a match' },
+          3: { lesson: { title: 'Keep your routine when it gets tense', cards: ['Under pressure, players rush and skip their routine — right when they need it most.', 'In big moments, slow it down on purpose. Same steps, same speed.', 'Your routine feels the same in training and in a final. That is what makes it safe.'], takeaway: 'Big moment? Same routine, same speed.' }, practise: 'Practice your routine picturing a tense moment', play: 'Keep your routine in the tensest moment of a match' },
         },
         bounce: {
-          2: { lesson: { title: 'Reset after a big mistake', cards: ['Small mistakes are easy to forget. Big ones, at a key time, follow you around.', 'Do the 5-second reset, then get involved in the next {unit} straight away.', 'Do not hide after a mistake. Ask for the next chance.'], takeaway: 'Reset, then get involved.' }, practise: 'Practise your reset with a big mistake in mind', play: 'Reset fast after a big mistake in a match' },
-          3: { lesson: { title: 'Stop one mistake becoming two', cards: ['One mistake is normal. The danger is the second one — made because you are still thinking about the first.', 'After a mistake, say "{resetWord}" and keep the next action simple and safe.', 'Simple and safe for one {unit}, then play your normal game again.'], takeaway: 'After a mistake: simple and safe, then normal.' }, practise: 'Practise your reset with two mistakes in a row', play: 'Stop one mistake from becoming two in a match' },
+          2: { lesson: { title: 'Reset after a big mistake', cards: ['Small mistakes are easy to forget. Big ones, at a key time, follow you around.', 'Do the 5-second reset, then get involved in the next {unit} straight away.', 'Do not hide after a mistake. Ask for the next chance.'], takeaway: 'Reset, then get involved.' }, practise: 'Practice your reset with a big mistake in mind', play: 'Reset fast after a big mistake in a match' },
+          3: { lesson: { title: 'Stop one mistake becoming two', cards: ['One mistake is normal. The danger is the second one — made because you are still thinking about the first.', 'After a mistake, say "{resetWord}" and keep the next action simple and safe.', 'Simple and safe for one {unit}, then play your normal game again.'], takeaway: 'After a mistake: simple and safe, then normal.' }, practise: 'Practice your reset with two mistakes in a row', play: 'Stop one mistake from becoming two in a match' },
         },
         picture: {
           2: { lesson: { title: 'Picture the hard moments', cards: ['Picturing things going well is good. Picturing the hard moments is even better.', 'See a tough moment — a mistake, a loud crowd — and see yourself handling it calmly.', 'When it happens for real, your mind has already been there.'], takeaway: 'See the hard moment, see yourself handle it.' }, practise: 'Picture a tough moment and handle it (5 min)', play: 'Picture a hard moment the night before a match' },
-          3: { lesson: { title: 'Picture it right before you play', cards: ['Just before you start, take 30 seconds and close your eyes.', 'See your first {unit} going well. Feel it and hear it.', 'Open your eyes, say "{focusWord}", and go.'], takeaway: '30 seconds. See it, feel it, go.' }, practise: 'Practise a 30-second picture before training', play: 'Picture your first {unit} right before a match' },
+          3: { lesson: { title: 'Picture it right before you play', cards: ['Just before you start, take 30 seconds and close your eyes.', 'See your first {unit} going well. Feel it and hear it.', 'Open your eyes, say "{focusWord}", and go.'], takeaway: '30 seconds. See it, feel it, go.' }, practise: 'Practice a 30-second picture before training', play: 'Picture your first {unit} right before a match' },
         },
       },
     },
@@ -503,7 +503,7 @@ export const translations = {
           cardTag: 'Practice from Arjun', cardTitle: 'Breathing reset', cardCta: 'Start',
         },
         plan: { label: 'Follow your training plan' },
-        card: { label: 'Practise the skill', tag: 'Your focus card', title: 'After a mistake', cue: 'Next play', steps: ['Breathe out slowly', 'Say your cue word', 'Focus on the next play'], done: 'Practised 3 times' },
+        card: { label: 'Practice the skill', tag: 'Your focus card', title: 'After a mistake', cue: 'Next play', steps: ['Breathe out slowly', 'Say your cue word', 'Focus on the next play'], done: 'Practiced 3 times' },
         results: { label: 'See what works', title: 'My practice', week: 'This week',
           items: [
             { name: 'Breathing', when: 'Before the match', status: 'It helped', strong: true, tone: 'mint' },
@@ -511,7 +511,7 @@ export const translations = {
             { name: 'Routine', when: 'Warm-up', status: 'A little', tone: 'sky' },
           ],
           helpedLabel: 'Helped in play', helpedOf: 'of 4 practices' },
-        breathe: { label: 'Practise the skill', round: 'Round 2 of 4', action: 'Breathe out', count: '4', hint: 'Slow and long, through your mouth' },
+        breathe: { label: 'Practice the skill', round: 'Round 2 of 4', action: 'Breathe out', count: '4', hint: 'Slow and long, through your mouth' },
         week: { label: 'See what works', day: 'Sunday evening', greeting: 'Hi Rohan', title: 'This week',
           practicesLabel: 'Practices', journalLabel: 'Journal', helped: 'Helped', helpedValue: '3 of 4',
           fromArjun: 'From Arjun', practice: 'Breathing reset', practiceSub: 'Before the start of your match', start: 'Start practice',
@@ -564,7 +564,7 @@ export const translations = {
       faqTitle: 'Questions',
       faqs: [
         { q: 'Is Arjun therapy?', a: 'No. Arjun is a mind coach for sport. If something feels bigger than sport, it points you to people who can help, like iCall and KIRAN.' },
-        { q: 'Does it actually work?', a: 'Arjun uses methods sport psychology research supports: breathing resets, focus words, mental routines and reflection. Like any training, it works when you practise, and Arjun checks what helps you.' },
+        { q: 'Does it actually work?', a: 'Arjun uses methods sport psychology research supports: breathing resets, focus words, mental routines and reflection. Like any training, it works when you practice, and Arjun checks what helps you.' },
         { q: 'Who can see my chats?', a: 'Only you. Your messages go to our AI provider so Arjun can reply. We never sell your data. Delete your chats or account any time.' },
         { q: 'Is it safe for under-18s?', a: 'Athletes must be 13 or older. Under 18, a parent or guardian gets an email and must say yes first. If Arjun sees signs you might be unsafe, it shows helplines.' },
         { q: 'Which sports?', a: 'Any sport. Arjun asks about your sport, position and level, and fits its advice to you.' },
@@ -884,7 +884,7 @@ export const translations = {
       // ── Performance Profile redesign ──────────────────────────────────
       savedTitleShort: 'Your profile',
       myPracticeRow: 'My practice and weekly reviews',
-      myPracticeRowSub: 'What you practised and how it went',
+      myPracticeRowSub: 'What you practiced and how it went',
       backAria: 'Back',
       currentFocusLabel: 'Current Focus',
       suggestedFocusLabel: 'Suggested Starting Focus',
@@ -1153,7 +1153,7 @@ export const translations = {
           mistake_reset_routine: 'Bouncing back after a mistake',
           guided_rehearsal: 'Picture it going well',
           post_performance_reflection: 'Looking back after you play',
-          acclimatization_homework: 'Practising pressure in training',
+          acclimatization_homework: 'Practicing pressure in training',
         },
       },
     },
@@ -1236,7 +1236,7 @@ export const translations = {
       buildLabel: 'Build mental skills',
       resetHistory: 'View history →',
       lookBackLabel: 'Look back',
-      myPractice: { name: 'My practice', desc: 'What you have practised and how it went.' },
+      myPractice: { name: 'My practice', desc: 'What you have practiced and how it went.' },
       practices: {
         ritual:      { name: 'Mental Routines',                     desc: 'Your routine before you play.' },
         pressure:    { name: 'Pressure Reset',             desc: 'Steady your body before the next action.' },
@@ -1336,7 +1336,7 @@ export const translations = {
 
       // ── Screen 1 — Sport ─────────────────────────────────────────────────
       sportTitle: 'What sport do you play?',
-      sportSubtitle: 'Pick your main sport so Arjun can personalise your coaching.',
+      sportSubtitle: 'Pick your main sport so Arjun can personalize your coaching.',
       sportCricket: 'Cricket',
       sportFootball: 'Football',
       sportBadminton: 'Badminton',
@@ -1507,7 +1507,7 @@ export const translations = {
       emptyPrompt:       "What\'s on your mind?",
       sessionTitle:      'What\'s going on today?',
       endSession:        'End session',
-      summarising:       'Summarising…',
+      summarising:       'Summarizing…',
       continueSession:   'Continue this session',
       sessionHistory:    'Past conversations',
       sessions: {
@@ -1725,13 +1725,13 @@ export const translations = {
       deleting: 'Deleting…',
       errDelete: 'Could not delete. Try again.',
       // Rehearsal walkthrough (one step per screen).
-      runStart: 'Practise this routine',
+      runStart: 'Practice this routine',
       runStepOf: (n, total) => `Step ${n} of ${total}`,
       runHint: 'Do it for real, not just in your head. Then tap next.',
       runNext: 'Next step',
       runFinish: 'Finish',
       runDoneTitle: 'Routine done',
-      runDoneBody: 'The more you practise it in training, the easier it is in a match.',
+      runDoneBody: 'The more you practice it in training, the easier it is in a match.',
       runDone: 'Done',
       runAgain: 'Go through it again',
       tipTitle: 'When to use it',
@@ -1741,7 +1741,7 @@ export const translations = {
         pressure_moment: 'Use it when the pressure moment arrives.',
         own_situation: 'Use it whenever this situation comes up.',
       },
-      practiseTip: "Practise it in training until you can do it without thinking — in the match, you won't need your phone.",
+      practiseTip: "Practice it in training until you can do it without thinking — in the match, you won't need your phone.",
       arjunTitle: 'Arjun can help',
       arjunBody: 'Share your routine with Arjun to make it sharper, fit it to your sport, or work out what to do when it is not working.',
       askArjun: 'Talk to Arjun about it',
@@ -1750,7 +1750,7 @@ export const translations = {
     // My practice — a plain look-back (English-first; no Hindi copy needed).
     myPractice: {
       title: 'My practice',
-      intro: 'What you have practised, and what you said about how it went.',
+      intro: 'What you have practiced, and what you said about how it went.',
       loading: 'Loading',
       loadError: 'Could not load this right now. Try again later.',
       emptyTitle: 'Nothing here yet',
@@ -1869,7 +1869,7 @@ export const translations = {
       premiumActive:    'Premium · Active',
       cancelSub:        'Cancel subscription',
       cancelConfirm:    "Cancel your subscription? You\'ll keep Premium until the end of your billing period.",
-      cancelSuccess:    'Subscription cancelled. You\'ll have access until your billing period ends.',
+      cancelSuccess:    'Subscription canceled. You\'ll have access until your billing period ends.',
       planMonthly:      'Monthly plan',
       planYearly:       'Yearly plan',
       activeSince:      'Active since',
@@ -1939,7 +1939,7 @@ export const translations = {
       },
       safety: {
         heading:    'This matters.',
-        message:    "I\'m sorry you\'re feeling this. This goes beyond what a Self-Talk Card can help with right now. Please speak to a trusted adult, parent, coach, or school counsellor. This tool is for sport performance, not personal crisis support.",
+        message:    "I\'m sorry you\'re feeling this. This goes beyond what a Self-Talk Card can help with right now. Please speak to a trusted adult, parent, coach, or school counselor. This tool is for sport performance, not personal crisis support.",
         iCallLabel: 'iCall helpline: 9152987821',
         backBtn:    'Back to training',
       },
@@ -2154,7 +2154,7 @@ export const translations = {
       },
       practice: {
         title: 'Train your focus words',
-        body: 'Now practise bringing your mind back under distraction.',
+        body: 'Now practice bringing your mind back under distraction.',
         supportLine: 'Use Focus Lock to train your focus words for real moments in training and competition.',
         note: 'Best after you\'ve built your own focus words.',
         cta: 'Play Focus Lock',
@@ -2431,7 +2431,7 @@ export const translations = {
     },
     viz: {
       entry: {
-        arjun: 'Let’s practise one moment in your head.',
+        arjun: 'Let’s practice one moment in your head.',
         sub:   '5 minutes. One moment. One focus word.',
         cue: {
           found:   'This will be used in your visualization.',
@@ -2443,7 +2443,7 @@ export const translations = {
       step1: {
         progress: '1 of 5',
         prompt:   'What are you preparing for?',
-        sub:      'Pick the moment you want to practise in your head.',
+        sub:      'Pick the moment you want to practice in your head.',
         options: [
           'Start of match / first action',
           'First ball / first point / first touch',
@@ -2493,7 +2493,7 @@ export const translations = {
       step5: {
         progress: '5 of 5',
         heading:  'Mental rep done.',
-        moment:   { label: 'Moment you practised' },
+        moment:   { label: 'Moment you practiced' },
         cue:      { label: 'Your focus word' },
         response: {
           label: 'Pressure response',
@@ -2502,10 +2502,10 @@ export const translations = {
         },
         cue_missing_cta: 'Build one in Self-Talk Cards →',
         arjun: {
-          nervous:    'You practised the moment. Nerves are normal. Say your focus word when they come.',
+          nervous:    'You practiced the moment. Nerves are normal. Say your focus word when they come.',
           flat:       'Switched on. You know what to do first.',
           confident:  'Well done. Now do the same in the match.',
-          uncertain:  'One moment practised. That is enough to start.',
+          uncertain:  'One moment practiced. That is enough to start.',
         },
         xp:      '+15 MXP',
         primary: 'I\'m ready',
@@ -2514,9 +2514,9 @@ export const translations = {
       },
       intro: {
         title: 'Visualization',
-        desc: 'Imagine your next match going well, in detail. Practising in your head helps you play better.',
+        desc: 'Imagine your next match going well, in detail. Practicing in your head helps you play better.',
         duration: '5–10 min',
-        benefits: ['Practise big match moments in your head', 'Feel more confident before you play', 'Remember your focus word'],
+        benefits: ['Practice big match moments in your head', 'Feel more confident before you play', 'Remember your focus word'],
         start: "Let\'s visualize →",
       },
     },
@@ -2607,7 +2607,7 @@ export const translations = {
         pressureReset: { title: 'Pressure Reset',      desc: 'Controlled breathing · 3 min' },
         focusLock:  { title: 'Train Your Focus',      desc: 'Focus Lock · 60-second rep' },
         selftalk:   { title: 'Build Your Self-Talk Card', desc: 'Self-Talk Cards · 5 min' },
-        resetRally: { title: 'Practise Your Reset',   desc: 'Reset Rally · 60-second rep' },
+        resetRally: { title: 'Practice Your Reset',   desc: 'Reset Rally · 60-second rep' },
         debrief:    { title: 'Reflect and Learn',     desc: 'After Match / Training · 4 min' },
       },
       scoreLabel: (s) => s >= 90 ? 'Elite' : s >= 75 ? 'Sharp' : s >= 60 ? 'In Form' : s >= 40 ? 'Building Up' : 'Getting Started',
@@ -2703,7 +2703,7 @@ export const translations = {
       // trigger has no visible text, so `trigger` is its accessible name.
       aiAccess: {
         trigger:     'Reflection coaching access',
-        heading:     'Use reflections to personalise coaching',
+        heading:     'Use reflections to personalize coaching',
         body:        'Arjun can use your 10 most recent reflections to give more relevant coaching. You can turn this off anytime.',
         toggleLabel: 'Share recent reflections',
         // The frozen handoff's reassurance line is "Private and only used to
@@ -2712,7 +2712,7 @@ export const translations = {
         // stored, not end-to-end private), enforced by
         // mindJournalPage.test.js. The reassurance is kept, the absolute
         // claim is not.
-        privacy:     'Only used to personalise your coaching — never to score you.',
+        privacy:     'Only used to personalize your coaching — never to score you.',
         close:       'Close',
       },
       detail: {
@@ -2791,7 +2791,7 @@ export const translations = {
         doneBtn:          'Done',
         loadError:        'Could not load this setting',
       },
-      contextLabel:      'Let Arjun use my recent Mind Journal reflections to personalise coaching',
+      contextLabel:      'Let Arjun use my recent Mind Journal reflections to personalize coaching',
       contextDisclosure: 'Arjun may use your recent reflections as background so his coaching fits what is going on.',
       contextError:      'Could not save — please try again',
       // ── Unified reflection (PR 1) ────────────────────────────────────
@@ -2849,7 +2849,7 @@ export const translations = {
             after_a_mistake: 'Right after a mistake', close_score: 'A close score',
             crowd_or_noise: 'Crowd or noise', did_not_get_to_play: "I didn't get to play",
             made_a_mistake: 'I made a mistake', things_went_wrong_fast: 'Things went wrong quickly',
-            criticised_or_shouted_at: 'Someone criticised or shouted at me',
+            criticised_or_shouted_at: 'Someone criticized or shouted at me',
             compared_to_someone: 'I was compared to someone', left_out_or_benched: 'I was left out or benched',
             body_did_not_respond: "My body didn't do what I wanted", it_went_on_for_a_while: 'It went on for a while',
             executed_a_skill: 'I pulled off a skill', stayed_with_a_plan: 'I stuck to the plan',
@@ -2864,7 +2864,7 @@ export const translations = {
             trial_or_selection_day: 'Trial or selection day', waiting_for_a_decision: 'Waiting to hear back',
             got_selected: 'I got selected', not_selected: "I wasn't selected",
             watched_by_selectors: 'Selectors watching', competing_with_teammates: 'Competing with teammates',
-            travelling_for_it: 'Travelling for it',
+            travelling_for_it: 'Traveling for it',
             rest_day: 'A rest day', lighter_training: 'Lighter training',
             injured_during_play: 'I got injured while playing', in_rehab: 'Rehab work',
             first_session_back: 'My first session back', watching_others_train: 'Watching others train',
@@ -4344,7 +4344,7 @@ export const translations = {
       },
       safety: {
         heading:    'यह मायने रखता है।',
-        message:    'यह सुनकर दुख हुआ। यह एक Focus Card से बड़ी बात है। किसी trusted adult, parent, coach, या counsellor से बात करो। यह tool sport performance के लिए है।',
+        message:    'यह सुनकर दुख हुआ। यह एक Focus Card से बड़ी बात है। किसी trusted adult, parent, coach, या counselor से बात करो। यह tool sport performance के लिए है।',
         iCallLabel: 'iCall helpline: 9152987821',
         backBtn:    'Training पर वापस',
       },
@@ -4992,10 +4992,10 @@ export const translations = {
       },
       aiAccess: {
         trigger:     'रिफ्लेक्शन कोचिंग एक्सेस',
-        heading:     'कोचिंग को personalise करने के लिए रिफ्लेक्शन इस्तेमाल करो',
+        heading:     'कोचिंग को personalize करने के लिए रिफ्लेक्शन इस्तेमाल करो',
         body:        'अर्जुन तुम्हारे 10 सबसे नए रिफ्लेक्शन इस्तेमाल करके ज़्यादा काम की कोचिंग दे सकता है। इसे तुम कभी भी बंद कर सकते हो।',
         toggleLabel: 'हाल के रिफ्लेक्शन शेयर करो',
-        privacy:     'सिर्फ़ तुम्हारी कोचिंग को personalise करने के लिए — तुम्हें आँकने के लिए कभी नहीं।',
+        privacy:     'सिर्फ़ तुम्हारी कोचिंग को personalize करने के लिए — तुम्हें आँकने के लिए कभी नहीं।',
         close:       'बंद करो',
       },
       detail: {
@@ -5068,7 +5068,7 @@ export const translations = {
         doneBtn:          'हो गया',
         loadError:        'यह सेटिंग लोड नहीं हो सकी',
       },
-      contextLabel:      'अर्जुन को मेरे हाल के Mind Journal reflection इस्तेमाल करके कोचिंग personalise करने दें',
+      contextLabel:      'अर्जुन को मेरे हाल के Mind Journal reflection इस्तेमाल करके कोचिंग personalize करने दें',
       contextDisclosure: 'अर्जुन तुम्हारे हाल के reflection को पृष्ठभूमि के तौर पर इस्तेमाल कर सकता है ताकि उसकी कोचिंग तुम्हारी स्थिति से मेल खाए।',
       contextError:      'सेव नहीं हो सका — दोबारा कोशिश करें',
       reflection: {
@@ -5122,7 +5122,7 @@ export const translations = {
             after_a_mistake: 'गलती के तुरंत बाद', close_score: 'करीबी स्कोर',
             crowd_or_noise: 'भीड़ या शोर', did_not_get_to_play: 'मुझे खेलने नहीं मिला',
             made_a_mistake: 'मुझसे गलती हुई', things_went_wrong_fast: 'सब जल्दी बिगड़ गया',
-            criticised_or_shouted_at: 'किसी ने डांटा या criticise किया',
+            criticised_or_shouted_at: 'किसी ने डांटा या criticize किया',
             compared_to_someone: 'मेरी तुलना किसी से हुई', left_out_or_benched: 'मुझे बाहर रखा गया',
             body_did_not_respond: 'शरीर ने साथ नहीं दिया', it_went_on_for_a_while: 'यह काफी देर चला',
             executed_a_skill: 'मैंने एक skill अच्छे से की', stayed_with_a_plan: 'मैं प्लान पर टिका रहा',
