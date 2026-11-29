@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ArrowRight, Menu, X, ChevronDown, FlaskConical, Globe, Timer, Lock, MessageCircle, Check, HeartPulse, RotateCcw, ClipboardList, Users, Crosshair, MapPin, Clock } from 'lucide-react';
+import { ArrowRight, Menu, X, ChevronDown, FlaskConical, Globe, Timer, Lock, MessageCircle, HeartPulse, RotateCcw, ClipboardList, Users, Crosshair, MapPin, Clock } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { translations } from '../i18n/translations';
 import { ArjunLogo } from '../components/ArjunLogo';
@@ -245,23 +245,23 @@ function LandingPage() {
               { key: 'results', el: <RealScreen {...SCREENS.practice} />, label: s.results.label },
             ].map((step, i) => (
               <li key={step.key} className="flex shrink-0 snap-center flex-col items-center gap-3">
-                <div aria-hidden="true"><PhoneFrame maxWidth={220} share={0.6}>{step.el}</PhoneFrame></div>
                 <p className="flex items-center gap-2 text-[17px] font-semibold">
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-brand-500 text-[13px] font-bold text-white" aria-hidden="true">{i + 1}</span>
                   {step.label}
                 </p>
+                <div aria-hidden="true"><PhoneFrame maxWidth={220} share={0.6}>{step.el}</PhoneFrame></div>
               </li>
             ))}
           </ol>
         </section>
 
-        {/* ── Sound familiar? Real moments, in the athlete's own words ──── */}
+        {/* ── Why Arjun: real moments, in the athlete's own words ─────────── */}
         <section className="py-10 lg:py-16" data-testid="site-familiar">
           <div className="mx-auto max-w-5xl px-5">
-            <h2 className={H2}>{t.familiarTitle}</h2>
-            <p className={`mt-2 ${BODY}`}>{t.familiarSub}</p>
+            <h2 className={H2}>{t.whyTitle}</h2>
+            <p className={`mt-2 ${BODY}`}>{t.whySub}</p>
           </div>
-          <ul className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 lg:mx-auto lg:grid lg:max-w-5xl lg:grid-cols-3 lg:overflow-visible" aria-label={t.familiarTitle}>
+          <ul className="mt-6 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-4 lg:mx-auto lg:grid lg:max-w-5xl lg:grid-cols-3 lg:overflow-visible" aria-label={t.whyTitle}>
             {t.familiar.map(card => {
               const { Icon, tone } = FAMILIAR[card.key];
               return (
@@ -299,35 +299,6 @@ function LandingPage() {
                 );
               })}
             </ul>
-          </div>
-        </section>
-
-        {/* ── Why Arjun: tick table ─────────────────────────────────────── */}
-        <section className="bg-[#DCE5FF] py-10 text-inkblock lg:py-16">
-          <div className="mx-auto max-w-3xl px-5">
-            <h2 className={H2}>{t.whyTitle}</h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-[#4A5273]">{t.whySub}</p>
-            <div className="relative mt-5 rounded-[24px] bg-white px-3.5 pb-2 pt-1">
-              <span className="pointer-events-none absolute bottom-1.5 right-[84px] top-1.5 w-[70px] rounded-[35px] border-[3px] border-[#1B4DFF]" aria-hidden="true" />
-              <table className="w-full border-collapse text-[15px]">
-                <thead>
-                  <tr className="h-[52px]">
-                    <td />
-                    <th scope="col" className="w-[70px] font-semibold text-[#1B3FD1]">{t.whyCols.arjun}</th>
-                    <th scope="col" className="w-[70px] font-normal text-[#4A5273]">{t.whyCols.inPerson}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {t.whyRows.map(r => (
-                    <tr key={r.label} className="h-[50px] border-t border-[#E3E8F7]">
-                      <th scope="row" className="text-left font-normal text-[#4A5273]">{r.label}</th>
-                      <td className="text-center">{r.arjun ? <Check size={24} strokeWidth={3} className="mx-auto text-[#1B4DFF]" aria-label={t.yes} /> : <X size={20} strokeWidth={3} className="mx-auto text-[#9AA3C7]" aria-label={t.no} />}</td>
-                      <td className="text-center">{r.inPerson ? <Check size={20} strokeWidth={3} className="mx-auto text-[#4A5273]" aria-label={t.yes} /> : <X size={20} strokeWidth={3} className="mx-auto text-[#9AA3C7]" aria-label={t.no} />}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
           </div>
         </section>
 
@@ -385,14 +356,13 @@ function LandingPage() {
           </div>
         </section>
 
-        {/* ── Start for free (its own section, no price) — mint like the safety band; the founder section sits between them ── */}
+        {/* ── Start for free (no price): the Mind Challenge phone, ticks, the main button ── */}
         <section className="relative overflow-hidden bg-[#DDF7EE] pb-12 pt-10 text-inkblock lg:pb-16 lg:pt-16">
           <span className="absolute -bottom-12 -left-8 h-[120px] w-[120px] rounded-full bg-mint" aria-hidden="true" />
           <div className="relative mx-auto flex max-w-md flex-col items-center gap-4 px-5 text-center" data-testid="site-free-section">
-            <span className="flex h-14 w-14 items-center justify-center" aria-hidden="true"><ArjunLogo size={56} /></span>
-            <h2 className="text-[32px] leading-[1.05] font-extrabold tracking-[-0.02em]">
-              {t.freeTitleLead} <span className="rounded-xl bg-sun px-2 text-inkblock">{t.freeTitleWord}</span>
-            </h2>
+            <div role="img" aria-label={t.finalPhotoAlt} className="flex justify-center" data-testid="final-phone">
+              <PhoneFrame maxWidth={200} share={0.5}><RealScreen {...SCREENS.challenge} /></PhoneFrame>
+            </div>
             <ul className="flex gap-4 text-[15px]">
               {t.freePoints.map(p => (
                 <li key={p} className="flex items-center gap-1.5"><CheckDot className="h-5 w-5" tone="mint" />{p}</li>
@@ -440,28 +410,9 @@ function LandingPage() {
           </div>
         </section>
 
-        {/* ── Final call ─────────────────────────────────────────────────── */}
-        <section className="bg-sun pb-8 pt-10 text-inkblock">
-          <div className="mx-auto flex max-w-3xl flex-col items-center gap-4 px-5 text-center lg:flex-row lg:text-left">
-            <div role="img" aria-label={t.finalPhotoAlt} className="flex justify-center lg:shrink-0" data-testid="final-phone">
-              <PhoneFrame maxWidth={200} share={0.5}><RealScreen {...SCREENS.challenge} /></PhoneFrame>
-            </div>
-            <div className="flex w-full flex-col gap-3 lg:pl-6">
-              <h2 className="text-[26px] leading-tight font-extrabold">{t.finalTitle}</h2>
-              <button
-                type="button"
-                onClick={startFree}
-                className="flex min-h-[56px] items-center justify-center rounded-[18px] bg-brand-500 text-[16px] font-extrabold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inkblock focus-visible:ring-offset-2 lg:self-start lg:px-10"
-              >
-                {t.startFree}
-              </button>
-              <p className="text-[14px] font-semibold text-inkblock/80 lg:self-start" data-testid="site-no-card">{t.noCard}</p>
-            </div>
-          </div>
-        </section>
       </main>
 
-      {/* ── Footer — the same sun block as the last section, one piece ─── */}
+      {/* ── Footer — light sun block ──────────────────────────────────── */}
       <footer className="bg-[#FFE9A8] text-inkblock">
         <div className="mx-auto max-w-3xl px-5 pb-[calc(2rem+env(safe-area-inset-bottom))]">
           <div className="flex items-start justify-between gap-6 pt-8">

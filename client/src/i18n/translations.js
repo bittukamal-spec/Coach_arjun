@@ -519,8 +519,9 @@ export const translations = {
       },
       // "Sound familiar?" — real moments in the athlete's own words (Hinglish
       // quotes show Arjun gets how Indian athletes talk). Founder, Nov 2026.
-      familiarTitle: 'Sound familiar?',
-      familiarSub: 'The pressure Indian athletes really feel. Tell Arjun in English or Hinglish.',
+      // Founder, Nov 2026: this section is now "Why Arjun" (the old tick table is gone).
+      whyTitle: 'Why Arjun',
+      whySub: 'Not another motivation app. Arjun knows the pressure Indian athletes feel, and gives you a 2-minute skill you can use in your very next match.',
       familiar: [
         { key: 'nerves', title: 'Match nerves', quote: '“Match se pehle haath kaanp rahe hain.”', text: 'Calm your body before the start with a 2-minute breathing reset.', tags: ['Pre-match nerves', "Can't sleep", 'Shaky start'] },
         { key: 'mistake', title: 'After a mistake', quote: '“Ek galti ke baad dimaag wahi atak jaata hai.”', text: 'A quick reset so one error doesn’t turn into three.', tags: ['Bounce back', 'Next play', 'Self-talk'] },
@@ -538,19 +539,6 @@ export const translations = {
         { key: 'lang', big: 'Hinglish', label: 'Talk your way', text: 'Arjun replies the way you write' },
       ],
       noCard: 'No card needed. Free to start.',
-      whyTitle: 'Why Arjun',
-      whySub: 'A coach in your pocket for the everyday ups and downs of sport. For deep personal problems, a real expert is the right call.',
-      whyCols: { arjun: 'Arjun', inPerson: 'Face to face' },
-      yes: 'Yes',
-      no: 'No',
-      whyRows: [
-        { label: 'Any time, day or night', arjun: true, inPerson: false },
-        { label: 'Start today', arjun: true, inPerson: false },
-        { label: 'Daily 2-minute practice', arjun: true, inPerson: false },
-        { label: 'Low cost', arjun: true, inPerson: false },
-        { label: 'Knows your sport', arjun: true, inPerson: true },
-        { label: 'Deep personal problems', arjun: false, inPerson: true },
-      ],
       // Founder section (founder-approved, Nov 2026: real person, real credentials).
       founderEyebrow: 'Who built Arjun',
       founderTitle: 'Built by a sport psychology consultant',
@@ -570,8 +558,6 @@ export const translations = {
         { title: 'Parents can trust it', text: 'Under 18? A parent gives the go-ahead first.' },
         { title: 'Just between you two', text: 'Your chats stay private to you.' },
       ],
-      freeTitleLead: 'Start for',
-      freeTitleWord: 'free',
       freePoints: ['14 days free', 'Cancel anytime'],
       freeCta: 'Start for free',
       freeMore: "What's in Premium?",
@@ -586,7 +572,6 @@ export const translations = {
         { q: 'What happens after the free days?', a: 'You get 14 days of Premium free. Then choose a plan to keep talking to Arjun. Pressure Reset, Mental Routines and your Mind Journal stay free.' },
         { q: 'Can I cancel?', a: 'Yes, any time from your account. You keep Premium until the end of the period you paid for. See our Refund policy for refunds.' },
       ],
-      finalTitle: 'Ready to play your best?',
       finalPhotoAlt: 'The Arjun app on a phone, showing the Mind Challenge: How strong is your mind game?',
       footerPrivacy: 'Privacy',
       footerTerms: 'Terms',

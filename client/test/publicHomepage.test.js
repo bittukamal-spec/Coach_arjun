@@ -100,7 +100,7 @@ test('Made in India tiles are plain facts (no user counts or ratings)', () => {
 
 test('every Start free button says no card is needed', () => {
   assert.equal(site.noCard, 'No card needed. Free to start.');
-  assert.equal((landing.match(/data-testid="site-no-card"/g) || []).length, 4);
+  assert.equal((landing.match(/data-testid="site-no-card"/g) || []).length, 3);
 });
 
 // ── 2. Content stays honest ─────────────────────────────────────────────────
@@ -120,10 +120,25 @@ test('no prices on the home page — prices live only on /premium and /plans', (
   assert.match(premium, /to="\/plans"/);
 });
 
-test('the tick table is honest: in person wins for deep personal problems', () => {
-  const row = site.whyRows.find(r => r.label === 'Deep personal problems');
-  assert.equal(row.arjun, false);
-  assert.equal(row.inPerson, true);
+test('the page stays honest that Arjun is not therapy (the old tick table is gone)', () => {
+  assert.equal(site.whyRows, undefined);
+  const therapy = site.faqs.find(f => f.q === 'Is Arjun therapy?');
+  assert.match(therapy.a, /^No\./);
+  assert.match(therapy.a, /iCall and KIRAN/);
+});
+
+test('Why Arjun heads the real-moment cards; How Arjun helps shows each step name above its phone', () => {
+  assert.equal(site.whyTitle, 'Why Arjun');
+  assert.match(landing, /data-testid="site-familiar"[\s\S]*?\{t\.whyTitle\}/);
+  const li = landing.slice(landing.indexOf('<li key={step.key}'), landing.indexOf('</li>', landing.indexOf('<li key={step.key}')));
+  assert.ok(li.indexOf('{step.label}') < li.indexOf('<PhoneFrame'), 'label sits above the phone');
+});
+
+test('Start for free shows the Mind Challenge phone instead of the logo and big heading; no separate final section', () => {
+  const free = landing.slice(landing.indexOf('data-testid="site-free-section"'));
+  assert.match(free.slice(0, 600), /SCREENS\.challenge/);
+  assert.doesNotMatch(landing, /finalTitle|freeTitleLead/);
+  assert.equal((landing.match(/SCREENS\.challenge/g) || []).length, 1);
 });
 
 test('the safety block names the real safeguards', () => {
