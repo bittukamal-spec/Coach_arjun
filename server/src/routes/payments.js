@@ -126,7 +126,8 @@ router.post('/create-subscription', authenticate, async (req, res) => {
     const subscription = await razorpay.subscriptions.create({
       plan_id:         planId,
       customer_notify: 1,
-      total_count:     planType === 'yearly' ? 12 : 120,
+      // 'monthly' = the 6-month One season plan (founder, Dec 2026): 20 cycles = 10 years.
+      total_count:     planType === 'yearly' ? 12 : 20,
       notes:           { userId: req.userId, planType },
     });
 

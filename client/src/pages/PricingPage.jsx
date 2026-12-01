@@ -59,8 +59,8 @@ export default function PricingPage() {
         // another of the founder's sites.
         image:           `${window.location.origin}/brand/arjun/teer-icon-512.png`,
         description:     planType === 'monthly'
-          ? 'Mental Performance Coaching — Monthly'
-          : 'Mental Performance Coaching — Yearly',
+          ? 'Mental Performance Coaching — One season (6 months)'
+          : 'Mental Performance Coaching — Full year',
         handler: function () {
           // Payment captured — navigate to success page.
           // Tier upgrade happens only when webhook fires (backend).
