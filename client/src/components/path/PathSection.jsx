@@ -6,6 +6,10 @@ import Teer from '../visuals/Teer';
 import { usePath, pathText, CHAPTER_LOOK, STEP_ORDER, nextHref, nextLabel, takeNewlyFinished, planText, chapterAt } from './pathData';
 import { SKILLS, SKILL_BAR, challengeText, daysUntil, useMindChallenge } from './mindChallengeData';
 import { markFromPath } from '../../utils/practiceReturn';
+import usePlan from '../../hooks/usePlan';
+import { lockedForTrial } from '../../utils/trialLock';
+import { ProLockBadge } from '../pro/GoProTag';
+import { translations } from '../../i18n/translations';
 
 // "Your path" on the Train tab: the chapters as a winding road, the current
 // chapter with its 4 steps, and one Next button (docs/PATH-STRATEGY.md).
@@ -17,6 +21,9 @@ export default function PathSection() {
   const c = challengeText(language);
   const { state: mc } = useMindChallenge();
   const navigate = useNavigate();
+  // Free trial (Dec 2026): only Chapter 1 / Level 1 is open; the rest shows 🔒 Pro.
+  const { locked: trialLocked } = usePlan();
+  const pro = (translations[language] || translations.en).pro || translations.en.pro;
   // The Mind Challenge card above shows when one can be played; the stats
   // mini card shows the rest of the time.
   const showStats = !!(mc?.latest && !mc.canTake);
@@ -53,7 +60,14 @@ export default function PathSection() {
           <p className="mt-1 text-[14px]">{t.levelsNextLine(t.chapters[path.next.chapterKey]?.title, path.next.level)}</p>
         </div>
       )}
-      {!path.next ? (
+      {path.next && trialLocked && lockedForTrial(path, path.next.chapterKey, path.next.level) ? (
+        <div className="mt-3 rounded-[24px] bg-brand-500 p-5 text-white" data-testid="path-pro-lock">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-1 text-[12px] font-extrabold text-inkblock"><Lock size={12} aria-hidden="true" />{pro.badge}</span>
+          <p className="mt-3 text-[19px] font-extrabold leading-tight">{pro.unlockChapter}</p>
+          <p className="mt-1 text-[14px] text-white/85">{pro.unlockChapterLine}</p>
+          <button type="button" onClick={() => navigate('/pricing')} className="mt-4 flex min-h-[56px] w-full items-center justify-center rounded-[18px] bg-sun text-[16px] font-extrabold text-inkblock focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">{pro.goPro}</button>
+        </div>
+      ) : !path.next ? (
         <div className="mt-3 rounded-[20px] bg-mint p-4 text-inkblock">
           <p className="text-[16px] font-extrabold">{t.finishedTitle}</p>
           <p className="mt-1 text-[14px]">{t.finishedLine}</p>
@@ -113,7 +127,7 @@ export default function PathSection() {
 
       <h3 className="mt-6 text-[16px] font-extrabold text-ink">{t.roadTitle}</h3>
       <p className="mt-0.5 text-[13px] text-slt">{t.roadLine}</p>
-      <PathRoad path={path} t={t} />
+      <PathRoad path={path} t={t} trialLocked={trialLocked} />
     </section>
   );
 }
@@ -124,7 +138,7 @@ export default function PathSection() {
 const ROAD_X = [50, 76, 28, 70, 30, 58];
 const ROAD_GAP = 128;
 
-function PathRoad({ path, t }) {
+function PathRoad({ path, t, trialLocked = false }) {
   const n = path.chapters.length;
   const height = 80 + (n - 1) * ROAD_GAP + 70;
   const pts = path.chapters.map((_, i) => ({ x: ROAD_X[i % ROAD_X.length], y: 80 + i * ROAD_GAP }));
@@ -157,6 +171,7 @@ function PathRoad({ path, t }) {
                 {done ? <Check size={26} strokeWidth={3} /> : current ? <Icon size={34} /> : <Lock size={18} className="text-slt" />}
               </span>
               <span className={`whitespace-nowrap rounded-full bg-dark-900/90 px-2 text-[13px] font-bold ${current ? 'text-ink text-[15px] font-extrabold' : done ? 'text-ink' : 'text-slt'}`}>{ch.title}</span>
+              {trialLocked && i > 0 && <ProLockBadge />}
             </span>
           );
           const teerRight = p.x < 55;

@@ -451,8 +451,8 @@ function AccountPage({ view = 'main' }) {
                   {trialDaysRemaining === 0 ? t.trialEnded : t.trialDaysLeft(trialDaysRemaining)}
                 </span>
               </span>
-              <button onClick={() => navigate('/pricing')} className="min-h-[44px] px-3.5 rounded-[14px] bg-white text-brand-700 text-[13px] font-extrabold">
-                {t.planDetails}
+              <button onClick={() => navigate('/pricing')} className="min-h-[44px] px-4 rounded-[14px] bg-sun text-inkblock text-[13px] font-extrabold" data-testid="account-go-pro">
+                {((translations[language] || translations.en).pro || translations.en.pro).goPro}
               </button>
             </div>
           )}

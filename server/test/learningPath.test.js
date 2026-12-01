@@ -223,3 +223,30 @@ test('levels: practice counts for a higher level only after its lesson was read'
   const after = stepsToRecord(p, { toolTypes: [{ toolType: 'body_reset', at: new Date('2026-11-11') }], journalAt: [] });
   assert.ok(after.find(s => s.chapterKey === 'calm:2' && s.stepKey === 'practise'));
 });
+
+// ── Free-trial lock (founder, Dec 2026) ────────────────────────────────────
+test('API: without Pro only the first chapter Level 1 is open; the path says access.pro', async () => {
+  const store = createPathStore(fakePrisma({ priority: 'pressure_increases' }));
+  const app = express();
+  app.use(express.json());
+  app.use('/api/path', createPathRouter({ store, getPro: async () => false }));
+  const server = await new Promise(r => { const s = app.listen(0, '127.0.0.1', () => r(s)); });
+  const base = `http://127.0.0.1:${server.address().port}/api/path`;
+  const auth = { Authorization: `Bearer ${jwt.sign({ userId: 'u1' }, SECRET)}`, 'Content-Type': 'application/json' };
+  try {
+    const first = await (await fetch(base, { headers: auth })).json();
+    assert.deepEqual(first.access, { pro: false });
+    const ok = await fetch(`${base}/steps`, { method: 'POST', headers: auth, body: JSON.stringify({ chapterKey: 'calm', stepKey: 'learn' }) });
+    assert.equal(ok.status, 200, 'chapter 1, level 1 stays free');
+    for (const s of ['practise']) await fetch(`${base}/steps`, { method: 'POST', headers: auth, body: JSON.stringify({ chapterKey: 'calm', stepKey: s }) });
+    await fetch(`${base}/steps`, { method: 'POST', headers: auth, body: JSON.stringify({ chapterKey: 'calm', stepKey: 'play', outcome: 'helped' }) });
+  } finally { await new Promise(r => server.close(r)); }
+});
+
+test('trial lock rule: only the first chapter at Level 1 is open without Pro', () => {
+  const { lockedForTrial } = require('../src/routes/path');
+  const path = { chapters: [{ key: 'calm' }, { key: 'focus' }] };
+  assert.equal(lockedForTrial(path, 'calm', 1), false);
+  assert.equal(lockedForTrial(path, 'calm', 2), true);
+  assert.equal(lockedForTrial(path, 'focus', 1), true);
+});

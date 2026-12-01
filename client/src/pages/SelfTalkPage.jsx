@@ -12,6 +12,8 @@ import { PracticeHeader, PracticeIntro } from '../components/practice/PracticeSh
 import { FocusArt } from '../components/visuals/TrainArt';
 import { practiceHome } from '../utils/practiceReturn';
 import { introExamples } from '../i18n/sportExamples';
+import usePlan from '../hooks/usePlan';
+import ProLockedScreen from '../components/pro/ProLockedScreen';
 
 const TI = translations.en.toolIntro;
 
@@ -24,6 +26,9 @@ export default function SelfTalkPage() {
   const [screen, setScreen] = useState(1);
   useScrollTopOnChange(screen);
   useToneStatusBar('coral');
+  // Self-Talk Cards are written with Arjun (AI), so the builder is Arjun Pro
+  // during the free trial (founder, Dec 2026). Saved cards stay in the deck.
+  const { locked } = usePlan();
   const [form, setForm] = useState({
     sport: user?.sport || '',
     roleOrPosition: user?.position || '',
@@ -150,6 +155,8 @@ export default function SelfTalkPage() {
   const Header = ({ progress }) => <PracticeHeader onBack={goBack} progress={progress} />;
 
   // ── SCREEN 1: Learn ──────────────────────────────────────────────────────
+  if (locked) return <ProLockedScreen line={(translations[language] || translations.en).pro.generateLocked} />;
+
   if (screen === 1) return (
     <PracticeIntro
       steps={TI.selfTalk.steps}

@@ -105,6 +105,22 @@ function isEntitled(user) {
   return false;
 }
 
+// ── Free-trial limits (founder, Dec 2026): 10 chat messages a day for trial
+// athletes; Pro = paid tier or an active pilot grant (services/access).
+const { TRIAL_DAILY_MESSAGES, isProUser, countMessagesToday, createTrialDailyLimit, createRequirePro } = require('../services/access/trialLimits');
+function isPro(user) { return isProUser(user, hasPilotAccess); }
+// By user id, for routes outside chat.js (fails open like isTrialActive).
+async function isProById(userId) {
+  try {
+    const user = await prisma.user.findUnique({ where: { id: userId }, select: PILOT_SELECT });
+    return isPro(user);
+  } catch {
+    return true;
+  }
+}
+const trialDailyLimit = createTrialDailyLimit({ prisma, hasPilotAccess, screenSafetyText, userSelect: PILOT_SELECT });
+const requirePro = createRequirePro({ prisma, hasPilotAccess, userSelect: PILOT_SELECT });
+
 // ── Middleware: block free users whose 14-day trial (and any pilot grant)
 // has ended ─────────────────────────────────────────────────────────────
 
@@ -927,7 +943,7 @@ router.get('/usage', authenticate, async (req, res) => {
     const pilotAccess = hasPilotAccess(user);
 
     if (user?.tier === 'premium') {
-      return res.json({ isPremium: true, trialDaysRemaining: null, hasPilotAccess: pilotAccess });
+      return res.json({ isPremium: true, trialDaysRemaining: null, hasPilotAccess: pilotAccess, plan: 'pro' });
     }
 
     const trialStart = user?.trialStarted || user?.createdAt;
@@ -936,7 +952,11 @@ router.get('/usage', authenticate, async (req, res) => {
       : 0;
     const trialDaysRemaining = Math.max(0, TRIAL_DAYS - daysSinceStart);
 
-    res.json({ isPremium: false, trialDaysRemaining, hasPilotAccess: pilotAccess });
+    // plan: 'pro' (pilot grant) | 'trial' | 'ended' — drives the Go Pro
+    // tags and locks in the app. Trial athletes also get today's message count.
+    const plan = pilotAccess ? 'pro' : (trialDaysRemaining > 0 ? 'trial' : 'ended');
+    const usedToday = plan === 'pro' ? null : await countMessagesToday(prisma, req.userId).catch(() => 0);
+    res.json({ isPremium: false, trialDaysRemaining, hasPilotAccess: pilotAccess, plan, dailyLimit: TRIAL_DAILY_MESSAGES, usedToday });
   } catch {
     res.status(500).json({ error: 'Server error' });
   }
@@ -944,7 +964,7 @@ router.get('/usage', authenticate, async (req, res) => {
 
 // ── POST /api/chat/message — send a message, stream Claude's response ─────
 
-router.post('/message', authenticate, aiLimiter, requireGuardianConsent, checkFreeLimit, async (req, res) => {
+router.post('/message', authenticate, aiLimiter, requireGuardianConsent, checkFreeLimit, trialDailyLimit, async (req, res) => {
   if (!process.env.ANTHROPIC_API_KEY) {
     return res.status(503).json({
       error: 'AI coaching is not configured. Add ANTHROPIC_API_KEY to your server .env file.',
@@ -1775,5 +1795,8 @@ module.exports.checkFreeLimit = checkFreeLimit;
 module.exports.isTrialActive  = isTrialActive;
 module.exports.isEntitled     = isEntitled;
 module.exports.hasPilotAccess = hasPilotAccess;
+module.exports.isPro          = isPro;
+module.exports.isProById      = isProById;
+module.exports.requirePro     = requirePro;
 module.exports.buildSystemPrompt = buildSystemPrompt;
 module.exports.buildCoachingStateSection = buildCoachingStateSection;

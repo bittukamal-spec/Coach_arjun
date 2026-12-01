@@ -14,6 +14,8 @@ import { JournalArt } from '../components/visuals/HomeArt';
 import Teer from '../components/visuals/Teer';
 import PilotCommunicationPopup from '../components/pilotCommunications/PilotCommunicationPopup';
 import CurrentPracticeCard from '../components/home/CurrentPracticeCard';
+import usePlan from '../hooks/usePlan';
+import { GoProTag } from '../components/pro/GoProTag';
 
 // Problem shortcuts — all four enter Coach with a visible, unsent prefill
 // instead of jumping straight to a tool. Stable internal starter values,
@@ -38,6 +40,8 @@ export default function Dashboard() {
   const { user, language } = useAuth();
   const hi = language === 'hi';
   const pathApi = usePath();
+  // Free trial / ended: a Go Pro tag beside the greeting (founder, Dec 2026).
+  const { locked } = usePlan();
 
   // ── derived ────────────────────────────────────────────────────────────────
   const L = translations[language] || translations.en;
@@ -70,7 +74,10 @@ export default function Dashboard() {
             {t.greeting(firstName)}
           </h1>
           </div>
-          <Navbar bare />
+          <div className="flex shrink-0 items-center gap-2">
+            {locked && <GoProTag />}
+            <Navbar bare />
+          </div>
         </div>
 
         {/* ── MIND CHALLENGE — Hook Model trigger; only when one can be played */}
@@ -118,7 +125,7 @@ export default function Dashboard() {
             <YourWordsTile />
             <NextMatchTile api={pathApi} />
             <ToolTile to="/my-practice" tone="brand" title={tt.myPractice} art={<PracticeLogArt />} />
-            <ToolTile to="/weekly-reviews" tone="ink" title={tt.weeklyShort} art={<PracticeLogArt />} />
+            <ToolTile to="/weekly-reviews" tone="ink" title={tt.weeklyShort} art={<PracticeLogArt />} {...(locked ? { badge: `🔒 ${(translations[language] || translations.en).pro.badge}`, badgeTone: 'sun' } : {})} />
           </div>
         </section>
 

@@ -14,7 +14,22 @@ const { screenSafetyText, recordSafetyEvent, getSafetyGuidance } = require('../s
 const { isPickableDay, matchPhase } = require('../services/path/matchDay');
 const { createPathStore } = require('../services/path/pathService');
 
-function createPathRouter({ store } = {}) {
+// Trial lock (founder, Dec 2026): without Arjun Pro only the first chapter's
+// Level 1 is open; the rest stays visible but locked. Fails open (Pro) when
+// the lookup fails, like the other entitlement checks.
+async function defaultGetPro(userId) {
+  try {
+    return await require('./chat').isProById(userId);
+  } catch {
+    return true;
+  }
+}
+
+function lockedForTrial(path, chapterKey, level) {
+  return chapterKey !== path.chapters[0]?.key || Number(level) > 1;
+}
+
+function createPathRouter({ store, getPro = defaultGetPro } = {}) {
   const router = express.Router();
   let pathStore = store;
   const getStore = () => {
@@ -27,7 +42,8 @@ function createPathRouter({ store } = {}) {
 
   router.get('/', authenticate, async (req, res) => {
     try {
-      res.json(await getStore().getPath(req.userId));
+      const [path, pro] = await Promise.all([getStore().getPath(req.userId), getPro(req.userId)]);
+      res.json({ ...path, access: { pro } });
     } catch (err) {
       console.error('[path] GET error:', err?.message);
       res.status(500).json({ error: 'Server error' });
@@ -51,8 +67,11 @@ function createPathRouter({ store } = {}) {
       if (!chapter || !levelState || levelState.status === 'locked') {
         return res.status(409).json({ error: 'Chapter not open yet' });
       }
+      if (lockedForTrial(path, chapterKey, level) && !(await getPro(req.userId))) {
+        return res.status(403).json({ error: 'This is an Arjun Pro feature.', code: 'PRO_REQUIRED' });
+      }
       await s.record(req.userId, { chapterKey: levelKey(chapterKey, level), stepKey, outcome: stepKey === 'play' ? outcome : null });
-      res.json(await s.getPath(req.userId));
+      res.json({ ...(await s.getPath(req.userId)), access: { pro: await getPro(req.userId) } });
     } catch (err) {
       console.error('[path] POST error:', err?.message);
       res.status(500).json({ error: 'Server error' });
@@ -80,7 +99,7 @@ function createPathRouter({ store } = {}) {
     try {
       const s = getStore();
       await s.setPlan(req.userId, plan);
-      res.json(await s.getPath(req.userId));
+      res.json({ ...(await s.getPath(req.userId)), access: { pro: await getPro(req.userId) } });
     } catch (err) {
       console.error('[path] plan error:', err?.message);
       res.status(500).json({ error: 'Server error' });
@@ -95,7 +114,7 @@ function createPathRouter({ store } = {}) {
     try {
       const s = getStore();
       await s.setMatch(req.userId, day, type);
-      res.json(await s.getPath(req.userId));
+      res.json({ ...(await s.getPath(req.userId)), access: { pro: await getPro(req.userId) } });
     } catch (err) {
       console.error('[path] match error:', err?.message);
       res.status(500).json({ error: 'Server error' });
@@ -117,7 +136,7 @@ function createPathRouter({ store } = {}) {
       }
       const chapterKey = path.finished ? null : path.currentKey;
       await s.reviewMatch(req.userId, { feel, used, chapterKey });
-      res.json(await s.getPath(req.userId));
+      res.json({ ...(await s.getPath(req.userId)), access: { pro: await getPro(req.userId) } });
     } catch (err) {
       console.error('[path] review error:', err?.message);
       res.status(500).json({ error: 'Server error' });
@@ -129,3 +148,4 @@ function createPathRouter({ store } = {}) {
 
 module.exports = createPathRouter();
 module.exports.createPathRouter = createPathRouter;
+module.exports.lockedForTrial = lockedForTrial;

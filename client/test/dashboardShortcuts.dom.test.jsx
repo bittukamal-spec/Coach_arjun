@@ -123,7 +123,9 @@ describe('Dashboard problem shortcuts — real router integration', () => {
     // Mind Challenge card (Hook Model trigger), shown only when one can be played,
     // and the "Your next step" card (path + challenge state, to show one ask at a time).
     const calledPaths = apiFetch.mock.calls.map((c) => c[0]);
+    // Also the plan check for the Go Pro tag (Dec 2026), read-only.
     expect(calledPaths.sort()).toEqual([
+      '/api/chat/usage',
       '/api/mind-challenge',
       '/api/mind-challenge',
       '/api/path',

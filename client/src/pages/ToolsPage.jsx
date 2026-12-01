@@ -10,6 +10,7 @@ import { JournalArt } from '../components/visuals/HomeArt';
 import { usePath, matchPhase } from '../components/path/pathData';
 import MatchMoment from '../components/match/MatchMoment';
 import { clearFromPath } from '../utils/practiceReturn';
+import usePlan from '../hooks/usePlan';
 
 // "Start here" (onboarding v2): the tool that fits what the athlete notices
 // first under pressure — body → Pressure Reset, thoughts → Focus Cards,
@@ -40,6 +41,9 @@ const SECTIONS = {
 
 export default function ToolsPage() {
   const { language } = useAuth();
+  // Free trial (Dec 2026): Weekly reviews shows a 🔒 Pro badge.
+  const { locked } = usePlan();
+  const proT = (translations[language] || translations.en).pro || translations.en.pro;
   const L = translations[language] || translations.en;
   const t = L.trainPage;
   const tt = L.toolsPage || translations.en.toolsPage;
@@ -88,7 +92,10 @@ export default function ToolsPage() {
             <h2 id={`tools-${id}`} className="px-5 text-[12px] font-extrabold uppercase tracking-[0.1em] text-slt">{tt.sections[id]}</h2>
             <div className="mt-2 flex snap-x snap-mandatory scroll-px-5 gap-2.5 overflow-x-auto px-5 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {SECTIONS[id].map(tool => (
-                <ToolTile key={tool.key} to={tool.to} tone={tool.tone} title={name(tool.key)} art={tool.art} />
+                <ToolTile
+                  key={tool.key} to={tool.to} tone={tool.tone} title={name(tool.key)} art={tool.art}
+                  {...((tool.key === 'weekly' || tool.key === 'focusCard') && locked ? { badge: `🔒 ${proT.badge}`, badgeTone: 'sun' } : {})}
+                />
               ))}
             </div>
           </section>

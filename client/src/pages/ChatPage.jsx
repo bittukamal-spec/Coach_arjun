@@ -1,6 +1,6 @@
 import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
-import { Info, History, Eye, RotateCcw, ClipboardList, NotebookPen, MessageSquare, Target, RefreshCw, Layers, Dumbbell, GraduationCap, ChevronLeft, X, MoreVertical } from 'lucide-react';
+import { Info, History, Eye, RotateCcw, ClipboardList, NotebookPen, MessageSquare, Target, RefreshCw, Layers, Dumbbell, GraduationCap, ChevronLeft, X, MoreVertical, Lock } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { translations } from '../i18n/translations';
 import { apiFetch } from '../api';
@@ -847,8 +847,9 @@ function ChatPage() {
     setOutcomeChoices(null);
     setRoutineProposal(null);
 
+    const userMsgId = 'user-' + Date.now();
     if (!isSessionStart) {
-      setMessages(prev => [...prev, { id: 'user-' + Date.now(), role: 'user', content: trimmed }]);
+      setMessages(prev => [...prev, { id: userMsgId, role: 'user', content: trimmed }]);
     }
 
     setWaitingForFirst(true);
@@ -868,8 +869,21 @@ function ChatPage() {
 
       if (!res.ok) {
         const body = await res.json().catch(() => ({}));
+        // Free trial: 10 messages a day (Dec 2026). Not an error — take the
+        // message back into the composer and show the Go Pro lock instead.
+        if (res.status === 429 && body.code === 'DAILY_LIMIT') {
+          setUsage(prev => ({ ...prev, usedToday: body.limit ?? prev.dailyLimit ?? 10 }));
+          if (!isSessionStart) {
+            setMessages(prev => prev.filter(m => m.id !== userMsgId));
+            setInput(trimmed);
+          }
+          return;
+        }
         if (res.status === 429) setUsage(prev => ({ ...prev, trialDaysRemaining: 0 }));
         throw new Error(body.error || 'Request failed');
+      }
+      if (!isSessionStart) {
+        setUsage(prev => (prev.plan === 'trial' ? { ...prev, usedToday: (prev.usedToday || 0) + 1 } : prev));
       }
 
       const streamId = 'stream-' + Date.now();
@@ -1091,7 +1105,13 @@ function ChatPage() {
   // Backend is authoritative on pilot expiry (GET /api/chat/usage's
   // hasPilotAccess) — never re-derive pilotAccessUntil math here. An active
   // pilot grant keeps Coach open even at trialDaysRemaining === 0.
-  const atLimit     = !usage.isPremium && !usage.hasPilotAccess && usage.trialDaysRemaining === 0;
+  const trialEnded  = !usage.isPremium && !usage.hasPilotAccess && usage.trialDaysRemaining === 0;
+  // Free trial (Dec 2026): 10 messages a day, then a Go Pro lock until tomorrow.
+  const onTrial     = usage.plan === 'trial';
+  const dailyLimit  = usage.dailyLimit || 10;
+  const leftToday   = onTrial ? Math.max(0, dailyLimit - (usage.usedToday || 0)) : null;
+  const dailyHit    = onTrial && leftToday === 0;
+  const atLimit     = trialEnded || dailyHit;
   const hasMessages = messages.length > 0;
 
   // ─────────────────────────────────────────────────────────────────────────
@@ -1417,14 +1437,23 @@ function ChatPage() {
         <div className="max-w-2xl mx-auto relative pointer-events-auto">
 
           {atLimit && (
-            <div className="mb-3 flex flex-col sm:flex-row sm:items-center gap-2 bg-amber-950/30 border border-amber-700/40 rounded-2xl px-4 py-3">
-              <p className="text-sm text-amber-400 flex-1">
-                🔒 {t.limitReached} {t.upgradePrompt}.
+            <div className="mb-3 flex items-center gap-3 rounded-2xl bg-brand-500 px-4 py-3 text-white" data-testid="chat-limit">
+              <Lock size={18} className="shrink-0" aria-hidden="true" />
+              <p className="flex-1 text-sm leading-snug">
+                {dailyHit ? t.dailyLimitReached(dailyLimit) : t.limitReached}{' '}
+                <span className="text-white/85">{t.dailyLimitHint}</span>
               </p>
-              <button onClick={() => navigate('/pricing')} className="text-xs font-semibold text-white bg-brand-600 hover:bg-brand-700 px-4 py-2 rounded-xl transition-colors whitespace-nowrap">
-                {t.upgrade}
+              <button onClick={() => navigate('/pricing')} className="min-h-[44px] shrink-0 rounded-xl bg-sun px-4 text-sm font-extrabold text-inkblock focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
+                {t.goPro}
               </button>
             </div>
+          )}
+
+          {onTrial && !atLimit && (
+            <p className="mb-2 text-center text-[12.5px] text-slt" data-testid="chat-left">
+              {t.messagesLeft(leftToday, dailyLimit)} ·{' '}
+              <button type="button" onClick={() => navigate('/pricing')} className="font-bold text-brand-500 underline underline-offset-2">{t.goPro}</button>
+            </p>
           )}
 
           {showBreakReminder && (
@@ -1453,7 +1482,7 @@ function ChatPage() {
               onChange={e => setInput(e.target.value)}
               onKeyDown={handleKeyDown}
               placeholder={
-                atLimit ? '🔒 ' + t.limitReached
+                atLimit ? '🔒 ' + (dailyHit ? t.dailyLimitPlaceholder : t.limitReached)
                 : !hasMessages ? t.emptyInputHint
                 : t.placeholder
               }

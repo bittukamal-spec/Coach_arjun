@@ -5,6 +5,8 @@ import { ChevronDown, ChevronUp } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { translations } from '../i18n/translations';
 import { apiFetch } from '../api';
+import usePlan from '../hooks/usePlan';
+import ProLockedScreen from '../components/pro/ProLockedScreen';
 import { PageHeader, SectionLabel } from '../components/ui';
 
 // ─── Weekly Reviews — weekly coaching summaries OUTSIDE the live chat ────────
@@ -40,12 +42,18 @@ export default function WeeklyReviewsPage() {
   const [reports, setReports]   = useState(null); // null = loading, false = error
   const [expandedId, setExpandedId] = useState(null);
 
+  // Weekly reviews are Arjun Pro (founder, Dec 2026).
+  const { locked } = usePlan();
+  const proT = (translations[language] || translations.en).pro || translations.en.pro;
+
   useEffect(() => {
     apiFetch('/api/weekly-reports', { headers: { Authorization: `Bearer ${token}` } })
       .then(r => r.ok ? r.json() : Promise.reject())
       .then(d => setReports(Array.isArray(d) ? d : []))
       .catch(() => setReports(false));
   }, [token]);
+
+  if (locked) return <ProLockedScreen title={proT.weeklyLocked} line={proT.weeklyLockedLine} />;
 
   return (
     <div className="min-h-screen bg-dark-900 pb-[calc(7.5rem+env(safe-area-inset-bottom))]">

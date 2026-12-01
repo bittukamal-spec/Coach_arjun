@@ -31,6 +31,7 @@ import ResetPasswordPage from './pages/ResetPasswordPage';
 import GuardianConsentPage from './pages/GuardianConsentPage';
 import PricingPage from './pages/PricingPage';
 import PremiumPage from './pages/site/PremiumPage';
+import PathProGate from './components/pro/PathProGate';
 import PlansPage from './pages/site/PlansPage';
 import PaymentSuccessPage from './pages/PaymentSuccessPage';
 import MindJournalPage from './pages/MindJournalPage';
@@ -405,7 +406,7 @@ function App() {
         path="/path/:chapterKey"
         element={
           <ProtectedRoute requireOnboarding={true}>
-            <PathChapterPage />
+            <PathProGate><PathChapterPage /></PathProGate>
           </ProtectedRoute>
         }
       />
@@ -438,7 +439,7 @@ function App() {
         path="/path/:chapterKey/learn"
         element={
           <ProtectedRoute requireOnboarding={true}>
-            <PathLessonPage />
+            <PathProGate><PathLessonPage /></PathProGate>
           </ProtectedRoute>
         }
       />
@@ -446,7 +447,7 @@ function App() {
         path="/path/:chapterKey/reflect"
         element={
           <ProtectedRoute requireOnboarding={true}>
-            <PathReflectPage />
+            <PathProGate><PathReflectPage /></PathProGate>
           </ProtectedRoute>
         }
       />

@@ -6,6 +6,18 @@ import { onboardingV2En, onboardingV2Hi } from './onboardingV2.js';
 
 export const translations = {
   en: {
+    // Arjun Pro badges and locks (founder, Dec 2026).
+    pro: {
+      goPro: 'Go Pro',
+      badge: 'Pro',
+      lockedTitle: 'This is part of Arjun Pro',
+      unlockChapter: 'Unlock the next chapter with Pro',
+      unlockChapterLine: 'Your free trial includes Chapter 1. Go Pro to keep training.',
+      weeklyLocked: 'Weekly reviews are part of Arjun Pro',
+      weeklyLockedLine: 'Every week, Arjun looks back at your training and what helped.',
+      noteLocked: "Arjun's personal note is part of Pro",
+      generateLocked: 'In Pro, Arjun writes your Self-Talk Cards with you, in your own words.',
+    },
     // ── Public website (Playbook redesign, Nov 2026). English only (Hindi UI
     // is off); pages fall back to translations.en.site. Prices live in
     // constants/plans.js, never in copy.
@@ -1502,6 +1514,12 @@ export const translations = {
       limitReached: 'Your 14-day free trial has ended.',
       upgradePrompt: 'Upgrade to Pro for unlimited coaching',
       upgrade: 'Upgrade — from ₹167/mo',
+      // Free trial: 10 messages a day (founder, Dec 2026).
+      dailyLimitReached: (n) => `You've used your ${n} free messages for today.`,
+      dailyLimitHint: 'Go Pro for unlimited chats with Arjun.',
+      messagesLeft: (left, total) => `${left} of ${total} free messages left today`,
+      dailyLimitPlaceholder: 'More messages tomorrow',
+      goPro: 'Go Pro',
       errorRetry: 'Something went wrong. Please try again.',
       backToDashboard: '← Dashboard',
       timeAgoToday:      'today',
@@ -3915,6 +3933,11 @@ export const translations = {
       trialLabel: (days) => `${days} दिन बचे`,
       usagePremium: 'असीमित',
       limitReached: 'आपका 14 दिन का फ्री ट्रायल समाप्त हो गया है।',
+      dailyLimitReached: (n) => `आज के ${n} फ्री मैसेज पूरे हो गए।`,
+      dailyLimitHint: 'Arjun से बिना लिमिट बात करने के लिए Pro लें।',
+      messagesLeft: (left, total) => `आज ${total} में से ${left} फ्री मैसेज बाकी`,
+      dailyLimitPlaceholder: 'कल और मैसेज',
+      goPro: 'Go Pro',
       upgradePrompt: 'असीमित कोचिंग के लिए प्रीमियम अपग्रेड करें',
       upgrade: 'अपग्रेड करें — ₹167/माह से',
       errorRetry: 'कुछ गलत हो गया। कृपया पुनः प्रयास करें।',
