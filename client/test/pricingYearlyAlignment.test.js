@@ -57,9 +57,14 @@ test('the per-month of the full year is ₹167/month', () => {
   assert.equal(hi.monthlyEquiv, '₹167/माह');
 });
 
-test('the only claim: full year is ₹500 more than one season, and the arithmetic is right', () => {
-  assert.equal(1999 - 1499, 500);
-  assert.equal(en.saveYearly, 'Only ₹500 more than one season');
+test('both plan cards have the same parts: price, per-month, billing line, Everything in Pro, button', () => {
+  assert.equal(en.seasonEquiv, '₹250/month');
+  assert.equal(Math.round(1499 / 6), 250);
+  assert.equal((pricingPage.match(/<PlanFeatures /g) || []).length, 2);
+  assert.match(pricingPage, /\{t\.seasonEquiv\}/);
+  // The Best value tag is just "Best value" (founder, Dec 2026).
+  assert.match(pricingPage, /\{t\.bestValue\}\n/);
+  assert.equal(en.saveYearly, undefined);
 });
 
 // ── 2. Old prices are gone ──────────────────────────────────────────────────
@@ -71,7 +76,7 @@ test('the old ₹299 / ₹2,499 / ₹1,089 / ₹208 prices are gone from the pri
 
 test('no other price appears anywhere in the pricing copy', () => {
   const prices = [...bothBlocks.matchAll(/₹[\d,]+/g)].map((m) => m[0]);
-  assert.deepEqual([...new Set(prices)].sort(), ['₹1,499', '₹1,999', '₹167', '₹500']);
+  assert.deepEqual([...new Set(prices)].sort(), ['₹1,499', '₹1,999', '₹167', '₹250']);
 });
 
 test('upgrade buttons no longer say ₹299/mo', () => {
@@ -85,7 +90,7 @@ test('EN and HI carry the identical numeric amounts', () => {
   assert.deepEqual(nums(en.monthlyPrice), nums(hi.monthlyPrice));
   assert.deepEqual(nums(en.yearlyPrice), nums(hi.yearlyPrice));
   assert.deepEqual(nums(en.monthlyEquiv), nums(hi.monthlyEquiv));
-  assert.deepEqual(nums(en.saveYearly), nums(hi.saveYearly));
+  assert.deepEqual(nums(en.seasonEquiv), nums(hi.seasonEquiv));
 });
 
 test('the pricing namespace has the same keys in both languages', () => {
@@ -96,8 +101,8 @@ test('the pricing namespace has the same keys in both languages', () => {
 
 // ── 4. PricingPage renders the renamed key, and only it ─────────────────────
 
-test('PricingPage displays the new saving copy and no longer references the removed keys', () => {
-  assert.match(pricingPage, /\{t\.saveYearly\}/);
+test('PricingPage shows only the Best value tag (no saving line) and no removed keys', () => {
+  assert.doesNotMatch(pricingPage, /t\.saveYearly/);
   assert.doesNotMatch(pricingPage, /t\.save590|t\.twoMonthsFree/);
 });
 

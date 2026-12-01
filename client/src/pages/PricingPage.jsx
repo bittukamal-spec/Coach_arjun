@@ -16,6 +16,23 @@ function loadRazorpayScript() {
   });
 }
 
+// "Everything in Pro" — shown inside each plan card, above its button.
+function PlanFeatures({ title, features, onBlue = false }) {
+  return (
+    <div className={`mt-4 border-t pt-4 ${onBlue ? 'border-white/20' : 'border-ink/10'}`}>
+      <p className={`text-[13px] font-extrabold ${onBlue ? 'text-white' : 'text-ink'}`}>{title}</p>
+      <ul className="mt-2 space-y-2">
+        {features.map((f, i) => (
+          <li key={i} className="flex items-start gap-2.5">
+            <CheckCircle2 size={17} className={`mt-0.5 shrink-0 ${onBlue ? 'text-sun' : 'text-brand-500'}`} aria-hidden="true" />
+            <span className={`text-[14px] leading-snug ${onBlue ? 'text-white' : 'text-ink'}`}>{f}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 export default function PricingPage() {
   const { user, token, language } = useAuth();
   const navigate   = useNavigate();
@@ -93,8 +110,9 @@ export default function PricingPage() {
     t.feature4, t.feature5, t.feature6,
   ];
 
-  // Playbook look (Nov 2026): yearly = the brand-blue block with a sun
-  // button, monthly = a card, then what's included. Prices, payment flow and
+  // Playbook look: Full year = the brand-blue block with a sun button, One
+  // season = a card with the same parts (founder, Dec 2026: price, per-month,
+  // billing line and "Everything in Pro" inside each plan, above its button). Prices, payment flow and
   // copy are unchanged (they must match the live Razorpay plans).
   return (
     <div className="min-h-screen bg-dark-900">
@@ -115,12 +133,13 @@ export default function PricingPage() {
           {/* Yearly — the main choice */}
           <section className="rounded-[28px] bg-brand-500 p-5 text-white" data-testid="plan-yearly">
             <span className="inline-flex items-center rounded-full bg-sun px-3 py-1 text-[12px] font-extrabold text-inkblock">
-              {t.bestValue} · {t.saveYearly}
+              {t.bestValue}
             </span>
             <p className="mt-4 text-[13px] font-extrabold uppercase tracking-[0.1em] text-white/80">{t.yearly}</p>
             <p className="mt-1 text-[34px] leading-none font-extrabold">{t.yearlyPrice}</p>
             <p className="mt-2 text-[14px] font-bold">{t.monthlyEquiv}</p>
             <p className="text-[13px] text-white/80">{t.billedYearly}</p>
+            <PlanFeatures title={t.featuresTitle} features={FEATURES} onBlue />
             <button
               onClick={() => handleSubscribe('yearly')}
               disabled={!!loadingPlan}
@@ -134,7 +153,9 @@ export default function PricingPage() {
           <section className="rounded-[28px] bg-dark-400 p-5" data-testid="plan-monthly">
             <p className="text-[13px] font-extrabold uppercase tracking-[0.1em] text-slt">{t.monthly}</p>
             <p className="mt-1 text-[30px] leading-none font-extrabold text-ink">{t.monthlyPrice}</p>
-            <p className="mt-2 text-[13px] text-slt">{t.billedMonthly}</p>
+            <p className="mt-2 text-[14px] font-bold text-ink">{t.seasonEquiv}</p>
+            <p className="text-[13px] text-slt">{t.billedMonthly}</p>
+            <PlanFeatures title={t.featuresTitle} features={FEATURES} />
             <button
               onClick={() => handleSubscribe('monthly')}
               disabled={!!loadingPlan}
@@ -146,19 +167,6 @@ export default function PricingPage() {
         </div>
 
         {error && <p role="alert" className="mt-4 text-[13px] text-red-500 text-center">{error}</p>}
-
-        {/* What's included */}
-        <section className="mt-6 rounded-[28px] bg-dark-400 p-5">
-          <h2 className="text-[16px] font-extrabold text-ink">{t.featuresTitle}</h2>
-          <ul className="mt-3 space-y-3">
-            {FEATURES.map((f, i) => (
-              <li key={i} className="flex items-start gap-3">
-                <CheckCircle2 size={18} className="mt-0.5 shrink-0 text-brand-500" aria-hidden="true" />
-                <span className="text-[14.5px] leading-snug text-ink">{f}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
 
         <p className="mt-5 text-[13px] text-slt text-center leading-relaxed">{t.securePayment}</p>
       </main>
