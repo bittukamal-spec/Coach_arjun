@@ -130,3 +130,8 @@ test('the CTA wiring — planType, endpoint, Razorpay checkout — is unchanged'
   assert.match(pricingPage, /body: JSON\.stringify\(\{ planType \}\)/);
   assert.match(pricingPage, /new window\.Razorpay\(options\)/);
 });
+
+test('Razorpay checkout shows the Arjun (Teer) logo, not the account-wide dashboard logo', () => {
+  const page = readFileSync(new URL('../src/pages/PricingPage.jsx', import.meta.url), 'utf8');
+  assert.match(page, /image:\s+`\$\{window\.location\.origin\}\/brand\/arjun\/teer-icon-512\.png`/);
+});

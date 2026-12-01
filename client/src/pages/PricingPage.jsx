@@ -54,6 +54,10 @@ export default function PricingPage() {
         key:             import.meta.env.VITE_RAZORPAY_KEY_ID,
         subscription_id: subscriptionId,
         name:            'Arjun',
+        // Arjun's own logo on the checkout (founder, Dec 2026). Without this,
+        // Razorpay shows the account-wide dashboard logo, which belongs to
+        // another of the founder's sites.
+        image:           `${window.location.origin}/brand/arjun/teer-icon-512.png`,
         description:     planType === 'monthly'
           ? 'Mental Performance Coaching — Monthly'
           : 'Mental Performance Coaching — Yearly',
