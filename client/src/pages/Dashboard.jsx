@@ -125,7 +125,7 @@ export default function Dashboard() {
             <YourWordsTile />
             <NextMatchTile api={pathApi} />
             <ToolTile to="/my-practice" tone="brand" title={tt.myPractice} art={<PracticeLogArt />} />
-            <ToolTile to="/weekly-reviews" tone="ink" title={tt.weeklyShort} art={<PracticeLogArt />} {...(locked ? { badge: `🔒 ${(translations[language] || translations.en).pro.badge}`, badgeTone: 'sun' } : {})} />
+            <ToolTile to="/weekly-reviews" tone="ink" title={tt.weeklyShort} art={<PracticeLogArt />} />
           </div>
         </section>
 

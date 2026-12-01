@@ -15,6 +15,7 @@ import TonePage from '../components/ui/TonePage';
 import RoutineRun from '../components/ritual/RoutineRun';
 import { practiceHome } from '../utils/practiceReturn';
 import { toolExamples, sportBlock } from '../i18n/sportExamples';
+import { GoProTag } from '../components/pro/GoProTag';
 
 // ─── Ritual rebuild (PR 3) — the athlete's saved routines. /ritual now reads
 // and writes /api/routines (up to 5 routines) instead of the legacy single
@@ -543,6 +544,7 @@ function DeleteConfirm({ t, deleting, error, onCancel, onConfirm }) {
 function RitualPage() {
   const { token, language, user } = useAuth();
   const t = translations[language].ritual;
+  const proT = (translations[language] || translations.en).pro || translations.en.pro;
 
   // view.name: loading | error | list | detail | build
   // view.id:   the routine shown (detail) or edited (build; null = new)
@@ -550,6 +552,8 @@ function RitualPage() {
   useScrollTopOnChange(`${view.name}:${view.id}`);
   const [routines, setRoutines] = useState([]);
   const [limit, setLimit] = useState(DEFAULT_LIMIT);
+  // Free trial (founder, Dec 2026): 2 routines, with a Go Pro line at the limit.
+  const [trialQuota, setTrialQuota] = useState(false);
   // Guidance from a flagged legacy import, shown above the list.
   const [importSafety, setImportSafety] = useState(null);
   const [savedMsg, setSavedMsg] = useState(false);
@@ -591,6 +595,7 @@ function RitualPage() {
       }
       setRoutines(Array.isArray(data?.routines) ? data.routines : []);
       setLimit(Number.isInteger(data?.limit) ? data.limit : DEFAULT_LIMIT);
+      setTrialQuota(!!data?.trial);
       setView({ name: 'list', id: null });
     } catch {
       setView({ name: 'error', id: null });
@@ -634,6 +639,7 @@ function RitualPage() {
     // A flagged save is a 200 with no routine — check before res.ok.
     if (data?.safetyFlag === 'needs_support') return { safety: { guidance: data.guidance || null } };
     if (!res.ok || !data?.routine) {
+      if (data?.code === 'TRIAL_LIMIT') return { error: proT.routinesFull(limit) };
       return { error: data?.error === 'routine_limit_reached' ? t.limitReached(limit) : t.errSave };
     }
     const saved = data.routine;
@@ -847,7 +853,12 @@ function RitualPage() {
           </>
         )}
 
-        {atLimit ? (
+        {atLimit && trialQuota ? (
+          <div className="flex items-center gap-3 rounded-[20px] bg-dark-400 p-4" data-testid="routines-trial-full">
+            <p className="flex-1 text-[14px] leading-snug text-ink">{proT.routinesFull(limit)}</p>
+            <GoProTag />
+          </div>
+        ) : atLimit ? (
           <p className="text-caption text-slt text-center">{t.limitReached(limit)}</p>
         ) : (
           <button

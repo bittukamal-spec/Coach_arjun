@@ -67,12 +67,19 @@ test('the day resets at midnight India time', () => {
   assert.equal(startOfIndiaDay(new Date('2026-12-01T10:00:00Z')).toISOString(), '2026-11-30T18:30:00.000Z');
 });
 
-test('wiring: chat message, Pressure Reset note and Self-Talk generation use the new checks', () => {
+test('trial quotas (founder, Dec 2026): every feature open, in small amounts', () => {
+  const { TRIAL_QUOTAS } = require('../src/services/access/trialLimits');
+  assert.deepEqual(TRIAL_QUOTAS, { pathChapters: 2, selfTalkCards: 2, routines: 2, resetNotes: 3, journalReviews: 3, weeklyReviews: 1 });
+});
+
+test('wiring: chat limit, and each quota checked where things are created', () => {
   const fs = require('node:fs');
   const path = require('node:path');
   const src = (f) => fs.readFileSync(path.join(__dirname, '../src/routes', f), 'utf8');
   assert.match(src('chat.js'), /router\.post\('\/message', authenticate, aiLimiter, requireGuardianConsent, checkFreeLimit, trialDailyLimit,/);
-  assert.match(src('bodyReset.js'), /'\/arjun-note', authenticate, aiLimiter, requireGuardianConsent, checkFreeLimit, requirePro,/);
-  assert.match(src('selfTalk.js'), /'\/generate', authenticate, aiLimiter, requireGuardianConsent, checkFreeLimit, requirePro,/);
-  assert.match(src('weeklyReports.js'), /if \(!\(await isProById\(req\.userId\)\)\) return res\.json\(\[\]\);/);
+  assert.match(src('bodyReset.js'), /TRIAL_QUOTAS\.resetNotes/);
+  assert.match(src('selfTalk.js'), /trialLimitResponse\(res, 'selfTalkCards'\)/);
+  assert.match(src('routines.js'), /trialLimitResponse\(res, 'routines'\)/);
+  assert.match(src('mindJournal.js'), /TRIAL_QUOTAS\.journalReviews/);
+  assert.match(src('weeklyReports.js'), /TRIAL_QUOTAS\.weeklyReviews/);
 });

@@ -14,8 +14,8 @@ const { screenSafetyText, recordSafetyEvent, getSafetyGuidance } = require('../s
 const { isPickableDay, matchPhase } = require('../services/path/matchDay');
 const { createPathStore } = require('../services/path/pathService');
 
-// Trial lock (founder, Dec 2026): without Arjun Pro only the first chapter's
-// Level 1 is open; the rest stays visible but locked. Fails open (Pro) when
+// Trial lock (founder, Dec 2026): without Arjun Pro only chapters 1–2 at
+// Level 1 are open; the rest stays visible but locked. Fails open (Pro) when
 // the lookup fails, like the other entitlement checks.
 async function defaultGetPro(userId) {
   try {
@@ -25,8 +25,11 @@ async function defaultGetPro(userId) {
   }
 }
 
+// Trial: chapters 1–2 at Level 1 are open (TRIAL_QUOTAS.pathChapters).
 function lockedForTrial(path, chapterKey, level) {
-  return chapterKey !== path.chapters[0]?.key || Number(level) > 1;
+  const { TRIAL_QUOTAS } = require('../services/access/trialLimits');
+  const index = (path.chapters || []).findIndex(c => c.key === chapterKey);
+  return index < 0 || index >= TRIAL_QUOTAS.pathChapters || Number(level) > 1;
 }
 
 function createPathRouter({ store, getPro = defaultGetPro } = {}) {

@@ -9,11 +9,12 @@ import { translations } from '../src/i18n/translations.js';
 
 const src = (p) => readFileSync(new URL(`../src/${p}`, import.meta.url), 'utf8');
 
-test('only the first chapter at Level 1 is open in the trial', () => {
-  const path = { chapters: [{ key: 'calm' }, { key: 'focus' }] };
+test('chapters 1–2 at Level 1 are open in the trial', () => {
+  const path = { chapters: [{ key: 'calm' }, { key: 'focus' }, { key: 'confidence' }] };
   assert.equal(lockedForTrial(path, 'calm', 1), false);
+  assert.equal(lockedForTrial(path, 'focus', 1), false);
   assert.equal(lockedForTrial(path, 'calm', 2), true);
-  assert.equal(lockedForTrial(path, 'focus', 1), true);
+  assert.equal(lockedForTrial(path, 'confidence', 1), true);
 });
 
 test('plan comes from the server: pro (paid or pilot), trial or ended; unknown shows nothing', () => {
@@ -25,14 +26,16 @@ test('plan comes from the server: pro (paid or pilot), trial or ended; unknown s
   assert.equal(planFromUsage({ chapters: [] }), null, 'a non-usage response never locks anything');
 });
 
-test('Go Pro shows on Home, Coach, Train, Tools, Weekly reviews, Self-Talk and Settings', () => {
+test('every feature is open in the trial, with small amounts and a Go Pro line at each limit', () => {
   assert.match(src('pages/Dashboard.jsx'), /\{locked && <GoProTag \/>\}/);
   assert.match(src('pages/ChatPage.jsx'), /t\.messagesLeft\(leftToday, dailyLimit\)/);
   assert.match(src('pages/ChatPage.jsx'), /body\.code === 'DAILY_LIMIT'/);
   assert.match(src('components/path/PathSection.jsx'), /data-testid="path-pro-lock"/);
-  assert.match(src('pages/ToolsPage.jsx'), /tool\.key === 'weekly' \|\| tool\.key === 'focusCard'/);
-  assert.match(src('pages/WeeklyReviewsPage.jsx'), /if \(locked\) return <ProLockedScreen/);
-  assert.match(src('pages/SelfTalkPage.jsx'), /if \(locked\) return <ProLockedScreen/);
+  assert.doesNotMatch(src('pages/ToolsPage.jsx'), /badge:/, 'no tool is locked in the trial');
+  assert.match(src('pages/WeeklyReviewsPage.jsx'), /data-testid="weekly-trial"/);
+  assert.match(src('pages/SelfTalkPage.jsx'), /if \(trialFull\) return <ProLockedScreen/);
+  assert.match(src('pages/RitualPage.jsx'), /data-testid="routines-trial-full"/);
+  assert.match(src('pages/BodyResetPage.jsx'), /data-testid="reset-note-trial"/);
   assert.match(src('pages/AccountPage.jsx'), /data-testid="account-go-pro"/);
   for (const page of ['PathChapterPage', 'PathLessonPage', 'PathReflectPage']) {
     assert.match(src('App.jsx'), new RegExp(`<PathProGate><${page} /></PathProGate>`));
