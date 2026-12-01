@@ -38,7 +38,11 @@ test('hero headline is the approved line and there is exactly one h1', () => {
 
 test('the main action is Start free, which opens sign-up', () => {
   assert.equal(site.startFree, 'Start free');
-  assert.match(landing, /const startFree = \(\) => navigate\('\/auth\?tab=signup'\);/);
+  // Founder, Dec 2026: Start free opens the Download-the-app pop-up; sign-up
+  // is one tap away inside it, and the installed app goes straight to sign-up.
+  assert.match(landing, /const startFree = \(\) => \(isInstalledApp\(\) \? goSignup\(\) : setShowInstall\(true\)\);/);
+  assert.match(landing, /const goSignup = \(\) => navigate\('\/auth\?tab=signup'\);/);
+  assert.match(landing, /onContinue=\{goSignup\}/);
   assert.match(landing, /onClick=\{startFree\}/);
 });
 

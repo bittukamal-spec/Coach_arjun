@@ -9,6 +9,8 @@ import Teer from '../components/visuals/Teer';
 import { useStatusBarColour } from '../components/ui/TonePage';
 import SceneBackdrop from '../components/visuals/SceneBackdrop';
 import { PhoneFrame, RealScreen } from '../components/site/PhoneScreens';
+import InstallSheet from '../components/site/InstallSheet';
+import { isInstalledApp } from '../hooks/useLaunchHold';
 
 // Real screenshots of the app with a demo athlete (scripts/site-screens.cjs).
 // `bg` = each screen's top colour, so the drawn status bar blends in.
@@ -68,6 +70,7 @@ function LandingPage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
   const [installPrompt, setInstallPrompt] = useState(null);
+  const [showInstall, setShowInstall] = useState(false);
   const [screen, setScreen] = useState(0);
   const [paused, setPaused] = useState(false);
   const menuRef = useRef(null);
@@ -95,18 +98,18 @@ function LandingPage() {
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('mousedown', onClick); };
   }, [menuOpen]);
 
-  async function handleInstall() {
-    if (!installPrompt) return;
-    installPrompt.prompt();
-    await installPrompt.userChoice;
-    setInstallPrompt(null);
+  function openInstall() {
     setMenuOpen(false);
+    setShowInstall(true);
   }
 
   // The phone's status bar takes the photo's sky colour on this page.
   useStatusBarColour({ cssVar: '--site-top' });
 
-  const startFree = () => navigate('/auth?tab=signup');
+  // Start free opens the "Download the app" pop-up (founder, Dec 2026); inside
+  // the installed app it goes straight to sign-up.
+  const goSignup = () => navigate('/auth?tab=signup');
+  const startFree = () => (isInstalledApp() ? goSignup() : setShowInstall(true));
   const menuItem = 'flex min-h-[44px] w-full items-center rounded-xl px-3 text-left text-[15px] text-ink hover:bg-dark-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500';
 
   const heroScreens = [
@@ -148,7 +151,7 @@ function LandingPage() {
             {menuOpen && (
               <div id="site-menu" className="absolute right-0 top-[52px] z-30 w-56 rounded-2xl bg-dark-400 p-2 shadow-card">
                 <button type="button" onClick={() => navigate('/auth?tab=signin')} className={menuItem}>{t.signIn}</button>
-                {installPrompt && <button type="button" onClick={handleInstall} className={menuItem}>{t.installApp}</button>}
+                <button type="button" onClick={openInstall} className={menuItem}>{t.installApp}</button>
                 <button type="button" onClick={() => navigate('/privacy')} className={menuItem}>{t.footerPrivacy}</button>
                 <button type="button" onClick={() => navigate('/terms')} className={menuItem}>{t.footerTerms}</button>
                 <button type="button" onClick={() => navigate('/contact')} className={menuItem}>{t.footerContact}</button>
@@ -431,6 +434,15 @@ function LandingPage() {
           <p className="mt-6 border-t border-inkblock/10 pt-5 text-[13px] text-inkblock/65">{t.copyright(new Date().getFullYear())}</p>
         </div>
       </footer>
+      {showInstall && (
+        <InstallSheet
+          t={t.install}
+          installPrompt={installPrompt}
+          onInstalled={() => setInstallPrompt(null)}
+          onContinue={goSignup}
+          onClose={() => setShowInstall(false)}
+        />
+      )}
     </div>
   );
 }
