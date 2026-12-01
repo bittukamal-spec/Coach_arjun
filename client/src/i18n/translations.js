@@ -578,7 +578,7 @@ export const translations = {
       ],
       freePoints: ['14 days free', 'Cancel anytime'],
       freeCta: 'Start for free',
-      freeMore: "What's in Premium?",
+      freeMore: "What's in Pro?",
       faqTitle: 'Questions',
       faqs: [
         { q: 'Is Arjun therapy?', a: 'No. Arjun is a mind coach for sport. If something feels bigger than sport, it points you to people who can help, like iCall and KIRAN.' },
@@ -587,8 +587,8 @@ export const translations = {
         { q: 'Is it safe for under-18s?', a: 'Athletes must be 13 or older. Under 18, a parent or guardian gets an email and must say yes first. If Arjun sees signs you might be unsafe, it shows helplines.' },
         { q: 'Which sports?', a: 'Any sport. Arjun asks about your sport, position and level, and fits its advice to you.' },
         { q: 'Can I talk in Hinglish?', a: 'Yes. Write in English or Hinglish and Arjun replies the same way.' },
-        { q: 'What happens after the free days?', a: 'You get 14 days of Premium free. Then choose a plan to keep talking to Arjun. Pressure Reset, Mental Routines and your Mind Journal stay free.' },
-        { q: 'Can I cancel?', a: 'Yes, any time from your account. You keep Premium until the end of the period you paid for. See our Refund policy for refunds.' },
+        { q: 'What happens after the free days?', a: 'You get 14 days of Pro free. Then choose a plan to keep talking to Arjun. Pressure Reset, Mental Routines and your Mind Journal stay free.' },
+        { q: 'Can I cancel?', a: 'Yes, any time from your account. You keep Pro until the end of the period you paid for. See our Refund policy for refunds.' },
       ],
       finalPhotoAlt: 'The Arjun app on a phone, showing the Mind Challenge: How strong is your mind game?',
       footerPrivacy: 'Privacy',
@@ -597,11 +597,11 @@ export const translations = {
       footerContact: 'Contact',
       footerChildSafety: 'Child safety',
       copyright: (year) => `© ${year} Arjun · AI mental performance coaching`,
-      // Free vs Premium page
+      // Free vs Pro page
       premiumTitle: 'Play with a calmer, sharper mind.',
-      premiumSub: 'What you get with Arjun Premium',
+      premiumSub: 'What you get with Arjun Pro',
       colFree: 'Free',
-      colPremium: 'Premium',
+      colPremium: 'Pro',
       included: 'Included',
       notIncluded: 'Not included',
       premiumRows: [
@@ -787,7 +787,7 @@ export const translations = {
         },
         {
           q: 'Can I cancel anytime?',
-          a: 'Yes. Cancel from your account whenever you like — you keep Premium until the end of that billing period.',
+          a: 'Yes. Cancel from your account whenever you like — you keep Pro until the end of that billing period.',
         },
         {
           q: 'Is Arjun therapy?',
@@ -1270,8 +1270,8 @@ export const translations = {
       viewProgress: 'My Progress',
       comingSoon: 'Coming Soon',
       freeTier: 'Free Trial',
-      premiumTier: 'Premium',
-      upgradePrompt: 'Upgrade to Premium for unlimited access',
+      premiumTier: 'Pro',
+      upgradePrompt: 'Upgrade to Pro for unlimited access',
       upgrade: 'Upgrade — from ₹167/mo',
       // Daily Mental Drill
       drillTitle: "Today\'s Mental Drill",
@@ -1332,7 +1332,7 @@ export const translations = {
       viewPastSessions:  'Past sessions',
       thisWeek:         'This week',
       trialDaysLeftHome: (n) => `${n} day${n === 1 ? '' : 's'} left in your free trial`,
-      unlockPremium:    'Unlock unlimited coaching with Arjun Premium',
+      unlockPremium:    'Unlock unlimited coaching with Arjun Pro',
       upgradeNowBtn:    'Upgrade — from ₹167/mo',
       trialEndedHome:   'Your free trial has ended',
     },
@@ -1500,7 +1500,7 @@ export const translations = {
       trialLabel: (days) => `${days} day${days === 1 ? '' : 's'} left`,
       usagePremium: 'Unlimited',
       limitReached: 'Your 14-day free trial has ended.',
-      upgradePrompt: 'Upgrade to Premium for unlimited coaching',
+      upgradePrompt: 'Upgrade to Pro for unlimited coaching',
       upgrade: 'Upgrade — from ₹167/mo',
       errorRetry: 'Something went wrong. Please try again.',
       backToDashboard: '← Dashboard',
@@ -1591,7 +1591,7 @@ export const translations = {
       // Limit reached
       limitTitle: 'Weekly limit reached',
       limitDesc: 'You\'ve used all 3 free check-ins this week.',
-      upgradePrompt: 'Upgrade to Premium for daily check-ins',
+      upgradePrompt: 'Upgrade to Pro for daily check-ins',
       upgrade: 'Upgrade — from ₹167/mo',
     },
     breathing: {
@@ -1854,7 +1854,7 @@ export const translations = {
       badge30:          '30 days. You train your mind like a champion.',
     },
     pricing: {
-      pageTitle:        'Go Premium',
+      pageTitle:        'Go Pro',
       // Founder, Dec 2026: two season plans, no monthly. The `monthly` keys
       // are the 6-month "One season" plan (₹1,499); yearly = Full year
       // (₹1,999 = ₹167/month). The only claim: yearly is ₹500 more than one
@@ -1871,7 +1871,7 @@ export const translations = {
       startMonthly:     'Start one season',
       startYearly:      'Start full year',
       securePayment:    'Secure payment via Razorpay. Cancel anytime.',
-      featuresTitle:    'Everything in Premium',
+      featuresTitle:    'Everything in Pro',
       feature1:         'Unlimited coaching chats with Arjun',
       feature2:         'One clear practice at a time, with follow-up',
       feature3:         'Pressure Reset and pre-match routines',
@@ -1880,13 +1880,13 @@ export const translations = {
       feature6:         'A weekly review of your coaching',
       loading:          'Setting up…',
       errorGeneric:     'Something went wrong. Please try again.',
-      nowPremium:       "You\'re now Premium! Welcome to the full Arjun experience.",
+      nowPremium:       "You\'re now Pro! Welcome to the full Arjun experience.",
       activatingSoon:   'Your account will activate within a few seconds.',
       activatingTimeout:'Taking a moment — please refresh in a minute.',
-      upgradeToPremium: 'Upgrade to Premium',
-      premiumActive:    'Premium · Active',
+      upgradeToPremium: 'Upgrade to Pro',
+      premiumActive:    'Pro · Active',
       cancelSub:        'Cancel subscription',
-      cancelConfirm:    "Cancel your subscription? You\'ll keep Premium until the end of your billing period.",
+      cancelConfirm:    "Cancel your subscription? You\'ll keep Pro until the end of your billing period.",
       cancelSuccess:    'Subscription canceled. You\'ll have access until your billing period ends.',
       planMonthly:      'Monthly plan',
       planYearly:       'Yearly plan',
@@ -2356,8 +2356,8 @@ export const translations = {
       planDetails: 'Details',
       helplinesTitle: 'Support contacts',
       helplinesSub: 'If you feel unsafe or need urgent help, talk to someone now.',
-      premiumSince: 'Premium member',
-      upgradeBtn: 'Upgrade to Premium',
+      premiumSince: 'Pro member',
+      upgradeBtn: 'Upgrade to Pro',
       whatsappLabel: 'WhatsApp reminders',
       whatsappDesc: 'Daily nudge if you haven\'t checked in',
       whatsappPlaceholder: '+91 your number',

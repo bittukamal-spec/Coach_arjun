@@ -84,8 +84,8 @@ function RefundPage() {
 
         <LegalSection title="1. Our plans">
           <p><strong className="text-ink">14-day free trial:</strong> New accounts receive full Arjun coaching access for 14 days at no cost — no credit card required.</p>
-          <p><strong className="text-ink">One season premium:</strong> ₹1,499 for 6 months — renews automatically every 6 months.</p>
-          <p><strong className="text-ink">Full year premium:</strong> ₹1,999/year — billed once per year.</p>
+          <p><strong className="text-ink">One season Pro:</strong> ₹1,499 for 6 months — renews automatically every 6 months.</p>
+          <p><strong className="text-ink">Full year Pro:</strong> ₹1,999/year — billed once per year.</p>
         </LegalSection>
 
         <LegalSection title="2. How billing works">

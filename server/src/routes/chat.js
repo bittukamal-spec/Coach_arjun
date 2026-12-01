@@ -117,7 +117,7 @@ async function checkFreeLimit(req, res, next) {
     if (isEntitled(user)) return next();
 
     return res.status(429).json({
-      error: 'Your 14-day free trial has ended. Upgrade to Premium for unlimited coaching.',
+      error: 'Your 14-day free trial has ended. Upgrade to Pro for unlimited coaching.',
       code: 'TRIAL_ENDED',
       daysRemaining: 0,
     });
