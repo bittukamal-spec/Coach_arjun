@@ -4,7 +4,7 @@ const { PrismaClient } = require('@prisma/client');
 const authenticate = require('../middleware/authenticate');
 const requireGuardianConsent = require('../middleware/requireGuardianConsent');
 const { aiLimiter } = require('../middleware/rateLimits');
-const { isTrialActive } = require('./chat');
+const { isTrialActive, isProById } = require('./chat');
 const { screenSafetyText, recordSafetyEvent, getSafetyGuidance } = require('../services/safety');
 
 const { CYCLE_LENGTH_MS } = require('../utils/cycleBoundary');
@@ -166,10 +166,13 @@ const generateMissingCycleReviews = createGenerateMissingCycleReviews();
 
 router.get('/', authenticate, aiLimiter, requireGuardianConsent, async (req, res) => {
   try {
+    // Weekly reviews are Arjun Pro (founder, Dec 2026): trial and ended
+    // athletes see the locked screen in the app, so nothing is generated or
+    // returned for them.
+    if (!(await isProById(req.userId))) return res.json([]);
+
     // Retry-safe: fill in any missing review for completed cycles. Errors
     // are isolated per cycle and never block the response below.
-    // Trial gate: skip generation for expired-trial free users; already-generated
-    // reports below are still returned.
     if (await isTrialActive(req.userId)) {
       await generateMissingCycleReviews(req.userId).catch(err =>
         console.error('weekly-report generation error:', err)

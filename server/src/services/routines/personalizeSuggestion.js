@@ -246,7 +246,7 @@ function isUnderAgeWithoutConsent(user) {
 
 function createLoadAthleteContext(client) {
   // Lazily required: these modules open their own Prisma clients.
-  const { isEntitled } = require('../../routes/chat');
+  const { isPro } = require('../../routes/chat');
   const { loadConfirmedProfile } = require('../../profile/loadConfirmedProfile');
   const { loadCurrentFocusContext } = require('../../profile/loadCurrentFocusContext');
   const loadReflectionContext = require('../mindJournal/loadReflectionContext');
@@ -261,7 +261,8 @@ function createLoadAthleteContext(client) {
       },
     });
     if (!user) return null;
-    const aiAllowed = isEntitled(user) && !isUnderAgeWithoutConsent(user);
+    // Trial athletes get the rules wording; Arjun's AI wording is Pro (Dec 2026).
+    const aiAllowed = isPro(user) && !isUnderAgeWithoutConsent(user);
     if (!aiAllowed) return { aiAllowed: false };
 
     const [cards, memories, profile, focus, reflections] = await Promise.all([

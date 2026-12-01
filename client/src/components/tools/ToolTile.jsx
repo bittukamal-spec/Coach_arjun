@@ -8,7 +8,7 @@ const TONES = {
   brand: 'bg-brand-500 text-white', card: 'bg-dark-400 text-ink', ink: 'bg-inkblock text-white ring-1 ring-inset ring-white/25',
 };
 
-export default function ToolTile({ to, tone = 'sky', title, art, onClick, badge = null }) {
+export default function ToolTile({ to, tone = 'sky', title, art, onClick, badge = null, badgeTone = 'ink' }) {
   return (
     <Link
       to={to}
@@ -17,7 +17,7 @@ export default function ToolTile({ to, tone = 'sky', title, art, onClick, badge 
     >
       <span className="flex h-[58%] items-start justify-between gap-1">
         <span aria-hidden="true">{art}</span>
-        {badge && <span className="rounded-full bg-inkblock px-2 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.06em] text-white" data-testid="tool-badge">{badge}</span>}
+        {badge && <span className={`rounded-full px-2 py-1 text-[10.5px] font-extrabold uppercase tracking-[0.06em] ${badgeTone === 'sun' ? 'bg-sun text-inkblock' : 'bg-inkblock text-white'}`} data-testid="tool-badge">{badge}</span>}
       </span>
       <span className="block text-[16px] font-extrabold leading-tight [text-wrap:balance]">{title}</span>
     </Link>

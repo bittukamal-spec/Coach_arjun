@@ -4,7 +4,7 @@ const { PrismaClient } = require('@prisma/client');
 const authenticate = require('../middleware/authenticate');
 const requireGuardianConsent = require('../middleware/requireGuardianConsent');
 const { aiLimiter } = require('../middleware/rateLimits');
-const { checkFreeLimit } = require('./chat');
+const { checkFreeLimit, requirePro } = require('./chat');
 const { markSkillProgress } = require('../services/skillProgress');
 const { screenSafetyFields, recordSafetyEvent } = require('../services/safety');
 const activityTracking = require('../services/activityTracking');
@@ -40,7 +40,7 @@ Return ONLY the JSON object. No markdown, no explanation, no wrapping.`;
 
 // ── POST /api/self-talk/generate ─────────────────────────────────────────────
 
-router.post('/generate', authenticate, aiLimiter, requireGuardianConsent, checkFreeLimit, async (req, res) => {
+router.post('/generate', authenticate, aiLimiter, requireGuardianConsent, checkFreeLimit, requirePro, async (req, res) => {
   const {
     sport, roleOrPosition, performanceMoment, skillContext,
     situationCategory, situationText,
