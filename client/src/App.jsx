@@ -98,6 +98,7 @@ function App() {
       <Route path="/" element={user ? <Navigate to="/dashboard" replace /> : <LandingPage />} />
       <Route path="/auth" element={user ? <Navigate to="/dashboard" replace /> : <AuthPage />} />
       <Route path="/premium" element={<PremiumPage />} />
+      <Route path="/pro" element={<PremiumPage />} />
       <Route path="/plans" element={<PlansPage />} />
       <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/terms" element={<TermsPage />} />

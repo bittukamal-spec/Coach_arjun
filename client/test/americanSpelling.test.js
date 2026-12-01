@@ -19,3 +19,8 @@ test('English copy uses American spelling', () => {
   const hits = strings(translations.en).filter(s => BRITISH.test(s));
   assert.deepEqual(hits, []);
 });
+
+test('the paid plan is called Pro, never Premium, in English copy (founder, Dec 2026)', () => {
+  const hits = strings(translations.en).filter(s => /\bPremium\b/.test(s));
+  assert.deepEqual(hits, []);
+});

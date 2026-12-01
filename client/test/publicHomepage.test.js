@@ -187,9 +187,9 @@ test('FAQ rows are an accessible accordion', () => {
 
 // ── 4. Premium and plans ────────────────────────────────────────────────────
 
-test('prices come from one place: monthly ₹500, yearly ₹2,500', () => {
-  assert.match(planConst, /monthly: 500,/);
-  assert.match(planConst, /yearly: 2500,/);
+test('prices come from one place: one season ₹1,499 (monthly key), full year ₹1,999', () => {
+  assert.match(planConst, /monthly: 1499,/);
+  assert.match(planConst, /yearly: 1999,/);
   for (const src of [premium, plans]) assert.doesNotMatch(src, /₹\d/);
 });
 

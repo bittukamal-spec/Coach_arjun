@@ -38,57 +38,44 @@ const hiBlock = pricingNamespace('hi');
 const stripComments = (src) => src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 const bothBlocks = stripComments(`${enBlock}\n${hiBlock}`);
 
-// ── 1. Correct amounts ──────────────────────────────────────────────────────
+// ── 1. Correct amounts (founder, Dec 2026: One season ₹1,499 / Full year ₹1,999) ──
 
-test('monthly price is ₹299/month in both languages', () => {
-  assert.equal(en.monthlyPrice, '₹299/month');
-  assert.equal(hi.monthlyPrice, '₹299/माह');
+test('One season (the monthly key) is ₹1,499 for 6 months in both languages', () => {
+  assert.equal(en.monthlyPrice, '₹1,499 / 6 months');
+  assert.equal(hi.monthlyPrice, '₹1,499 / 6 महीने');
+  assert.equal(en.monthly, 'One season (6 months)');
 });
 
-test('yearly price is ₹2,499/year in both languages', () => {
-  assert.equal(en.yearlyPrice, '₹2,499/year');
-  assert.equal(hi.yearlyPrice, '₹2,499/वर्ष');
+test('Full year is ₹1,999/year in both languages', () => {
+  assert.equal(en.yearlyPrice, '₹1,999/year');
+  assert.equal(hi.yearlyPrice, '₹1,999/वर्ष');
 });
 
-test('the monthly-equivalent of the yearly plan is ₹208/month', () => {
-  // ₹2,499 / 12 = 208.25 → ₹208 rounded, the only equivalent shown.
-  assert.equal(Math.round(2499 / 12), 208);
-  assert.equal(en.monthlyEquiv, '₹208/month');
-  assert.equal(hi.monthlyEquiv, '₹208/माह');
+test('the per-month of the full year is ₹167/month', () => {
+  assert.equal(Math.round(1999 / 12), 167);
+  assert.equal(en.monthlyEquiv, '₹167/month');
+  assert.equal(hi.monthlyEquiv, '₹167/माह');
 });
 
-test('the yearly saving is ₹1,089/year, and the arithmetic is correct', () => {
-  // ₹299 × 12 = ₹3,588; ₹3,588 − ₹2,499 = ₹1,089 — the only saving claimed.
-  assert.equal(299 * 12 - 2499, 1089);
-  assert.equal(en.saveYearly, 'Save ₹1,089 a year');
-  assert.equal(hi.saveYearly, 'साल में ₹1,089 बचाएं');
+test('the only claim: full year is ₹500 more than one season, and the arithmetic is right', () => {
+  assert.equal(1999 - 1499, 500);
+  assert.equal(en.saveYearly, 'Only ₹500 more than one season');
 });
 
-// ── 2. Old copy is gone ──────────────────────────────────────────────────────
+// ── 2. Old prices are gone ──────────────────────────────────────────────────
 
-test('the old ₹1,999/year price is gone', () => {
-  assert.doesNotMatch(bothBlocks, /1,999|1999/);
-  assert.doesNotMatch(pricingPage, /1,999|1999/);
+test('the old ₹299 / ₹2,499 / ₹1,089 / ₹208 prices are gone from the pricing copy', () => {
+  assert.doesNotMatch(bothBlocks, /₹299|2,499|2499|1,089|₹208/);
+  assert.doesNotMatch(pricingPage, /299|2499|2,499/);
 });
 
-test('the old ₹167/month equivalent is gone', () => {
-  assert.doesNotMatch(bothBlocks, /₹167/);
-  assert.doesNotMatch(pricingPage, /₹167/);
-});
-
-test('the old "Save ₹590" claim is gone', () => {
-  assert.doesNotMatch(bothBlocks, /₹590|save590/i);
-  assert.doesNotMatch(pricingPage, /save590/);
-});
-
-test('the "2 months free" claim is gone — the new plan does not bill that way', () => {
-  assert.doesNotMatch(bothBlocks, /2 months free|2 महीने मुफ्त|twoMonthsFree/i);
-  assert.doesNotMatch(pricingPage, /twoMonthsFree|2 months free/i);
-});
-
-test('no other yearly price appears anywhere in the pricing copy', () => {
+test('no other price appears anywhere in the pricing copy', () => {
   const prices = [...bothBlocks.matchAll(/₹[\d,]+/g)].map((m) => m[0]);
-  assert.deepEqual([...new Set(prices)].sort(), ['₹1,089', '₹2,499', '₹208', '₹299']);
+  assert.deepEqual([...new Set(prices)].sort(), ['₹1,499', '₹1,999', '₹167', '₹500']);
+});
+
+test('upgrade buttons no longer say ₹299/mo', () => {
+  assert.doesNotMatch(translationsSrc, /₹299\/mo|₹299\/माह/);
 });
 
 // ── 3. EN/HI numeric parity ──────────────────────────────────────────────────
@@ -120,7 +107,7 @@ test('subscription creation still reads the plan ID from environment, not a hard
   assert.match(paymentsRoute, /process\.env\.RAZORPAY_PLAN_MONTHLY/);
   assert.match(paymentsRoute, /process\.env\.RAZORPAY_PLAN_YEARLY/);
   // No amount, plan ID or secret was hard-coded into the route.
-  assert.doesNotMatch(paymentsRoute, /2499|1999|plan_[A-Za-z0-9]{10,}/);
+  assert.doesNotMatch(paymentsRoute, /2499|1999|1499|plan_[A-Za-z0-9]{10,}/);
 });
 
 test('the CTA wiring — planType, endpoint, Razorpay checkout — is unchanged', () => {
@@ -129,4 +116,9 @@ test('the CTA wiring — planType, endpoint, Razorpay checkout — is unchanged'
   assert.match(pricingPage, /apiFetch\('\/api\/payments\/create-subscription'/);
   assert.match(pricingPage, /body: JSON\.stringify\(\{ planType \}\)/);
   assert.match(pricingPage, /new window\.Razorpay\(options\)/);
+});
+
+test('Razorpay checkout shows the Arjun (Teer) logo, not the account-wide dashboard logo', () => {
+  const page = readFileSync(new URL('../src/pages/PricingPage.jsx', import.meta.url), 'utf8');
+  assert.match(page, /image:\s+`\$\{window\.location\.origin\}\/brand\/arjun\/teer-icon-512\.png`/);
 });

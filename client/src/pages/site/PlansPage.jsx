@@ -4,10 +4,10 @@ import { ChevronLeft } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { translations } from '../../i18n/translations';
 import { CheckDot } from '../../components/site/SiteBits';
-import { PLAN_PRICES, formatRupees, yearlyPerMonth, yearlySavingPct } from '../../constants/plans';
+import { PLAN_PRICES, formatRupees, yearlyPerMonth, yearlySavingPct, seasonPerMonth, yearlyExtraOverSeason } from '../../constants/plans';
 
 // Public plans page (/plans). Yearly is chosen by default and highlighted;
-// monthly is priced higher on purpose (founder, Nov 2026). The choice is
+// Two season plans (founder, Dec 2026): One season (6 months, the `monthly` key) and Full year. The choice is
 // shown only — the real checkout happens inside the app after sign-up.
 export default function PlansPage() {
   const { language } = useAuth();
@@ -54,17 +54,17 @@ export default function PlansPage() {
                 <span className={`text-[12px] ${plan === 'yearly' ? 'text-white/90' : 'text-slt'}`}>{t.perMonth}</span>
               </span>
             </span>
-            <span className={`mt-2.5 block text-[12.5px] ${plan === 'yearly' ? 'text-white/90' : 'text-slt'}`}>{t.yearlyLine}</span>
+            <span className={`mt-2.5 block text-[12.5px] ${plan === 'yearly' ? 'text-white/90' : 'text-slt'}`}>{t.yearlyLine(formatRupees(yearlyExtraOverSeason()))}</span>
           </button>
 
           <button type="button" role="radio" aria-checked={plan === 'monthly'} onClick={() => setPlan('monthly')} className={card(plan === 'monthly')}>
             <span className="flex items-center justify-between gap-3">
               <span className="flex flex-col gap-0.5">
                 <span className="text-[18px] font-extrabold">{t.monthly}</span>
-                <span className={`text-[12.5px] ${plan === 'monthly' ? 'text-white/90' : 'text-slt'}`}>{t.monthlyBilled}</span>
+                <span className={`text-[12.5px] ${plan === 'monthly' ? 'text-white/90' : 'text-slt'}`}>{t.monthlyBilled(formatRupees(PLAN_PRICES.monthly))}</span>
               </span>
               <span className="flex flex-col items-end">
-                <span className="text-[24px] font-extrabold">{formatRupees(PLAN_PRICES.monthly)}</span>
+                <span className="text-[24px] font-extrabold">{formatRupees(seasonPerMonth())}</span>
                 <span className={`text-[12px] ${plan === 'monthly' ? 'text-white/90' : 'text-slt'}`}>{t.perMonth}</span>
               </span>
             </span>

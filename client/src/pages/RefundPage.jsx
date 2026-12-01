@@ -18,8 +18,8 @@ function RefundPage() {
 
           <LegalSection title="1. हमारी योजनाएं">
             <p><strong className="text-ink">14-दिन का मुफ़्त ट्रायल:</strong> नए खाते को पूरे 14 दिनों का पूर्ण Arjun कोचिंग एक्सेस मिलता है — बिना किसी क्रेडिट कार्ड के।</p>
-            <p><strong className="text-ink">मासिक प्रीमियम:</strong> ₹299/माह — हर 30 दिनों में स्वचालित रूप से नवीनीकृत होता है।</p>
-            <p><strong className="text-ink">वार्षिक प्रीमियम:</strong> ₹1999/वर्ष — एक बार बिल होता है, मासिक की तुलना में 44% की बचत।</p>
+            <p><strong className="text-ink">एक सीज़न प्रीमियम:</strong> ₹1,499 / 6 महीने — हर 6 महीने में स्वचालित रूप से नवीनीकृत होता है।</p>
+            <p><strong className="text-ink">पूरा साल प्रीमियम:</strong> ₹1,999/वर्ष — साल में एक बार बिल होता है।</p>
           </LegalSection>
 
           <LegalSection title="2. बिलिंग कैसे काम करती है">
@@ -84,8 +84,8 @@ function RefundPage() {
 
         <LegalSection title="1. Our plans">
           <p><strong className="text-ink">14-day free trial:</strong> New accounts receive full Arjun coaching access for 14 days at no cost — no credit card required.</p>
-          <p><strong className="text-ink">Monthly premium:</strong> ₹299/month — renews automatically every 30 days.</p>
-          <p><strong className="text-ink">Annual premium:</strong> ₹1999/year — billed once per year, saving 44% vs monthly.</p>
+          <p><strong className="text-ink">One season Pro:</strong> ₹1,499 for 6 months — renews automatically every 6 months.</p>
+          <p><strong className="text-ink">Full year Pro:</strong> ₹1,999/year — billed once per year.</p>
         </LegalSection>
 
         <LegalSection title="2. How billing works">

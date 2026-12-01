@@ -63,7 +63,7 @@ function TermsPage() {
 
         <LegalSection title="6. Free trial and subscription">
           <p><strong className="text-ink">Free trial:</strong> New accounts receive 14 days of full access to Arjun coaching at no cost. No credit card is required to start.</p>
-          <p><strong className="text-ink">Premium subscription:</strong> After the trial, continued access to AI coaching requires a paid subscription (₹299/month or ₹1999/year). Check-ins and progress tracking remain free forever.</p>
+          <p><strong className="text-ink">Pro subscription:</strong> After the trial, continued access to AI coaching requires a paid subscription (₹1,499 for 6 months or ₹1,999/year). Check-ins and progress tracking remain free forever.</p>
           <p><strong className="text-ink">Billing:</strong> Subscription billing details will be provided when payment features are activated. You will be notified before any charge.</p>
           <p><strong className="text-ink">Refunds:</strong> We offer a 7-day refund on monthly subscriptions if you are unsatisfied. Contact <a href="mailto:kamal.prabhanshu@outlook.com" className="text-brand-400 hover:text-brand-700 underline underline-offset-2">kamal.prabhanshu@outlook.com</a>. See our full <button onClick={() => navigate('/refund')} className="text-brand-400 hover:text-brand-700 underline underline-offset-2">Refund &amp; Cancellation Policy</button>.</p>
         </LegalSection>

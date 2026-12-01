@@ -128,21 +128,23 @@ describe('Free vs Premium and plans', () => {
   test('the Premium page shows the yearly price and links to all plans', async () => {
     const user = userEvent.setup();
     renderAt('/premium');
-    expect(screen.getByText(/Then ₹2,500\/year \(about ₹208\/month\)/)).toBeTruthy();
+    expect(screen.getByText(/Then ₹1,999\/year \(about ₹167\/month\)/)).toBeTruthy();
     const table = screen.getByTestId('premium-table');
     expect(within(table).getAllByRole('img', { name: 'Included' }).length).toBeGreaterThan(6);
     await user.click(screen.getByRole('link', { name: 'See all plans' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Choose your plan' })).toBeTruthy();
   });
 
-  test('plans: yearly is chosen by default, monthly costs ₹500, and the choice carries to sign-up', async () => {
+  test('plans: full year is chosen by default, one season costs ₹1,499 for 6 months, and the choice carries to sign-up', async () => {
     const user = userEvent.setup();
     renderAt('/plans');
-    const yearly = screen.getByRole('radio', { name: /Yearly/ });
-    const monthly = screen.getByRole('radio', { name: /Monthly/ });
+    const yearly = screen.getByRole('radio', { name: /Full year/ });
+    const monthly = screen.getByRole('radio', { name: /One season/ });
     expect(yearly.getAttribute('aria-checked')).toBe('true');
-    expect(yearly.textContent).toMatch(/save 58%/i);
-    expect(monthly.textContent).toMatch(/₹500/);
+    expect(yearly.textContent).toMatch(/save 33%/i);
+    expect(yearly.textContent).toMatch(/Only ₹500 more than one season/);
+    expect(monthly.textContent).toMatch(/₹1,499 for 6 months/);
+    expect(monthly.textContent).toMatch(/₹250/);
     await user.click(monthly);
     expect(monthly.getAttribute('aria-checked')).toBe('true');
     await user.click(screen.getByRole('button', { name: 'Start 14 days free' }));
