@@ -15,7 +15,21 @@ const { screenSafetyText, screenSafetyFields, recordSafetyEvent, getSafetyGuidan
 const { validateAllowedKeys, validateMindJournalEntry } = require('../services/mindJournal/validateEntry');
 const activityTracking = require('../services/activityTracking');
 const { aiLimiter } = require('../middleware/rateLimits');
-const { isTrialActive } = require('./chat');
+const { isTrialActive, isProById } = require('./chat');
+const { TRIAL_QUOTAS } = require('../services/access/trialLimits');
+
+// Arjun's review of a reflection (founder, Dec 2026): Pro always; in the free
+// trial only the first TRIAL_QUOTAS.journalReviews reflections. Fails open.
+async function journalReviewAllowed(userId) {
+  if (!(await isTrialActive(userId))) return false;
+  try {
+    if (await isProById(userId)) return true;
+    const reviewed = await prisma.mindJournalEntry.count({ where: { userId, reviewGeneratedAt: { not: null } } });
+    return reviewed < TRIAL_QUOTAS.journalReviews;
+  } catch {
+    return true;
+  }
+}
 const defaultGenerateReflectionReview = require('../services/mindJournal/generateReflectionReview');
 const { REVIEW_TIMEOUT_MS, EMPTY_REVIEW } = defaultGenerateReflectionReview;
 
@@ -109,7 +123,7 @@ function createMindJournalRouter(
   client = prisma,
   consentMiddleware = requireGuardianConsent,
   generateReflectionReview = defaultGenerateReflectionReview,
-  trialCheck = isTrialActive,
+  trialCheck = journalReviewAllowed,
   // Injectable purely so tests can exercise the deadline without waiting
   // 25 real seconds. Production always uses the real bound.
   reviewTimeoutMs = REVIEW_TIMEOUT_MS,

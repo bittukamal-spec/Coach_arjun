@@ -325,3 +325,22 @@ test('POST /suggest falls back to the rules when personalize returns null or thr
   });
   assert.equal(called, false);
 });
+
+test('free trial: 2 routines, then TRIAL_LIMIT; the list says limit 2 (founder, Dec 2026)', async () => {
+  const two = { routines: [{ id: 'a' }, { id: 'b' }], limit: 5, legacy: { status: 'none', routineId: null } };
+  const store = stubStore({ list: two });
+  await withApp({ store, activity: spyActivity(), getPro: async () => false }, async (call) => {
+    const list = await call('GET', '/');
+    assert.equal(list.body.limit, 2);
+    assert.equal(list.body.trial, true);
+    const res = await call('POST', '/', validRoutine);
+    assert.equal(res.status, 403);
+    assert.equal(res.body.code, 'TRIAL_LIMIT');
+    assert.equal(res.body.feature, 'routines');
+    assert.ok(!store.calls.some(c => c[0] === 'create'), 'nothing is created');
+  });
+  const pro = stubStore({ list: two });
+  await withApp({ store: pro, activity: spyActivity(), getPro: async () => true }, async (call) => {
+    assert.equal((await call('POST', '/', validRoutine)).status, 201);
+  });
+});

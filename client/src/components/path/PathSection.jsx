@@ -7,7 +7,7 @@ import { usePath, pathText, CHAPTER_LOOK, STEP_ORDER, nextHref, nextLabel, takeN
 import { SKILLS, SKILL_BAR, challengeText, daysUntil, useMindChallenge } from './mindChallengeData';
 import { markFromPath } from '../../utils/practiceReturn';
 import usePlan from '../../hooks/usePlan';
-import { lockedForTrial } from '../../utils/trialLock';
+import { lockedForTrial, TRIAL_PATH_CHAPTERS } from '../../utils/trialLock';
 import { ProLockBadge } from '../pro/GoProTag';
 import { translations } from '../../i18n/translations';
 
@@ -171,7 +171,7 @@ function PathRoad({ path, t, trialLocked = false }) {
                 {done ? <Check size={26} strokeWidth={3} /> : current ? <Icon size={34} /> : <Lock size={18} className="text-slt" />}
               </span>
               <span className={`whitespace-nowrap rounded-full bg-dark-900/90 px-2 text-[13px] font-bold ${current ? 'text-ink text-[15px] font-extrabold' : done ? 'text-ink' : 'text-slt'}`}>{ch.title}</span>
-              {trialLocked && i > 0 && <ProLockBadge />}
+              {trialLocked && i >= TRIAL_PATH_CHAPTERS && <ProLockBadge />}
             </span>
           );
           const teerRight = p.x < 55;

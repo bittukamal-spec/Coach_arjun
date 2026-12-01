@@ -4,7 +4,8 @@ const { PrismaClient } = require('@prisma/client');
 const authenticate = require('../middleware/authenticate');
 const requireGuardianConsent = require('../middleware/requireGuardianConsent');
 const { aiLimiter } = require('../middleware/rateLimits');
-const { checkFreeLimit, requirePro } = require('./chat');
+const { checkFreeLimit, isProById } = require('./chat');
+const { TRIAL_QUOTAS, trialLimitResponse } = require('../services/access/trialLimits');
 const { markSkillProgress } = require('../services/skillProgress');
 const { screenSafetyFields, recordSafetyEvent } = require('../services/safety');
 const activityTracking = require('../services/activityTracking');
@@ -13,6 +14,13 @@ const router = express.Router();
 const prisma = new PrismaClient();
 
 const MAX_ACTIVE_CARDS = 5;
+
+// Free trial (Dec 2026): 2 active cards; Pro: 5.
+async function trialCardsFull(userId) {
+  if (await isProById(userId)) return false;
+  const active = await prisma.selfTalkCard.count({ where: { userId, isActive: true, isArchived: false } });
+  return active >= TRIAL_QUOTAS.selfTalkCards;
+}
 
 const SYSTEM_PROMPT = `You are Arjun, an AI mental performance coach for young Indian athletes (14–25). Your job is to help the athlete transform an unhelpful thought into a powerful Focus Card they can use during competition.
 
@@ -40,7 +48,8 @@ Return ONLY the JSON object. No markdown, no explanation, no wrapping.`;
 
 // ── POST /api/self-talk/generate ─────────────────────────────────────────────
 
-router.post('/generate', authenticate, aiLimiter, requireGuardianConsent, checkFreeLimit, requirePro, async (req, res) => {
+router.post('/generate', authenticate, aiLimiter, requireGuardianConsent, checkFreeLimit, async (req, res) => {
+  if (await trialCardsFull(req.userId).catch(() => false)) return trialLimitResponse(res, 'selfTalkCards');
   const {
     sport, roleOrPosition, performanceMoment, skillContext,
     situationCategory, situationText,
@@ -134,6 +143,7 @@ router.post('/save', authenticate, async (req, res) => {
   if (activeCount >= MAX_ACTIVE_CARDS) {
     return res.status(400).json({ error: 'max_cards_reached' });
   }
+  if (await trialCardsFull(userId).catch(() => false)) return trialLimitResponse(res, 'selfTalkCards');
 
   const {
     sport, roleOrPosition, performanceMoment, skillContext,

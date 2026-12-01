@@ -26,9 +26,18 @@ export default function SelfTalkPage() {
   const [screen, setScreen] = useState(1);
   useScrollTopOnChange(screen);
   useToneStatusBar('coral');
-  // Self-Talk Cards are written with Arjun (AI), so the builder is Arjun Pro
-  // during the free trial (founder, Dec 2026). Saved cards stay in the deck.
+  // Free trial (founder, Dec 2026): 2 Self-Talk Cards; then a Go Pro screen.
+  // Checked up front (active card count) and again from the server's
+  // TRIAL_LIMIT answer on generate/save. Saved cards stay in the deck.
   const { locked } = usePlan();
+  const [trialFull, setTrialFull] = useState(false);
+  useEffect(() => {
+    if (!locked) return;
+    apiFetch('/api/self-talk/cards?filter=active', { headers: { Authorization: `Bearer ${token}` } })
+      .then(r => (r.ok ? r.json() : null))
+      .then(d => { const n = Array.isArray(d) ? d.length : Array.isArray(d?.cards) ? d.cards.length : 0; if (n >= 2) setTrialFull(true); })
+      .catch(() => {});
+  }, [locked, token]);
   const [form, setForm] = useState({
     sport: user?.sport || '',
     roleOrPosition: user?.position || '',
@@ -77,7 +86,11 @@ export default function SelfTalkPage() {
         confidenceBefore: form.confidenceBefore,
       }),
     })
-      .then(r => {
+      .then(async r => {
+        if (r.status === 403) {
+          const b = await r.json().catch(() => ({}));
+          if (b.code === 'TRIAL_LIMIT') { setTrialFull(true); throw new Error('trial_limit'); }
+        }
         if (!r.ok) throw new Error('server_error');
         return r.json();
       })
@@ -126,7 +139,9 @@ export default function SelfTalkPage() {
         body: JSON.stringify({ ...form, ...card }),
       });
       const data = await r.json();
-      if (data.error === 'max_cards_reached') {
+      if (data.code === 'TRIAL_LIMIT') {
+        setTrialFull(true);
+      } else if (data.error === 'max_cards_reached') {
         setMaxCardsError(true);
       } else {
         setSavedCard(data.card);
@@ -155,7 +170,7 @@ export default function SelfTalkPage() {
   const Header = ({ progress }) => <PracticeHeader onBack={goBack} progress={progress} />;
 
   // ── SCREEN 1: Learn ──────────────────────────────────────────────────────
-  if (locked) return <ProLockedScreen line={(translations[language] || translations.en).pro.generateLocked} />;
+  if (trialFull) return <ProLockedScreen title={(translations[language] || translations.en).pro.cardsFullTitle} line={(translations[language] || translations.en).pro.cardsFullLine} />;
 
   if (screen === 1) return (
     <PracticeIntro

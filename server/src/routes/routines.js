@@ -47,8 +47,12 @@ function createRoutinesRouter({
   // async ({ userId, input, rule, language }) => suggestion | null. Null
   // (the default, and every failure) keeps the rule-based suggestion.
   personalize = null,
+  // Free trial (founder, Dec 2026): 2 routines; Pro: the normal 5. Fails
+  // open (Pro) when the lookup fails.
+  getPro = async (userId) => { try { return await require('./chat').isProById(userId); } catch { return true; } },
 } = {}) {
   const router = express.Router();
+  const { TRIAL_QUOTAS, trialLimitResponse } = require('../services/access/trialLimits');
 
   function sendError(res, err, label) {
     if (err instanceof RoutineError && ERROR_STATUS[err.code]) {
@@ -95,7 +99,9 @@ function createRoutinesRouter({
 
   router.get('/', authenticate, async (req, res) => {
     try {
-      return res.json(await store.list(req.userId));
+      const listed = await store.list(req.userId);
+      if (!(await getPro(req.userId))) return res.json({ ...listed, limit: Math.min(listed.limit, TRIAL_QUOTAS.routines), trial: true });
+      return res.json(listed);
     } catch (err) {
       return sendError(res, err, 'list');
     }
@@ -169,6 +175,13 @@ function createRoutinesRouter({
     if (await handledBySafetyScreen(req, res)) return;
     const check = validateCreateRoutine(req.body);
     if (!check.valid) return res.status(400).json({ error: check.error });
+
+    if (!(await getPro(req.userId))) {
+      try {
+        const { routines } = await store.list(req.userId);
+        if (routines.length >= TRIAL_QUOTAS.routines) return trialLimitResponse(res, 'routines');
+      } catch { /* fail open */ }
+    }
 
     let routine;
     try {

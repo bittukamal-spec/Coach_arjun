@@ -4,7 +4,8 @@ const { PrismaClient } = require('@prisma/client');
 const authenticate = require('../middleware/authenticate');
 const requireGuardianConsent = require('../middleware/requireGuardianConsent');
 const { aiLimiter } = require('../middleware/rateLimits');
-const { checkFreeLimit, requirePro } = require('./chat');
+const { checkFreeLimit, isProById } = require('./chat');
+const { TRIAL_QUOTAS, trialLimitResponse } = require('../services/access/trialLimits');
 const { markSkillProgress } = require('../services/skillProgress');
 const { screenSafetyFields, recordSafetyEvent, getSafetyGuidance } = require('../services/safety');
 const activityTracking = require('../services/activityTracking');
@@ -18,7 +19,14 @@ const SYSTEM_PROMPT = `You are Arjun, an AI mental performance coach for young I
 
 // ── POST /api/body-reset/arjun-note ──────────────────────────────────────────
 
-router.post('/arjun-note', authenticate, aiLimiter, requireGuardianConsent, checkFreeLimit, requirePro, async (req, res) => {
+router.post('/arjun-note', authenticate, aiLimiter, requireGuardianConsent, checkFreeLimit, async (req, res) => {
+  // Free trial (Dec 2026): Arjun's note after the first 3 Pressure Resets.
+  try {
+    if (!(await isProById(req.userId))) {
+      const done = await prisma.bodyResetSession.count({ where: { userId: req.userId } });
+      if (done >= TRIAL_QUOTAS.resetNotes) return trialLimitResponse(res, 'resetNotes');
+    }
+  } catch { /* fail open */ }
   const { mode, feeling, context, focusWordUsed, tensionBefore, tensionAfter, sport } = req.body;
 
   const contextLines = [

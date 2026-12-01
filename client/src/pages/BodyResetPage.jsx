@@ -8,6 +8,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { apiFetch } from '../api';
 import { createBreathCues, cuesPreferred, rememberCues } from '../utils/breathCues';
 import { translations } from '../i18n/translations';
+import { GoProTag } from '../components/pro/GoProTag';
 import HelplineList from '../components/HelplineList';
 import { PracticeIntro, PracticeScreen, PracticeCompletion, CompletionMascot } from '../components/practice/PracticeShell';
 import { practiceHome } from '../utils/practiceReturn';
@@ -165,6 +166,7 @@ export default function BodyResetPage() {
 
   // Arjun note
   const [arjunNote, setArjunNote] = useState(null);
+  const [noteTrialLimit, setNoteTrialLimit] = useState(false);
   const [arjunTags, setArjunTags] = useState([]);
   const [arjunAiModel, setArjunAiModel] = useState(null);
   const [noteLoading, setNoteLoading] = useState(false);
@@ -314,6 +316,8 @@ export default function BodyResetPage() {
       .then(r => r.json())
       .then(data => {
         if (cancelledRef.current) return;
+        // Free trial (Dec 2026): Arjun's note on the first 3 resets only.
+        if (data.code === 'TRIAL_LIMIT') setNoteTrialLimit(true);
         setArjunNote(data.arjunNote || 'Good reset. Return to the next action.');
         setArjunTags(Array.isArray(data.tags) ? data.tags : []);
         setArjunAiModel(data.aiModel || null);
@@ -817,6 +821,12 @@ export default function BodyResetPage() {
                 {hi ? 'अर्जुन' : 'Arjun'}
               </p>
               <p className="text-sm text-slt leading-relaxed">{arjunNote}</p>
+              {noteTrialLimit && (
+                <div className="mt-3 flex items-center gap-3" data-testid="reset-note-trial">
+                  <p className="flex-1 text-[13px] leading-snug text-slt">{((translations[language] || translations.en).pro || translations.en.pro).noteLocked}</p>
+                  <GoProTag />
+                </div>
+              )}
             </div>
             <button
               onClick={() => setScreen('after')}

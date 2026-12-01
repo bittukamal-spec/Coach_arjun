@@ -12,11 +12,13 @@ export const translations = {
       badge: 'Pro',
       lockedTitle: 'This is part of Arjun Pro',
       unlockChapter: 'Unlock the next chapter with Pro',
-      unlockChapterLine: 'Your free trial includes Chapter 1. Go Pro to keep training.',
-      weeklyLocked: 'Weekly reviews are part of Arjun Pro',
-      weeklyLockedLine: 'Every week, Arjun looks back at your training and what helped.',
-      noteLocked: "Arjun's personal note is part of Pro",
-      generateLocked: 'In Pro, Arjun writes your Self-Talk Cards with you, in your own words.',
+      unlockChapterLine: 'Your free trial includes Chapters 1 and 2. Go Pro to keep training.',
+      // Free trial quotas (founder, Dec 2026): every feature, small amounts.
+      cardsFullTitle: "You've made your 2 free Self-Talk Cards",
+      cardsFullLine: 'Go Pro to make up to 5, each written with Arjun in your own words.',
+      routinesFull: (n) => `Your free trial includes ${n} routines. Go Pro for up to 5.`,
+      noteLocked: "Your free trial included Arjun's note on 3 resets. Go Pro to get one every time.",
+      weeklyTrial: 'Your free trial includes your first weekly review. Go Pro for one every week.',
     },
     // ── Public website (Playbook redesign, Nov 2026). English only (Hindi UI
     // is off); pages fall back to translations.en.site. Prices live in

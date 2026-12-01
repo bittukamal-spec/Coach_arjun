@@ -6,7 +6,7 @@ import { useAuth } from '../contexts/AuthContext';
 import { translations } from '../i18n/translations';
 import { apiFetch } from '../api';
 import usePlan from '../hooks/usePlan';
-import ProLockedScreen from '../components/pro/ProLockedScreen';
+import { GoProTag } from '../components/pro/GoProTag';
 import { PageHeader, SectionLabel } from '../components/ui';
 
 // ─── Weekly Reviews — weekly coaching summaries OUTSIDE the live chat ────────
@@ -42,7 +42,7 @@ export default function WeeklyReviewsPage() {
   const [reports, setReports]   = useState(null); // null = loading, false = error
   const [expandedId, setExpandedId] = useState(null);
 
-  // Weekly reviews are Arjun Pro (founder, Dec 2026).
+  // Free trial (founder, Dec 2026): the first weekly review; Pro: every week.
   const { locked } = usePlan();
   const proT = (translations[language] || translations.en).pro || translations.en.pro;
 
@@ -53,7 +53,6 @@ export default function WeeklyReviewsPage() {
       .catch(() => setReports(false));
   }, [token]);
 
-  if (locked) return <ProLockedScreen title={proT.weeklyLocked} line={proT.weeklyLockedLine} />;
 
   return (
     <div className="min-h-screen bg-dark-900 pb-[calc(7.5rem+env(safe-area-inset-bottom))]">
@@ -138,6 +137,12 @@ export default function WeeklyReviewsPage() {
               })}
             </ul>
           </section>
+        )}
+        {locked && (
+          <div className="mt-6 flex items-center gap-3 rounded-[20px] bg-dark-400 p-4" data-testid="weekly-trial">
+            <p className="flex-1 text-[14px] leading-snug text-ink">{proT.weeklyTrial}</p>
+            <GoProTag />
+          </div>
         )}
       </main>
     </div>

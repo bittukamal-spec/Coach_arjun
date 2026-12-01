@@ -243,10 +243,11 @@ test('API: without Pro only the first chapter Level 1 is open; the path says acc
   } finally { await new Promise(r => server.close(r)); }
 });
 
-test('trial lock rule: only the first chapter at Level 1 is open without Pro', () => {
+test('trial lock rule: chapters 1–2 at Level 1 are open without Pro', () => {
   const { lockedForTrial } = require('../src/routes/path');
-  const path = { chapters: [{ key: 'calm' }, { key: 'focus' }] };
+  const path = { chapters: [{ key: 'calm' }, { key: 'focus' }, { key: 'confidence' }] };
   assert.equal(lockedForTrial(path, 'calm', 1), false);
+  assert.equal(lockedForTrial(path, 'focus', 1), false);
   assert.equal(lockedForTrial(path, 'calm', 2), true);
-  assert.equal(lockedForTrial(path, 'focus', 1), true);
+  assert.equal(lockedForTrial(path, 'confidence', 1), true);
 });
