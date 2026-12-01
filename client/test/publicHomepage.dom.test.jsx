@@ -1,5 +1,5 @@
 // Rendered behaviour of the public website (Playbook redesign, Nov 2026):
-// the main action opens sign-up, sign-in stays in the header, no prices on
+// the main action opens the Download-the-app pop-up (Dec 2026), sign-in stays in the header, no prices on
 // the home page, the Premium box opens /premium → /plans, and the FAQ is an
 // accordion.
 
@@ -47,11 +47,37 @@ describe('website', () => {
     expect(h1[0].textContent).toBe('Train your mind like a pro.');
   });
 
-  test('Start free opens sign-up', async () => {
+  test('Start free opens the Download-the-app pop-up; Continue in the browser opens sign-up', async () => {
     const user = userEvent.setup();
     renderAt('/');
     await user.click(screen.getAllByRole('button', { name: /^Start free/ })[0]);
+    const dialog = await screen.findByRole('dialog', { name: 'Get the Arjun app' });
+    expect(screen.queryByText(/ROUTE:/)).toBeNull();
+    await user.click(within(dialog).getByRole('button', { name: 'Continue in the browser' }));
     expect(await screen.findByText('ROUTE:/auth?tab=signup')).toBeTruthy();
+  });
+
+  test('on Android with the install prompt the pop-up shows one Download the app button', async () => {
+    const user = userEvent.setup();
+    renderAt('/');
+    const prompt = vi.fn();
+    const evt = new Event('beforeinstallprompt');
+    evt.prompt = prompt;
+    evt.userChoice = Promise.resolve({ outcome: 'accepted' });
+    window.dispatchEvent(evt);
+    await user.click(screen.getAllByRole('button', { name: /^Start free/ })[0]);
+    const dialog = await screen.findByRole('dialog');
+    await user.click(within(dialog).getByRole('button', { name: 'Download the app' }));
+    expect(prompt).toHaveBeenCalled();
+    expect(await within(dialog).findByText('Arjun is on your phone')).toBeTruthy();
+  });
+
+  test('the pop-up closes with the close button', async () => {
+    const user = userEvent.setup();
+    renderAt('/');
+    await user.click(screen.getAllByRole('button', { name: /^Start free/ })[0]);
+    await user.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Close' }));
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
   test('Sign in in the menu opens sign-in', async () => {
