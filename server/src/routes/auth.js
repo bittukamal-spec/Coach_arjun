@@ -3,12 +3,15 @@ const bcrypt  = require('bcrypt');
 const jwt     = require('jsonwebtoken');
 const crypto  = require('crypto');
 const { PrismaClient } = require('@prisma/client');
+const { inviteOnly, createApplicationStore } = require('../services/pilot/applications');
+const { grantPilotAccess } = require('./founderPilotAccess');
 const authenticate = require('../middleware/authenticate');
 const { sendPasswordResetEmail, sendWelcomeEmail, sendDeletionEmail, sendGuardianConsentEmail } = require('../services/email');
 const { authLimiter } = require('../middleware/rateLimits');
 
 const router  = express.Router();
 const prisma  = new PrismaClient();
+const pilotApplications = createApplicationStore(prisma);
 const SALT_ROUNDS = 12;
 
 // Fields we're safe to return to the client (never include password)
@@ -49,7 +52,7 @@ function parseGoals(user) {
 // ── POST /api/auth/register ────────────────────────────────────────────────
 
 router.post('/register', authLimiter, async (req, res) => {
-  const { name, email, password, dateOfBirth, guardianEmail } = req.body;
+  const { name, email, password, dateOfBirth, guardianEmail, inviteToken } = req.body;
   const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
   if (!name?.trim())   return res.status(400).json({ error: 'Name is required' });
@@ -99,6 +102,20 @@ router.post('/register', authLimiter, async (req, res) => {
       return res.status(409).json({ error: 'An account with this email already exists. Try signing in.' });
     }
 
+    // Invite-only free pilot (founder, Dec 2026): a new account needs an
+    // accepted invite for this exact email. PILOT_INVITE_ONLY=off opens
+    // sign-up again.
+    let invite = null;
+    if (inviteOnly()) {
+      invite = await pilotApplications.findInvite(inviteToken);
+      if (!invite || invite.email !== email.toLowerCase().trim()) {
+        return res.status(403).json({
+          error: 'Arjun is invite-only during the free pilot. Apply for a spot and we will email you an invite.',
+          code: 'INVITE_REQUIRED',
+        });
+      }
+    }
+
     const hashed = await bcrypt.hash(password, SALT_ROUNDS);
     const consentToken = isMinor ? crypto.randomBytes(32).toString('hex') : null;
     const user = await prisma.user.create({
@@ -116,6 +133,18 @@ router.post('/register', authLimiter, async (req, res) => {
       },
       select: SAFE_SELECT,
     });
+
+    // Invited pilot athlete: mark the invite used and give the free pilot
+    // access (same 60-day grant the founder gives by hand). Best effort —
+    // the account exists either way.
+    if (invite) {
+      try {
+        await pilotApplications.markJoined(invite.id);
+        await grantPilotAccess(prisma, user.id);
+      } catch (err) {
+        console.error('[auth] pilot invite join failed:', err?.message);
+      }
+    }
 
     // Fire-and-forget emails — don't block the response
     sendWelcomeEmail(user.email, user.name).catch(err =>

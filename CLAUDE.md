@@ -7,7 +7,7 @@ Read at the start of every session. Verified against the code on **2026-10-21** 
 ## 1. PROJECT
 
 - App: **Arjun** — AI mental performance coaching for young Indian athletes (14–25). Sports psychologist in your pocket, not therapy.
-- Live URL: `coacharjun.in`. Currently in a **free pilot** (founder grants pilot access per athlete).
+- Live URL: `coacharjun.in`. Currently in a **free pilot, invite only** (founder, Dec 2026): the website's main button "Join the free pilot" opens a short apply form (name, email, age 13+, sport → `PilotApplication`); the founder accepts in the Founder Dashboard (Pilot tab → Pilot applications) → invite email with `/auth?tab=signup&invite=TOKEN`; sign-up needs that invite for that exact email (403 `INVITE_REQUIRED`), then marks it joined and grants 60 days of pilot access. Switch off with `PILOT_INVITE_ONLY=off` (Railway) + `VITE_PILOT_INVITE_ONLY=off` (Vercel). Code: `services/pilot/applications.js`, `routes/pilot.js`, `routes/founderPilotApplications.js`, client `components/site/ApplyForm.jsx` / `ApplySheet.jsx`, `utils/pilotInvite.js`, strings `site.apply`.
 - Solo non-technical founder. India market. After the pilot: **two season plans, no monthly** (founder, Dec 2026): One season = ₹1,499 / 6 months, Full year = ₹1,999 (pre-selected). The paid tier is called **Arjun Pro** in all copy (founder, Dec 2026; test-enforced) — code, the `tier: 'premium'` value and the `/premium` route keep the old name (`/pro` also works).
 - Explain things to the founder in plain language, short, with tables/lists.
 - **Design rule (founder, Nov 2026): build everything with the Hook Model** (Trigger → Action → Variable reward → Investment → next trigger). Guard rails: no streaks/rankings/fake urgency; habit for training, not screen time. Details: `docs/PATH-STRATEGY.md`; per-surface gaps + proposals: `docs/HOOK-AUDIT.md`.
@@ -30,7 +30,7 @@ Read at the start of every session. Verified against the code on **2026-10-21** 
 - `server/src/services/safety/` — deterministic safety screen (`screenSafetyText`), `recordSafetyEvent`, fixed guidance (`safetyMessages.js`)
 - `server/src/middleware/requireGuardianConsent.js` — blocks coaching endpoints for under-18s until a guardian consents
 - `server/src/routes/auth.js:15` — `SAFE_SELECT` — user fields safe to return
-- `server/prisma/schema.prisma` — 41 models (additive changes only)
+- `server/prisma/schema.prisma` — 42 models (additive changes only)
 - `server/src/index.js` — all route mounts, CORS allowlist, starts the push scheduler
 - `client/src/App.jsx` — all routes + redirects of retired pages
 - `client/src/i18n/translations.js` — every UI string, EN + HI (~4,400 lines — grep the namespace first). `client/src/i18n/languages.js` — `HINDI_ENABLED` switch
@@ -39,7 +39,7 @@ Read at the start of every session. Verified against the code on **2026-10-21** 
 - `client/tailwind.config.js` / `client/src/index.css` — design tokens + theme system
 - `client/src/api.js` — `apiFetch()` returns the raw Response; always `.then(r => r.json())`
 
-## 4. DATABASE MODELS (41)
+## 4. DATABASE MODELS (42)
 
 Additive changes only — never drop/rename. User has 30 relations; all cascade on user delete except as noted.
 
@@ -47,7 +47,7 @@ Additive changes only — never drop/rename. User has 30 relations; all cascade 
 - **Coaching loop:** `UserCoachingState`, `CoachingCycle`, `Prescription`, `ActiveCoachingSelection` (Restrict FKs to cycle/prescription), `CurrentCoachingFocus`, `Plan`, `PlanSession`, `SkillProgress`
 - **Onboarding/profile:** `OnboardingSession`, `ActiveOnboardingSession`, `StartingPerformanceProfile`, `StartingProfileWording`
 - **Tools & records:** `MindJournalEntry`, `ToolReport`, `SelfTalkCard`, `BodyResetSession` (Pressure Reset), `Routine` + `RitualLegacyImport` (Ritual), `Debrief`, `GameSession`, `WeeklyReport`
-- **Safety & ops:** `SafetyEvent` (structured fields only, no message content; founder review status), `ProcessedWebhookEvent` (Razorpay dedup), `PilotCommunication` + `Target` + `Response`, `PushNotificationPreference`, `PushSubscription`, `FounderEmailCampaign`, `FounderEmailDelivery`
+- **Safety & ops:** `PilotApplication` (invite-only pilot: name, email unique, age, sport, status pending/accepted/declined/joined, `inviteToken`; not linked to User), `SafetyEvent` (structured fields only, no message content; founder review status), `ProcessedWebhookEvent` (Razorpay dedup), `PilotCommunication` + `Target` + `Response`, `PushNotificationPreference`, `PushSubscription`, `FounderEmailCampaign`, `FounderEmailDelivery`
 - **Learning path (Nov 2026):** `PathProgress` (one per athlete: chapter `order` JSON, `startedAt`; next match `nextMatchDay` "YYYY-MM-DD" India time + optional `nextMatchType` practice/league/tournament/selection/final, `lastMatchDay`, `lastMatchFeel` well/mixed/tough; `playPlan` Json {tool reset|rep|ritual, moment, cue?, at} — the if–then play plan, cleared by the match review), `PathStep` (finished steps: chapterKey × stepKey learn/practise/play/reflect, `outcome` helped/tried for play; unique per user+chapter+step; **levels** (Nov 2026): Level 1 uses the plain chapter key, Levels 2–3 are stored as `focus:2` / `focus:3` — `levelKey`/`parseLevelKey` in `pathConfig.js`, no schema change). Both cascade on user delete. `MindChallengeResult` (points + levels JSON per skill, `mindLevel`, investment `focusSkill`/`nextMatch`; one per 28 days; cascade).
 - **Legacy, still in schema:** `CheckIn`, `MentalFitnessEntry`, `UserAchievement`, `DrillCompletion` (no route writes `CheckIn`/`DrillCompletion` any more)
 - `Routine`: steps JSON `[{id,kind,instruction,cue,origin}]`, max 5 per user under a User-row lock (`services/routines/routineStore.js`). `RitualLegacyImport` keeps legacy `User.ritualName/ritualSteps` mirrored to the imported routine (Coach still reads those legacy fields).
@@ -89,16 +89,17 @@ Mounted in `server/src/index.js`. All need JWT (`authenticate` → `req.userId`)
 | `/api/pilot-communications` | GET next, POST :id/seen · dismiss · not-now · respond | in-app founder messages |
 | `/api/push-notifications` | GET/PATCH preferences, POST subscribe, POST unsubscribe | PATCH also takes `matchReminders` / `rematchReminders` / `weeklyReminders` booleans (Hook fix 4) |
 | `/api/contact` | POST | public, rate-limited |
-| `/api/founder/*` | auth (login/session), pulse, safety-events (list/get/review), pilot-overview, pilot-access (grant/revoke), pilot-communications, email (athletes/test/send/list), push-test | **founder auth** (`founderAuthenticate`), not athlete JWT |
+| `/api/pilot` | POST apply, GET invite/:token | public; apply rate-limited (`applyLimiter`), never reveals if the email applied before; invite = only accepted, unused invites |
+| `/api/founder/*` | auth (login/session), pulse, safety-events (list/get/review), pilot-overview, pilot-access (grant/revoke), pilot-applications (list/accept/decline), pilot-communications, email (athletes/test/send/list), push-test | **founder auth** (`founderAuthenticate`), not athlete JWT |
 | `/api/health` | GET | public |
 
 **AI endpoints without the Access check** (fine while the pilot is free; revisit before paid launch): session summaries, weekly-reports, debrief, Mind Journal review, starting-profile wording.
 
 ## 6. ENV VARIABLES
 
-**Railway (backend):** `DATABASE_URL`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `JWT_SECRET` (never rotate in prod), `PORT`, `CLIENT_URL` (comma-separated extra CORS origins + password-reset links), `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `RAZORPAY_PLAN_MONTHLY`, `RAZORPAY_PLAN_YEARLY`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `FOUNDER_PIN`, `FOUNDER_TOKEN`, `FOUNDER_SESSION_SECRET`, `FOUNDER_DASHBOARD_URL` (CORS for the dashboard), `FOUNDER_TEST_EMAIL`; optional Coach-only: `COACH_MODEL` (e.g. `claude-sonnet-5-5` / `claude-haiku-5-5`), `COACH_EFFORT` (`low` default on newer models; `none` sends nothing), `COACH_REFUSAL_FALLBACK` (`off` disables)
+**Railway (backend):** `DATABASE_URL`, `ANTHROPIC_API_KEY`, `ANTHROPIC_MODEL`, `JWT_SECRET` (never rotate in prod), `PORT`, `CLIENT_URL` (comma-separated extra CORS origins + password-reset links), `RESEND_API_KEY`, `RESEND_FROM_EMAIL`, `CONTACT_TO_EMAIL`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`, `RAZORPAY_PLAN_MONTHLY`, `RAZORPAY_PLAN_YEARLY`, `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`, `FOUNDER_PIN`, `FOUNDER_TOKEN`, `FOUNDER_SESSION_SECRET`, `FOUNDER_DASHBOARD_URL` (CORS for the dashboard), `FOUNDER_TEST_EMAIL`, `PILOT_INVITE_ONLY` (`off` opens sign-up; default on); optional Coach-only: `COACH_MODEL` (e.g. `claude-sonnet-5-5` / `claude-haiku-5-5`), `COACH_EFFORT` (`low` default on newer models; `none` sends nothing), `COACH_REFUSAL_FALLBACK` (`off` disables)
 
-**Vercel (client):** `VITE_API_URL`, `VITE_RAZORPAY_KEY_ID`, `VITE_VAPID_PUBLIC_KEY`
+**Vercel (client):** `VITE_API_URL`, `VITE_RAZORPAY_KEY_ID`, `VITE_VAPID_PUBLIC_KEY`, `VITE_PILOT_INVITE_ONLY` (`off` = website buttons open the Download-the-app pop-up and sign-up again)
 
 `GOOGLE_CLIENT_ID/SECRET/CALLBACK_URL` appear only in dead `config/passport.js`. No Twilio/WhatsApp/Sentry/PostHog code exists.
 

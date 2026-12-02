@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { RefreshCw } from 'lucide-react';
+import ApplicationsSection from './ApplicationsSection';
 import { founderFetch } from '../api';
 import StatCard from '../components/StatCard';
 
@@ -341,6 +342,8 @@ export default function PilotPanel() {
           <RefreshCw size={28} className="animate-spin text-[#1B4DFF]" />
         </div>
       )}
+
+      <ApplicationsSection />
 
       {data && (
         <>

@@ -47,8 +47,9 @@ test('both screens carry their own heading and one short line', () => {
   assert.equal(a.signinSub, 'Sign in to continue with Arjun.');
   assert.equal(a.signupHeading, 'Start training your mind');
   assert.equal(a.signupSub, 'Create your Arjun account.');
-  assert.match(auth, /tab === 'signup' \? t\.auth\.signupHeading : t\.auth\.signinHeading/);
-  assert.match(auth, /tab === 'signup' \? t\.auth\.signupSub : t\.auth\.signinSub/);
+  // Invite-only pilot (Dec 2026): sign-up shows the invite or apply heading first.
+  assert.match(auth, /tab === 'signin' \? t\.auth\.signinHeading[\s\S]*?: t\.auth\.signupHeading\}/);
+  assert.match(auth, /tab === 'signin' \? t\.auth\.signinSub[\s\S]*?: t\.auth\.signupSub\}/);
   // Cross-links between the two screens.
   assert.match(auth, /t\.auth\.haveAccount/);
   assert.match(auth, /t\.auth\.noAccount/);

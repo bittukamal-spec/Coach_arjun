@@ -31,6 +31,17 @@ const PILOT_ACCESS_SELECT = {
   pilotAccessGrantedAt: true,
 };
 
+// Shared with invite sign-up (routes/auth.js): an accepted pilot invite gets
+// the same 60-day grant the founder gives by hand. Still the one place that
+// writes these two columns.
+async function grantPilotAccess(client, userId, now = new Date()) {
+  return client.user.update({
+    where: { id: userId },
+    data: { pilotAccessUntil: new Date(now.getTime() + GRANT_DURATION_MS), pilotAccessGrantedAt: now },
+    select: PILOT_ACCESS_SELECT,
+  });
+}
+
 function createFounderPilotAccessRouter(client = new PrismaClient()) {
   const router = express.Router();
 
@@ -43,15 +54,7 @@ function createFounderPilotAccessRouter(client = new PrismaClient()) {
       const existing = await client.user.findUnique({ where: { id: req.params.id }, select: { id: true } });
       if (!existing) return res.status(404).json({ error: 'Not found' });
 
-      const now = new Date();
-      const user = await client.user.update({
-        where: { id: req.params.id },
-        data: {
-          pilotAccessUntil: new Date(now.getTime() + GRANT_DURATION_MS),
-          pilotAccessGrantedAt: now,
-        },
-        select: PILOT_ACCESS_SELECT,
-      });
+      const user = await grantPilotAccess(client, req.params.id);
       res.json({ user });
     } catch (err) {
       console.error('[founder] pilot-access grant error:', err?.message);
@@ -86,3 +89,4 @@ function createFounderPilotAccessRouter(client = new PrismaClient()) {
 module.exports = createFounderPilotAccessRouter();
 module.exports.createFounderPilotAccessRouter = createFounderPilotAccessRouter;
 module.exports.GRANT_DURATION_MS = GRANT_DURATION_MS;
+module.exports.grantPilotAccess = grantPilotAccess;
