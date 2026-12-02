@@ -219,14 +219,14 @@ async function sendPilotInviteEmail(toEmail, name, inviteUrl) {
   await resend.emails.send({
     from: `Arjun <${FROM}>`,
     to: toEmail,
-    subject: "You're in! Your Arjun pilot invite",
+    subject: "You're in! Your free spot on Arjun is ready",
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 32px 24px; background: #FFFFFF; color: #101533;">
         <img src="${clientUrl}/brand/arjun/pwa-icon-192.png" width="48" height="48" alt="Arjun" style="border-radius: 12px; margin-bottom: 20px;" />
         <p style="font-size: 16px; line-height: 1.6; margin: 0 0 12px;">Hi ${safeFirstName},</p>
-        <p style="font-size: 16px; line-height: 1.6; margin: 0 0 12px;"><strong>Good news: you're in the Arjun free pilot.</strong></p>
+        <p style="font-size: 16px; line-height: 1.6; margin: 0 0 12px;"><strong>Good news: your free spot on Arjun is ready.</strong></p>
         <p style="font-size: 15px; line-height: 1.6; margin: 0 0 24px; color: #4A5273;">
-          Arjun is your AI mental coach for sport. During the pilot everything is free. Tap below to create your account. Use this same email address.
+          Arjun is your AI mental coach for sport. It's free for now. Tap below to create your account. Use this same email address.
         </p>
         <a href="${inviteUrl}" style="display: inline-block; background: #FFC629; color: #101533; text-decoration: none; padding: 14px 28px; border-radius: 14px; font-weight: 800; font-size: 15px;">Create my account</a>
         <p style="font-size: 13px; line-height: 1.6; color: #4A5273; margin: 24px 0 0;">Tip: add Arjun to your phone's home screen so it opens like an app.</p>
