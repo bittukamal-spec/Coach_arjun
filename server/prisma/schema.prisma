@@ -557,6 +557,26 @@ model RitualLegacyImport {
   deletedAt  DateTime?
 }
 
+// Invite-only free pilot (founder, Dec 2026). A short public application
+// (name, email, age, sport). The founder accepts or declines in the Founder
+// Dashboard; accepting emails an invite link (inviteToken) and only an
+// accepted invite can create an account (POST /api/auth/register). Not
+// linked to User — the applicant may never sign up.
+model PilotApplication {
+  id          String    @id @default(cuid())
+  name        String
+  email       String    @unique
+  age         Int
+  sport       String
+  status      String    @default("pending") // pending | accepted | declined | joined
+  inviteToken String?   @unique
+  createdAt   DateTime  @default(now())
+  decidedAt   DateTime?
+  joinedAt    DateTime?
+
+  @@index([status, createdAt])
+}
+
 // Webhook idempotency — one row per processed Razorpay event (x-razorpay-event-id).
 model ProcessedWebhookEvent {
   id        String   @id @default(cuid())

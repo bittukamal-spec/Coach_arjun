@@ -1,5 +1,5 @@
 // Rendered behaviour of the public website (Playbook redesign, Nov 2026):
-// the main action opens the Download-the-app pop-up (Dec 2026), sign-in stays in the header, no prices on
+// the main action opens the free-pilot apply form (Dec 2026; the menu keeps the Download-the-app pop-up), sign-in stays in the header, no prices on
 // the home page, the Premium box opens /premium → /plans, and the FAQ is an
 // accordion.
 
@@ -47,35 +47,53 @@ describe('website', () => {
     expect(h1[0].textContent).toBe('Train your mind like a pro.');
   });
 
-  test('Start free opens the Download-the-app pop-up; Continue in the browser opens sign-up', async () => {
+  test('Join the free pilot opens the short apply form and sends it', async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    vi.stubGlobal('fetch', fetchMock);
+    renderAt('/');
+    await user.click(screen.getAllByRole('button', { name: /^Join the free pilot/ })[0]);
+    const dialog = await screen.findByRole('dialog', { name: 'Join the free pilot' });
+    await user.type(within(dialog).getByLabelText('Your name'), 'Riya Sharma');
+    await user.type(within(dialog).getByLabelText('Email'), 'riya@example.com');
+    await user.type(within(dialog).getByLabelText('Age'), '16');
+    await user.type(within(dialog).getByLabelText('Your sport'), 'Cricket');
+    await user.click(within(dialog).getByRole('button', { name: 'Apply for a spot' }));
+    expect(await within(dialog).findByText("You're on the list!")).toBeTruthy();
+    const [url, init] = fetchMock.mock.calls[0];
+    expect(String(url)).toMatch(/\/api\/pilot\/apply$/);
+    expect(JSON.parse(init.body)).toEqual({ name: 'Riya Sharma', email: 'riya@example.com', age: 16, sport: 'Cricket' });
+    vi.unstubAllGlobals();
+  });
+
+  test('the apply form stops under-13s before sending', async () => {
+    const user = userEvent.setup();
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    renderAt('/');
+    await user.click(screen.getAllByRole('button', { name: /^Join the free pilot/ })[0]);
+    const dialog = await screen.findByRole('dialog');
+    await user.type(within(dialog).getByLabelText('Age'), '11');
+    expect(within(dialog).getByText('Arjun is for athletes aged 13 and above.')).toBeTruthy();
+    expect(within(dialog).getByRole('button', { name: 'Apply for a spot' }).disabled).toBe(true);
+    expect(fetchMock).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
+  });
+
+  test('the menu still opens the Download-the-app pop-up; Continue in the browser opens sign-up', async () => {
     const user = userEvent.setup();
     renderAt('/');
-    await user.click(screen.getAllByRole('button', { name: /^Start free/ })[0]);
+    await user.click(screen.getByRole('button', { name: 'Open menu' }));
+    await user.click(screen.getByRole('button', { name: 'Install the app' }));
     const dialog = await screen.findByRole('dialog', { name: 'Get the Arjun app' });
-    expect(screen.queryByText(/ROUTE:/)).toBeNull();
     await user.click(within(dialog).getByRole('button', { name: 'Continue in the browser' }));
     expect(await screen.findByText('ROUTE:/auth?tab=signup')).toBeTruthy();
   });
 
-  test('on Android with the install prompt the pop-up shows one Download the app button', async () => {
+  test('the apply pop-up closes with the close button', async () => {
     const user = userEvent.setup();
     renderAt('/');
-    const prompt = vi.fn();
-    const evt = new Event('beforeinstallprompt');
-    evt.prompt = prompt;
-    evt.userChoice = Promise.resolve({ outcome: 'accepted' });
-    window.dispatchEvent(evt);
-    await user.click(screen.getAllByRole('button', { name: /^Start free/ })[0]);
-    const dialog = await screen.findByRole('dialog');
-    await user.click(within(dialog).getByRole('button', { name: 'Download the app' }));
-    expect(prompt).toHaveBeenCalled();
-    expect(await within(dialog).findByText('Arjun is on your phone')).toBeTruthy();
-  });
-
-  test('the pop-up closes with the close button', async () => {
-    const user = userEvent.setup();
-    renderAt('/');
-    await user.click(screen.getAllByRole('button', { name: /^Start free/ })[0]);
+    await user.click(screen.getAllByRole('button', { name: /^Join the free pilot/ })[0]);
     await user.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('dialog')).toBeNull();
   });
@@ -103,7 +121,7 @@ describe('website', () => {
   test('FAQ rows open and close; the first is open to start', async () => {
     const user = userEvent.setup();
     renderAt('/');
-    const first = screen.getByRole('button', { name: 'Is Arjun therapy?' });
+    const first = screen.getByRole('button', { name: 'How does the free pilot work?' });
     expect(first.getAttribute('aria-expanded')).toBe('true');
     const second = screen.getByRole('button', { name: 'Does it actually work?' });
     await user.click(second);

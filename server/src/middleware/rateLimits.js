@@ -49,4 +49,14 @@ const contactLimiter = rateLimit({
   message: { error: 'Too many messages sent. Please try again later.' },
 });
 
-module.exports = { authLimiter, aiLimiter, founderLoginLimiter, contactLimiter };
+// Public pilot application form (Dec 2026): same IP-based shape as contact.
+const applyLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  limit: 5,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  keyGenerator: (req) => ipKeyGenerator(req.ip),
+  message: { error: 'Too many tries. Please try again later.' },
+});
+
+module.exports = { authLimiter, aiLimiter, founderLoginLimiter, contactLimiter, applyLimiter };

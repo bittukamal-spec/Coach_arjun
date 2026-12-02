@@ -1,9 +1,11 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
 import { translations } from '../i18n/translations';
 import { apiFetch } from '../api';
 import { ArjunLogo } from '../components/ArjunLogo';
+import ApplyForm from '../components/site/ApplyForm';
+import { pilotInviteOnly } from '../utils/pilotInvite';
 
 // Shared field recipe for this page: light surface, cool-grey outline, 48px
 // tall so every control clears the 44px touch target on a phone.
@@ -24,6 +26,31 @@ function AuthPage() {
   const [guardianEmail, setGuardianEmail] = useState('');
   const [error, setError]       = useState('');
   const [busy, setBusy]         = useState(false);
+
+  // Invite-only free pilot (founder, Dec 2026): sign-up needs the invite
+  // link from the founder's email (?invite=TOKEN). Without one, the sign-up
+  // tab shows the short apply form instead. Sign-in is unchanged.
+  const ta = translations.en.site.apply;
+  const inviteOnly = pilotInviteOnly();
+  const inviteToken = searchParams.get('invite') || '';
+  const [invite, setInvite] = useState(inviteToken ? 'checking' : null); // 'checking' | 'invalid' | {name,email} | null
+
+  useEffect(() => {
+    if (!inviteToken) return undefined;
+    let live = true;
+    apiFetch(`/api/pilot/invite/${encodeURIComponent(inviteToken)}`)
+      .then(r => (r.ok ? r.json() : null))
+      .then(data => {
+        if (!live) return;
+        if (data?.email) { setInvite(data); setEmail(data.email); setName(n => n || data.name || ''); }
+        else setInvite('invalid');
+      })
+      .catch(() => { if (live) setInvite('invalid'); });
+    return () => { live = false; };
+  }, [inviteToken]);
+
+  const invited = invite && typeof invite === 'object';
+  const showApply = tab === 'signup' && inviteOnly && !invited;
 
   function ageFromDob(dobStr) {
     if (!dobStr) return null;
@@ -54,6 +81,7 @@ function AuthPage() {
       ? {
           name: name.trim(), email: email.trim(), password, dateOfBirth: dob,
           ...(needsGuardian && { guardianEmail: guardianEmail.trim() }),
+          ...(invited && { inviteToken }),
         }
       : { email: email.trim(), password };
 
@@ -96,10 +124,16 @@ function AuthPage() {
 
           <div className="mb-5 text-center">
             <h1 className="text-[26px] font-extrabold leading-tight tracking-[-0.02em]">
-              {tab === 'signup' ? t.auth.signupHeading : t.auth.signinHeading}
+              {tab === 'signin' ? t.auth.signinHeading
+                : invited ? ta.invitedTitle(invite.name)
+                : showApply ? ta.inviteOnlyTitle
+                : t.auth.signupHeading}
             </h1>
             <p className="mt-1.5 text-[14px] text-slt">
-              {tab === 'signup' ? t.auth.signupSub : t.auth.signinSub}
+              {tab === 'signin' ? t.auth.signinSub
+                : invited ? ta.invitedText
+                : showApply ? ta.inviteOnlyText
+                : t.auth.signupSub}
             </p>
           </div>
 
@@ -122,6 +156,17 @@ function AuthPage() {
                 ))}
               </div>
 
+              {showApply && (
+                <div className="rounded-[24px] bg-dark-400 p-4" data-testid="auth-apply">
+                  {invite === 'checking' && <p className="mb-3 text-[13px] text-slt">{ta.inviteChecking}</p>}
+                  {invite === 'invalid' && (
+                    <p className="mb-3 rounded-xl bg-dark-900 px-3 py-2.5 text-left text-[13px] font-semibold text-ink" role="alert">{ta.inviteInvalid}</p>
+                  )}
+                  <ApplyForm t={ta} />
+                </div>
+              )}
+
+              {!showApply && (
               <form onSubmit={handleSubmit} className="space-y-4">
                 {tab === 'signup' && (
                   <div>
@@ -163,8 +208,10 @@ function AuthPage() {
                   <input
                     type="email" value={email} onChange={e => setEmail(e.target.value)}
                     placeholder={t.auth.emailPlaceholder} required autoComplete="email"
-                    className={INPUT}
+                    readOnly={tab === 'signup' && invited}
+                    className={`${INPUT} ${tab === 'signup' && invited ? 'opacity-80' : ''}`}
                   />
+                  {tab === 'signup' && invited && <p className="mt-1.5 text-[12.5px] text-slt">{ta.emailLocked}</p>}
                 </div>
                 <div>
                   <div className="flex items-center justify-between mb-1.5">
@@ -200,15 +247,16 @@ function AuthPage() {
                     : (tab === 'signup' ? t.auth.signUpBtn : t.auth.signInBtn)}
                 </button>
               </form>
+              )}
 
-              {tab === 'signup' && (
+              {tab === 'signup' && !showApply && (
                 <div className="mt-4 rounded-2xl bg-dark-400 px-4 py-3">
                   <p className="text-[12.5px] leading-relaxed text-slt">{t.auth.aiDisclosure}</p>
                   <p className="mt-2 text-[12.5px] leading-relaxed text-slt">{t.auth.aiDisclosureSafety}</p>
                 </div>
               )}
 
-              {tab === 'signup' && (
+              {tab === 'signup' && !showApply && (
                 <p className="mt-4 text-center text-[12px] leading-relaxed text-slt">
                   By signing up you agree to our{' '}
                   <button onClick={() => navigate('/terms')} className="underline hover:text-ink">Terms</button>

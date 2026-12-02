@@ -36,11 +36,13 @@ test('hero headline is the approved line and there is exactly one h1', () => {
   assert.equal((landing.match(/<h1\b/g) || []).length, 1);
 });
 
-test('the main action is Start free, which opens sign-up', () => {
-  assert.equal(site.startFree, 'Start free');
-  // Founder, Dec 2026: Start free opens the Download-the-app pop-up; sign-up
-  // is one tap away inside it, and the installed app goes straight to sign-up.
-  assert.match(landing, /const startFree = \(\) => \(isInstalledApp\(\) \? goSignup\(\) : setShowInstall\(true\)\);/);
+test('the main action is Join the free pilot, which opens the apply form', () => {
+  assert.equal(site.startFree, 'Join the free pilot');
+  // Founder, Dec 2026: invite-only free pilot — the main button opens the
+  // short apply form. With invite-only off it opens the Download-the-app
+  // pop-up again (installed app: straight to sign-up).
+  assert.match(landing, /const startFree = \(\) => \(inviteOnly \? setShowApply\(true\) : isInstalledApp\(\) \? goSignup\(\) : setShowInstall\(true\)\);/);
+  assert.match(landing, /<ApplySheet t=\{t\.apply\}/);
   assert.match(landing, /const goSignup = \(\) => navigate\('\/auth\?tab=signup'\);/);
   assert.match(landing, /onContinue=\{goSignup\}/);
   assert.match(landing, /onClick=\{startFree\}/);
@@ -102,8 +104,8 @@ test('Made in India tiles are plain facts (no user counts or ratings)', () => {
   assert.doesNotMatch(JSON.stringify(site.madeTiles), /\d+\s*\+|athletes use|users|rated/i);
 });
 
-test('every Start free button says no card is needed', () => {
-  assert.equal(site.noCard, 'No card needed. Free to start.');
+test('every main button says the pilot is free and invite only', () => {
+  assert.equal(site.noCard, 'Free pilot. Invite only. No card needed.');
   assert.equal((landing.match(/data-testid="site-no-card"/g) || []).length, 3);
 });
 
@@ -235,5 +237,5 @@ test('the old website pieces are gone', () => {
 test('small text matches the hero line and Start for free is its own section', () => {
   assert.match(landing, /const BODY = 'text-\[15px\] leading-relaxed text-slt';/);
   assert.match(landing, /data-testid="site-free-section"/);
-  assert.deepEqual(site.freePoints, ['14 days free', 'Cancel anytime']);
+  assert.deepEqual(site.freePoints, ['Free during the pilot', 'Invite only']);
 });

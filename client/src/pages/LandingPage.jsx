@@ -10,6 +10,8 @@ import { useStatusBarColour } from '../components/ui/TonePage';
 import SceneBackdrop from '../components/visuals/SceneBackdrop';
 import { PhoneFrame, RealScreen } from '../components/site/PhoneScreens';
 import InstallSheet from '../components/site/InstallSheet';
+import ApplySheet from '../components/site/ApplySheet';
+import { pilotInviteOnly } from '../utils/pilotInvite';
 import { isInstalledApp } from '../hooks/useLaunchHold';
 
 // Real screenshots of the app with a demo athlete (scripts/site-screens.cjs).
@@ -71,6 +73,7 @@ function LandingPage() {
   const [openFaq, setOpenFaq] = useState(0);
   const [installPrompt, setInstallPrompt] = useState(null);
   const [showInstall, setShowInstall] = useState(false);
+  const [showApply, setShowApply] = useState(false);
   const [screen, setScreen] = useState(0);
   const [paused, setPaused] = useState(false);
   const menuRef = useRef(null);
@@ -106,10 +109,12 @@ function LandingPage() {
   // The phone's status bar takes the photo's sky colour on this page.
   useStatusBarColour({ cssVar: '--site-top' });
 
-  // Start free opens the "Download the app" pop-up (founder, Dec 2026); inside
-  // the installed app it goes straight to sign-up.
+  // Invite-only free pilot (founder, Dec 2026): the main button opens the
+  // short apply form. With PILOT_INVITE_ONLY off it opens the "Download the
+  // app" pop-up again (inside the installed app: straight to sign-up).
   const goSignup = () => navigate('/auth?tab=signup');
-  const startFree = () => (isInstalledApp() ? goSignup() : setShowInstall(true));
+  const inviteOnly = pilotInviteOnly();
+  const startFree = () => (inviteOnly ? setShowApply(true) : isInstalledApp() ? goSignup() : setShowInstall(true));
   const menuItem = 'flex min-h-[44px] w-full items-center rounded-xl px-3 text-left text-[15px] text-ink hover:bg-dark-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500';
 
   const heroScreens = [
@@ -434,6 +439,9 @@ function LandingPage() {
           <p className="mt-6 border-t border-inkblock/10 pt-5 text-[13px] text-inkblock/65">{t.copyright(new Date().getFullYear())}</p>
         </div>
       </footer>
+      {showApply && (
+        <ApplySheet t={t.apply} onClose={() => setShowApply(false)} onSignIn={() => navigate('/auth?tab=signin')} />
+      )}
       {showInstall && (
         <InstallSheet
           t={t.install}
