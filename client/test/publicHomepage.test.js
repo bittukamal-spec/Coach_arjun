@@ -36,8 +36,8 @@ test('hero headline is the approved line and there is exactly one h1', () => {
   assert.equal((landing.match(/<h1\b/g) || []).length, 1);
 });
 
-test('the main action is Join the free pilot, which opens the apply form', () => {
-  assert.equal(site.startFree, 'Join the free pilot');
+test('the main action is Get my free spot, which opens the apply form', () => {
+  assert.equal(site.startFree, 'Get my free spot');
   // Founder, Dec 2026: invite-only free pilot — the main button opens the
   // short apply form. With invite-only off it opens the Download-the-app
   // pop-up again (installed app: straight to sign-up).
@@ -105,7 +105,7 @@ test('Made in India tiles are plain facts (no user counts or ratings)', () => {
 });
 
 test('every main button says the pilot is free and invite only', () => {
-  assert.equal(site.noCard, 'Free pilot. Invite only. No card needed.');
+  assert.equal(site.noCard, 'Free while spots last. No card needed.');
   assert.equal((landing.match(/data-testid="site-no-card"/g) || []).length, 3);
 });
 
@@ -237,5 +237,5 @@ test('the old website pieces are gone', () => {
 test('small text matches the hero line and Start for free is its own section', () => {
   assert.match(landing, /const BODY = 'text-\[15px\] leading-relaxed text-slt';/);
   assert.match(landing, /data-testid="site-free-section"/);
-  assert.deepEqual(site.freePoints, ['Free during the pilot', 'Invite only']);
+  assert.deepEqual(site.freePoints, ['Free', 'Limited spots']);
 });

@@ -47,13 +47,13 @@ describe('website', () => {
     expect(h1[0].textContent).toBe('Train your mind like a pro.');
   });
 
-  test('Join the free pilot opens the short apply form and sends it', async () => {
+  test('Get my free spot opens the short apply form and sends it', async () => {
     const user = userEvent.setup();
     const fetchMock = vi.fn(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }));
     vi.stubGlobal('fetch', fetchMock);
     renderAt('/');
-    await user.click(screen.getAllByRole('button', { name: /^Join the free pilot/ })[0]);
-    const dialog = await screen.findByRole('dialog', { name: 'Join the free pilot' });
+    await user.click(screen.getAllByRole('button', { name: /^Get my free spot/ })[0]);
+    const dialog = await screen.findByRole('dialog', { name: 'Get your free spot' });
     await user.type(within(dialog).getByLabelText('Your name'), 'Riya Sharma');
     await user.type(within(dialog).getByLabelText('Email'), 'riya@example.com');
     await user.type(within(dialog).getByLabelText('Age'), '16');
@@ -71,7 +71,7 @@ describe('website', () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
     renderAt('/');
-    await user.click(screen.getAllByRole('button', { name: /^Join the free pilot/ })[0]);
+    await user.click(screen.getAllByRole('button', { name: /^Get my free spot/ })[0]);
     const dialog = await screen.findByRole('dialog');
     await user.type(within(dialog).getByLabelText('Age'), '11');
     expect(within(dialog).getByText('Arjun is for athletes aged 13 and above.')).toBeTruthy();
@@ -93,7 +93,7 @@ describe('website', () => {
   test('the apply pop-up closes with the close button', async () => {
     const user = userEvent.setup();
     renderAt('/');
-    await user.click(screen.getAllByRole('button', { name: /^Join the free pilot/ })[0]);
+    await user.click(screen.getAllByRole('button', { name: /^Get my free spot/ })[0]);
     await user.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Close' }));
     expect(screen.queryByRole('dialog')).toBeNull();
   });
@@ -121,7 +121,7 @@ describe('website', () => {
   test('FAQ rows open and close; the first is open to start', async () => {
     const user = userEvent.setup();
     renderAt('/');
-    const first = screen.getByRole('button', { name: 'How does the free pilot work?' });
+    const first = screen.getByRole('button', { name: 'How do I get a spot?' });
     expect(first.getAttribute('aria-expanded')).toBe('true');
     const second = screen.getByRole('button', { name: 'Does it actually work?' });
     await user.click(second);
