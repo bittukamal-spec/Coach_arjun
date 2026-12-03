@@ -8,7 +8,7 @@ import { syncStatusBar } from '../hooks/useTheme';
 // to data-theme="light"; leaving them puts back the athlete's own choice.
 export const WEBSITE_PATHS = [
   '/', '/auth', '/premium', '/plans', '/privacy', '/terms', '/refund',
-  '/contact', '/forgot-password', '/reset-password', '/guardian-consent',
+  '/contact', '/install', '/forgot-password', '/reset-password', '/guardian-consent',
 ];
 
 function restoreAppTheme() {

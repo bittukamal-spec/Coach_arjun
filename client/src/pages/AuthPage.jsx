@@ -6,6 +6,7 @@ import { apiFetch } from '../api';
 import { ArjunLogo } from '../components/ArjunLogo';
 import ApplyForm from '../components/site/ApplyForm';
 import { pilotInviteOnly } from '../utils/pilotInvite';
+import { INSTALL_AFTER_SIGNUP_KEY } from '../utils/installPrompt';
 
 // Shared field recipe for this page: light surface, cool-grey outline, 48px
 // tall so every control clears the 44px touch target on a phone.
@@ -93,6 +94,8 @@ function AuthPage() {
       });
       const data = await res.json();
       if (!res.ok) { setError(data.error || t.auth.authError); return; }
+      // New account: offer "Add Arjun to your home screen" once (founder, Dec 2026).
+      if (tab === 'signup') { try { localStorage.setItem(INSTALL_AFTER_SIGNUP_KEY, '1'); } catch { /* storage blocked */ } }
       loginWithUser(data.token, data.user);
       navigate(data.user.onboardingDone ? '/dashboard' : '/onboarding', { replace: true });
     } catch {
@@ -162,7 +165,7 @@ function AuthPage() {
                   {invite === 'invalid' && (
                     <p className="mb-3 rounded-xl bg-dark-900 px-3 py-2.5 text-left text-[13px] font-semibold text-ink" role="alert">{ta.inviteInvalid}</p>
                   )}
-                  <ApplyForm t={ta} />
+                  <ApplyForm t={ta} installT={translations.en.site.install} />
                 </div>
               )}
 

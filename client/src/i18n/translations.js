@@ -500,6 +500,31 @@ export const translations = {
         doneContinue: 'Sign up here instead',
         continueBrowser: 'Continue in the browser',
         close: 'Close',
+        // Shown once, right after a new account is made.
+        afterSignup: {
+          title: 'Add Arjun to your home screen',
+          text: 'Open Arjun like any app, straight from your phone. It takes a few taps and no app store.',
+          openStep: 'Open Arjun from your home screen',
+          doneText: 'Open it from your home screen any time.',
+          doneContinue: 'Keep going',
+          continueBrowser: 'Not now',
+        },
+        // After applying for a spot.
+        afterApply: {
+          button: 'Add Arjun to your phone now',
+          title: 'Get Arjun ready on your phone',
+          text: 'Add Arjun to your home screen now. When your invite arrives, tap the link in the email.',
+          openStep: 'When your invite arrives, tap the link in the email',
+          doneText: "You're all set. When your invite arrives, tap the link in the email.",
+          doneContinue: 'Done',
+          continueBrowser: 'Not now',
+        },
+        // The /install page (a link to share on Instagram and WhatsApp).
+        page: {
+          openStep: 'Open Arjun from your home screen',
+          continueBrowser: 'Go to the website',
+          doneContinue: 'Go to the website',
+        },
       },
       // Invite-only free pilot (founder, Dec 2026): a short apply form
       // (name, email, age, sport). The founder says yes, then we email an invite.

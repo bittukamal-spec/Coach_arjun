@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { CheckCircle2 } from 'lucide-react';
 import { apiFetch } from '../../api';
 import { checkApplication } from '../../utils/pilotInvite';
+import InstallSheet from './InstallSheet';
+import useInstallPrompt from '../../hooks/useInstallPrompt';
+import { isInstalledApp } from '../../hooks/useLaunchHold';
 
 // The short free-pilot application (founder, Dec 2026): name, email, age,
 // sport. Used in the website pop-up (ApplySheet) and on the sign-up page.
@@ -9,7 +12,9 @@ const INPUT =
   'w-full min-h-[52px] rounded-2xl bg-dark-900 px-4 text-[15px] text-ink placeholder:text-slt focus:outline-none focus:ring-2 focus:ring-brand-500';
 const LABEL = 'mb-1.5 block text-left text-[12.5px] font-bold text-slt';
 
-export default function ApplyForm({ t, onDone, inputClass = INPUT, autoFocus = false }) {
+export default function ApplyForm({ t, installT, onDone, inputClass = INPUT, autoFocus = false }) {
+  const [installPrompt, clearInstallPrompt] = useInstallPrompt();
+  const [showInstall, setShowInstall] = useState(false);
   const [form, setForm] = useState({ name: '', email: '', age: '', sport: '' });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -46,8 +51,23 @@ export default function ApplyForm({ t, onDone, inputClass = INPUT, autoFocus = f
         <CheckCircle2 size={44} className="mx-auto text-brand-500" aria-hidden="true" />
         <h3 className="mt-2 text-[22px] font-extrabold tracking-[-0.02em]">{t.doneTitle}</h3>
         <p className="mt-1.5 text-[15px] leading-snug text-slt">{t.doneText}</p>
+        {/* Get the app ready while they wait for the invite (founder, Dec 2026). */}
+        {installT && !isInstalledApp() && (
+          <button type="button" onClick={() => setShowInstall(true)} className="mt-5 flex min-h-[56px] w-full items-center justify-center rounded-[18px] bg-sun text-[16px] font-extrabold text-inkblock focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2" data-testid="apply-install">
+            {installT.afterApply.button}
+          </button>
+        )}
+        {showInstall && (
+          <InstallSheet
+            t={{ ...installT, ...installT.afterApply }}
+            installPrompt={installPrompt}
+            onInstalled={clearInstallPrompt}
+            onContinue={() => setShowInstall(false)}
+            onClose={() => setShowInstall(false)}
+          />
+        )}
         {onDone && (
-          <button type="button" onClick={onDone} className="mt-5 flex min-h-[56px] w-full items-center justify-center rounded-[18px] bg-brand-500 text-[16px] font-extrabold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
+          <button type="button" onClick={onDone} className="mt-3 flex min-h-[56px] w-full items-center justify-center rounded-[18px] bg-brand-500 text-[16px] font-extrabold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2">
             {t.doneClose}
           </button>
         )}

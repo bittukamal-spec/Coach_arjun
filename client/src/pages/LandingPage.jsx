@@ -10,6 +10,7 @@ import { useStatusBarColour } from '../components/ui/TonePage';
 import SceneBackdrop from '../components/visuals/SceneBackdrop';
 import { PhoneFrame, RealScreen } from '../components/site/PhoneScreens';
 import InstallSheet from '../components/site/InstallSheet';
+import useInstallPrompt from '../hooks/useInstallPrompt';
 import ApplySheet from '../components/site/ApplySheet';
 import { pilotInviteOnly } from '../utils/pilotInvite';
 import { isInstalledApp } from '../hooks/useLaunchHold';
@@ -71,7 +72,7 @@ function LandingPage() {
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState(0);
-  const [installPrompt, setInstallPrompt] = useState(null);
+  const [installPrompt, clearInstallPrompt] = useInstallPrompt();
   const [showInstall, setShowInstall] = useState(false);
   const [showApply, setShowApply] = useState(false);
   const [screen, setScreen] = useState(0);
@@ -85,12 +86,6 @@ function LandingPage() {
     const id = setInterval(() => setScreen(n => (n + 1) % 3), ROTATE_MS);
     return () => clearInterval(id);
   }, [paused]);
-
-  useEffect(() => {
-    const onPrompt = (e) => { e.preventDefault(); setInstallPrompt(e); };
-    window.addEventListener('beforeinstallprompt', onPrompt);
-    return () => window.removeEventListener('beforeinstallprompt', onPrompt);
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -440,13 +435,13 @@ function LandingPage() {
         </div>
       </footer>
       {showApply && (
-        <ApplySheet t={t.apply} onClose={() => setShowApply(false)} onSignIn={() => navigate('/auth?tab=signin')} />
+        <ApplySheet t={t.apply} installT={t.install} onClose={() => setShowApply(false)} onSignIn={() => navigate('/auth?tab=signin')} />
       )}
       {showInstall && (
         <InstallSheet
           t={t.install}
           installPrompt={installPrompt}
-          onInstalled={() => setInstallPrompt(null)}
+          onInstalled={clearInstallPrompt}
           onContinue={goSignup}
           onClose={() => setShowInstall(false)}
         />
