@@ -111,3 +111,20 @@ test('routes are mounted, founder one behind founder auth', () => {
   const f = fs.readFileSync(path.join(__dirname, '../src/routes/founderPilotApplications.js'), 'utf8');
   assert.match(f, /founderAuthenticate/);
 });
+
+test('a refused invite email is reported to the founder, with the link', async () => {
+  const client = fakeClient();
+  const store = createApplicationStore(client);
+  await store.apply({ name: 'A', email: 'a@b.co', age: 20, sport: 'Hockey' });
+  const founder = createFounderPilotApplicationsRouter({ store, auth: noAuth, sendInvite: async () => { throw new Error('domain is not verified'); } });
+  const r = await call(founder, 'POST', '/a1/accept');
+  assert.equal(r.body.emailSent, false);
+  assert.equal(r.body.emailError, 'domain is not verified');
+  assert.match(r.body.inviteUrl, /invite=/);
+});
+
+test('sendPilotInviteEmail throws when Resend answers with an error', () => {
+  const src = fs.readFileSync(path.join(__dirname, '../src/services/email.js'), 'utf8');
+  const fn = src.slice(src.indexOf('async function sendPilotInviteEmail'));
+  assert.match(fn, /if \(result\?\.error\) \{\s*throw new Error/);
+});

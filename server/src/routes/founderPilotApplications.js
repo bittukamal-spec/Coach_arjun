@@ -35,11 +35,15 @@ function createFounderPilotApplicationsRouter({ store, auth = founderAuthenticat
       const app = await getStore().accept(req.params.id);
       if (!app) return res.status(404).json({ error: 'Not found' });
       let emailSent = false;
+      let emailError = null;
       if (app.status === 'accepted' && app.inviteToken) {
         try { await sendInvite(app.email, app.name, inviteUrlFor(app.inviteToken)); emailSent = true; }
-        catch (err) { console.error('[founder] invite email failed:', err?.message); }
+        catch (err) {
+          emailError = String(err?.message || 'Unknown email error').slice(0, 300);
+          console.error('[founder] invite email failed:', emailError);
+        }
       }
-      res.json({ application: app, emailSent, inviteUrl: app.inviteToken ? inviteUrlFor(app.inviteToken) : null });
+      res.json({ application: app, emailSent, emailError, inviteUrl: app.inviteToken ? inviteUrlFor(app.inviteToken) : null });
     } catch (err) {
       console.error('[founder] pilot application accept error:', err?.message);
       res.status(500).json({ error: 'Server error' });

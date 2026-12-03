@@ -216,7 +216,9 @@ async function sendPilotInviteEmail(toEmail, name, inviteUrl) {
   const resend = getResend();
   const clientUrl = process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',')[0].trim() : 'https://coacharjun.in';
   const safeFirstName = escapeHtml(name ? name.trim().split(' ')[0] : 'there');
-  await resend.emails.send({
+  // Resend answers { data, error } instead of throwing, so check it: the
+  // founder must know when an invite did not go out.
+  const result = await resend.emails.send({
     from: `Arjun <${FROM}>`,
     to: toEmail,
     subject: "You're in! Your free spot on Arjun is ready",
@@ -234,6 +236,10 @@ async function sendPilotInviteEmail(toEmail, name, inviteUrl) {
       </div>
     `,
   });
+  if (result?.error) {
+    throw new Error(result.error.message || result.error.name || 'Email provider refused the email');
+  }
+  return result?.data || null;
 }
 
 module.exports = {

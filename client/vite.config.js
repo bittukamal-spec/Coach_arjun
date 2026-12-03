@@ -44,8 +44,10 @@ export default defineConfig({
         name: 'Arjun — Mental Coach',
         short_name: 'Arjun',
         description: 'AI mental performance coaching for Indian athletes. Build focus, resilience, and confidence.',
-        theme_color: '#1B4DFF',
-        background_color: '#EEF3FF',
+        // Dark, like the launch screen (founder, Dec 2026): Android's start-up
+        // screen uses these, so no light flash before the dark launch screen.
+        theme_color: '#0D1026',
+        background_color: '#0D1026',
         display: 'standalone',
         orientation: 'portrait',
         scope: '/',

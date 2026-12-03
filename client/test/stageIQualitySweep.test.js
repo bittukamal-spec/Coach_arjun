@@ -355,3 +355,12 @@ test('the Coach header shares the page colour — no separate white box', () => 
   assert.match(chat, /<header className="shrink-0 bg-dark-900 /);
   assert.doesNotMatch(chat, /<header className="shrink-0 bg-dark-400 rounded-b-3xl/);
 });
+
+test('opening the app is one dark screen: Android start-up color, HTML splash and launch screen all #0D1026', () => {
+  const cfg = readFileSync(new URL('../vite.config.js', import.meta.url), 'utf8');
+  assert.match(cfg, /background_color: '#0D1026'/);
+  const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(html, /\.arjun-splash\{[^}]*#0D1026/);
+  assert.doesNotMatch(html.slice(html.indexOf('<style>'), html.indexOf('</style>')), /#EEF3FF|prefers-color-scheme/);
+  assert.match(src('components/LaunchScreen.jsx'), /LAUNCH_BG = '#0D1026'/);
+});

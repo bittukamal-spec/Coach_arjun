@@ -6,7 +6,7 @@
     <meta name="description" content="Mental performance coaching for athletes. Build focus, confidence, composure, and stronger responses under pressure." />
 
     <!-- PWA -->
-    <meta name="theme-color" content="#EEF3FF" />
+    <meta name="theme-color" content="#0D1026" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -16,6 +16,21 @@
     <link rel="icon" type="image/png" sizes="32x32" href="/brand/arjun/favicon-32.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="/brand/arjun/favicon-48.png" />
     <link rel="apple-touch-icon" href="/brand/arjun/teer-apple-touch-180.png" />
+    <!-- iPhone start-up pictures = the (always dark) launch screen below, so iOS
+         shows no separate icon screen first (made by scripts/splash-images.cjs). -->
+    <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-440x956@3.jpg" />
+    <link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-420x912@3.jpg" />
+    <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-402x874@3.jpg" />
+    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-430x932@3.jpg" />
+    <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-393x852@3.jpg" />
+    <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-428x926@3.jpg" />
+    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-390x844@3.jpg" />
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-375x812@3.jpg" />
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-414x896@3.jpg" />
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/splash-414x896@2.jpg" />
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-414x736@3.jpg" />
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/splash-375x667@2.jpg" />
+    <link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/splash-320x568@2.jpg" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,25 +44,20 @@
     <!-- Launch splash: shows before the app's JavaScript loads. React replaces
          it with the matching LaunchScreen component. -->
     <style>
-      .arjun-splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(120% 60% at 50% 0%,rgba(255,186,140,.32) 0%,rgba(255,186,140,0) 60%),radial-gradient(90% 55% at 50% 100%,rgba(27,77,255,.16) 0%,rgba(27,77,255,0) 70%),#EEF3FF;font-family:Sora,system-ui,sans-serif;text-align:center;padding:0 24px}
-      .arjun-splash__name{margin:0;font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1;color:#1B4DFF}
-      .arjun-splash__line{margin:0;font-size:15px;font-weight:600;color:#4A5273}
+      /* Always dark (founder, Dec 2026): Android's own start-up screen uses the
+         same dark color, so opening the app is one dark screen with Teer. */
+      .arjun-splash{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background-color:#0D1026;background:radial-gradient(120% 60% at 50% 0%,rgba(255,186,140,.18) 0%,rgba(255,186,140,0) 60%),radial-gradient(90% 55% at 50% 100%,rgba(27,77,255,.2) 0%,rgba(27,77,255,0) 70%),#0D1026;font-family:Sora,system-ui,sans-serif;text-align:center;padding:0 24px}
+      .arjun-splash__name{margin:0;font-size:30px;font-weight:800;letter-spacing:-0.02em;line-height:1;color:#9DB4FF}
+      .arjun-splash__line{margin:0;font-size:15px;font-weight:600;color:#B3BAD6}
       .arjun-splash__art{position:relative;width:200px;height:200px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px}
-      .arjun-splash__halo{position:absolute;top:12px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.7)}
+      .arjun-splash__halo{position:absolute;top:12px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.1)}
       .arjun-splash__art img{position:relative}
       .arjun-splash__dots{position:absolute;bottom:calc(6rem + env(safe-area-inset-bottom));display:flex;gap:8px}
-      .arjun-splash__dots span{width:9px;height:9px;border-radius:50%;background:#1B4DFF;animation:arjunDot 1.2s ease-in-out infinite}
+      .arjun-splash__dots span{width:9px;height:9px;border-radius:50%;background:#9DB4FF;animation:arjunDot 1.2s ease-in-out infinite}
       .arjun-splash__dots span:nth-child(2){animation-delay:150ms}
       .arjun-splash__dots span:nth-child(3){animation-delay:300ms}
       @keyframes arjunDot{0%,80%,100%{opacity:.25;transform:scale(.8)}40%{opacity:1;transform:scale(1)}}
       @media (prefers-reduced-motion: reduce){.arjun-splash__dots span{animation:none;opacity:.6}}
-      @media (prefers-color-scheme: dark){
-        .arjun-splash{background-color:#0D1026;background:radial-gradient(120% 60% at 50% 0%,rgba(255,186,140,.18) 0%,rgba(255,186,140,0) 60%),radial-gradient(90% 55% at 50% 100%,rgba(27,77,255,.2) 0%,rgba(27,77,255,0) 70%),#0D1026}
-        .arjun-splash__halo{background:rgba(255,255,255,.1)}
-        .arjun-splash__name{color:#9DB4FF}
-        .arjun-splash__line{color:#B3BAD6}
-        .arjun-splash__dots span{background:#9DB4FF}
-      }
     </style>
 
     <title>Arjun — Mental Performance Coach for Athletes</title>

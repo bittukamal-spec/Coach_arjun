@@ -12,6 +12,12 @@ const FILTERS = [
   { id: 'declined', label: 'Not now' },
 ];
 
+// Same link the invite email carries (server: inviteUrlFor).
+const SITE = import.meta.env.VITE_ARJUN_SITE_URL || 'https://coacharjun.in';
+function inviteLinkFor(token) {
+  return `${SITE.replace(/\/$/, '')}/auth?tab=signup&invite=${token}`;
+}
+
 function when(iso) {
   return iso ? new Date(iso).toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }) : '';
 }
@@ -47,7 +53,7 @@ export default function ApplicationsSection() {
       if (action === 'accept') {
         setNote(data.emailSent
           ? `Invite emailed to ${app.email}.`
-          : `Accepted, but the email didn't send. Copy the link and send it yourself: ${data.inviteUrl}`);
+          : `Accepted, but the email didn't send${data.emailError ? ` (reason: ${data.emailError})` : ''}. Copy the link and send it yourself on WhatsApp or email: ${data.inviteUrl}`);
       }
       await load();
     } catch {
@@ -117,6 +123,14 @@ export default function ApplicationsSection() {
                   <X size={14} /> Not now
                 </button>
               </div>
+            )}
+            {app.status === 'accepted' && app.inviteToken && (
+              <button
+                onClick={() => { navigator.clipboard?.writeText(inviteLinkFor(app.inviteToken)); setNote(`Invite link copied for ${app.email}. Paste it in WhatsApp or email.`); }}
+                className="mt-2 w-full flex items-center justify-center gap-1 rounded-lg bg-[#1B4DFF] py-2 text-xs font-bold text-white"
+              >
+                <Copy size={14} /> Copy invite link
+              </button>
             )}
             {app.status === 'accepted' && (
               <button
