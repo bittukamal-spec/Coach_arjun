@@ -547,7 +547,7 @@ export const translations = {
         sending: 'Sending…',
         error: 'Something went wrong. Please try again.',
         doneTitle: "You're on the list!",
-        doneText: "Thanks for applying. We'll email you when your spot is ready. Check your inbox (and spam) in the next few days.",
+        doneText: "Thanks for applying. We'll email you when your spot is ready. Not in your inbox? Look in Promotions, Updates or Spam.",
         doneClose: 'Done',
         haveInvite: 'Already got an invite? Open the link in your email.',
         signIn: 'Already have an account? Sign in',
