@@ -21,7 +21,7 @@ const OUT = path.join(__dirname, '../public/splash');
 (async () => {
   const browser = await chromium.launch();
   const links = [];
-  for (const scheme of ['light', 'dark']) {
+  for (const scheme of ['dark']) { // the launch screen is always dark
     for (const [w, h, dpr] of DEVICES) {
       const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: dpr, colorScheme: scheme, reducedMotion: 'reduce' });
       const page = await ctx.newPage();
@@ -31,10 +31,10 @@ const OUT = path.join(__dirname, '../public/splash');
       await page.evaluate(() => document.fonts.ready);
       // Dots stay hidden in the still picture; the live splash animates them.
       await page.addStyleTag({ content: '.arjun-splash__dots{visibility:hidden}' });
-      const name = `splash-${w}x${h}@${dpr}-${scheme}.jpg`;
+      const name = `splash-${w}x${h}@${dpr}.jpg`;
       await page.screenshot({ path: path.join(OUT, name), type: 'jpeg', quality: 88 });
       await ctx.close();
-      const media = `${scheme === 'dark' ? '(prefers-color-scheme: dark) and ' : '(prefers-color-scheme: light) and '}(device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${dpr}) and (orientation: portrait)`;
+      const media = `(device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${dpr}) and (orientation: portrait)`;
       links.push(`    <link rel="apple-touch-startup-image" media="${media}" href="/splash/${name}" />`);
     }
   }

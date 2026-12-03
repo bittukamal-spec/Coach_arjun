@@ -273,7 +273,8 @@ test('PWA registration, install behaviour and app identity are untouched', () =>
   assert.match(viteConfig, /display: 'standalone'/);
   assert.match(viteConfig, /scope: '\/'/);
   assert.match(viteConfig, /start_url: '\/'/);
-  assert.match(viteConfig, /theme_color: '#1B4DFF'/);
+  // Founder, Dec 2026: dark start-up screen on Android, same as the launch screen.
+  assert.match(viteConfig, /theme_color: '#0D1026'/);
   // Still exactly 3 manifest icons — no size was silently added or dropped.
   const iconsBlock = viteConfig.slice(viteConfig.indexOf('icons: ['), viteConfig.indexOf('],', viteConfig.indexOf('icons: [')));
   assert.equal((iconsBlock.match(/src:/g) || []).length, 3);
