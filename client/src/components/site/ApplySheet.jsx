@@ -5,7 +5,7 @@ import ApplyForm from './ApplyForm';
 
 // "Join the free pilot" pop-up (founder, Dec 2026): every main button on the
 // website opens it while Arjun is invite-only.
-export default function ApplySheet({ t, onClose, onSignIn }) {
+export default function ApplySheet({ t, installT, onClose, onSignIn }) {
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') onClose(); };
     document.addEventListener('keydown', onKey);
@@ -33,7 +33,7 @@ export default function ApplySheet({ t, onClose, onSignIn }) {
           ))}
         </ul>
         <div className="mt-4">
-          <ApplyForm t={t} onDone={onClose} />
+          <ApplyForm t={t} installT={installT} onDone={onClose} />
         </div>
         {onSignIn && (
           <button type="button" onClick={onSignIn} className="mt-3 min-h-[44px] w-full rounded-xl text-[14px] font-semibold text-brand-500 underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">

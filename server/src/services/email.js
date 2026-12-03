@@ -231,7 +231,12 @@ async function sendPilotInviteEmail(toEmail, name, inviteUrl) {
           Arjun is your AI mental coach for sport. It's free for now. Tap below to create your account. Use this same email address.
         </p>
         <a href="${inviteUrl}" style="display: inline-block; background: #FFC629; color: #101533; text-decoration: none; padding: 14px 28px; border-radius: 14px; font-weight: 800; font-size: 15px;">Create my account</a>
-        <p style="font-size: 13px; line-height: 1.6; color: #4A5273; margin: 24px 0 0;">Tip: add Arjun to your phone's home screen so it opens like an app.</p>
+        <div style="margin: 28px 0 0; padding: 16px 18px; background: #EEF3FF; border-radius: 14px;">
+          <p style="font-size: 15px; font-weight: 800; margin: 0 0 8px;">Get the Arjun app on your phone</p>
+          <p style="font-size: 14px; line-height: 1.6; margin: 0 0 6px; color: #101533;"><strong>Android:</strong> open the link in Chrome, tap ⋮ (top right), then <em>Install app</em>.</p>
+          <p style="font-size: 14px; line-height: 1.6; margin: 0 0 6px; color: #101533;"><strong>iPhone:</strong> open the link in Safari, tap the Share button, then <em>Add to Home Screen</em>.</p>
+          <p style="font-size: 13px; line-height: 1.6; margin: 0; color: #4A5273;">No app store needed. Or open <a href="${clientUrl}/install" style="color: #1B4DFF;">${clientUrl.replace(/^https?:\/\//, '')}/install</a> on your phone.</p>
+        </div>
         <p style="font-size: 15px; margin: 24px 0 0;">See you inside,<br/>Prabhanshu, founder of Arjun</p>
       </div>
     `,

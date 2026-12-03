@@ -7,6 +7,8 @@ import { useAuth } from './contexts/AuthContext';
 import { useTheme } from './hooks/useTheme';
 import { usePresenceHeartbeat } from './hooks/usePresenceHeartbeat';
 import LandingPage from './pages/LandingPage';
+import InstallPage from './pages/InstallPage';
+import InstallAfterSignup from './components/site/InstallAfterSignup';
 import AuthPage from './pages/AuthPage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
@@ -94,9 +96,11 @@ function App() {
     {updatePrompt}
     <ScrollManager />
     <WebsiteLightTheme />
+    <InstallAfterSignup user={user} />
     <Routes>
       {/* Public */}
       <Route path="/" element={user ? <Navigate to="/dashboard" replace /> : <LandingPage />} />
+      <Route path="/install" element={<InstallPage />} />
       <Route path="/auth" element={user ? <Navigate to="/dashboard" replace /> : <AuthPage />} />
       <Route path="/premium" element={<PremiumPage />} />
       <Route path="/pro" element={<PremiumPage />} />
