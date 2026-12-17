@@ -215,27 +215,49 @@ async function sendRawEmail({ to, fromName, subject, html, replyTo }) {
 async function sendPilotInviteEmail(toEmail, name, inviteUrl) {
   const resend = getResend();
   const clientUrl = process.env.CLIENT_URL ? process.env.CLIENT_URL.split(',')[0].trim() : 'https://coacharjun.in';
-  const safeFirstName = escapeHtml(name ? name.trim().split(' ')[0] : 'there');
+  const firstName = (name ? name.trim().split(' ')[0] : '').replace(/[\r\n]/g, '').slice(0, 40);
+  const safeFirstName = escapeHtml(firstName || 'there');
+  const installHost = `${clientUrl.replace(/^https?:\/\//, '')}/install`;
+  // Written like a personal note (no "free" in the subject, plus a plain-text
+  // copy) so Gmail is more likely to put it in Primary, not Promotions.
+  const subject = firstName ? `${firstName}, your Arjun invite is ready` : 'Your Arjun invite is ready';
+  const text = [
+    `Hi ${firstName || 'there'},`,
+    '',
+    'Your spot on Arjun is ready.',
+    '',
+    'Arjun is your AI mental coach for sport. Create your account here (use this same email address):',
+    inviteUrl,
+    '',
+    'Get the Arjun app on your phone:',
+    '- Android: open the link in Chrome, tap the three dots (top right), then Install app.',
+    '- iPhone: open the link in Safari, tap the Share button, then Add to Home Screen.',
+    `No app store needed. Or open ${installHost} on your phone.`,
+    '',
+    'See you inside,',
+    'Prabhanshu, founder of Arjun',
+  ].join('\n');
   // Resend answers { data, error } instead of throwing, so check it: the
   // founder must know when an invite did not go out.
   const result = await resend.emails.send({
     from: `Arjun <${FROM}>`,
     to: toEmail,
-    subject: "You're in! Your free spot on Arjun is ready",
+    subject,
+    text,
     html: `
       <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 32px 24px; background: #FFFFFF; color: #101533;">
         <img src="${clientUrl}/brand/arjun/pwa-icon-192.png" width="48" height="48" alt="Arjun" style="border-radius: 12px; margin-bottom: 20px;" />
         <p style="font-size: 16px; line-height: 1.6; margin: 0 0 12px;">Hi ${safeFirstName},</p>
-        <p style="font-size: 16px; line-height: 1.6; margin: 0 0 12px;"><strong>Good news: your free spot on Arjun is ready.</strong></p>
+        <p style="font-size: 16px; line-height: 1.6; margin: 0 0 12px;"><strong>Your spot on Arjun is ready.</strong></p>
         <p style="font-size: 15px; line-height: 1.6; margin: 0 0 24px; color: #4A5273;">
-          Arjun is your AI mental coach for sport. It's free for now. Tap below to create your account. Use this same email address.
+          Arjun is your AI mental coach for sport. Tap below to create your account. Use this same email address.
         </p>
         <a href="${inviteUrl}" style="display: inline-block; background: #FFC629; color: #101533; text-decoration: none; padding: 14px 28px; border-radius: 14px; font-weight: 800; font-size: 15px;">Create my account</a>
         <div style="margin: 28px 0 0; padding: 16px 18px; background: #EEF3FF; border-radius: 14px;">
           <p style="font-size: 15px; font-weight: 800; margin: 0 0 8px;">Get the Arjun app on your phone</p>
           <p style="font-size: 14px; line-height: 1.6; margin: 0 0 6px; color: #101533;"><strong>Android:</strong> open the link in Chrome, tap ⋮ (top right), then <em>Install app</em>.</p>
           <p style="font-size: 14px; line-height: 1.6; margin: 0 0 6px; color: #101533;"><strong>iPhone:</strong> open the link in Safari, tap the Share button, then <em>Add to Home Screen</em>.</p>
-          <p style="font-size: 13px; line-height: 1.6; margin: 0; color: #4A5273;">No app store needed. Or open <a href="${clientUrl}/install" style="color: #1B4DFF;">${clientUrl.replace(/^https?:\/\//, '')}/install</a> on your phone.</p>
+          <p style="font-size: 13px; line-height: 1.6; margin: 0; color: #4A5273;">No app store needed. Or open <a href="${clientUrl}/install" style="color: #1B4DFF;">${installHost}</a> on your phone.</p>
         </div>
         <p style="font-size: 15px; margin: 24px 0 0;">See you inside,<br/>Prabhanshu, founder of Arjun</p>
       </div>

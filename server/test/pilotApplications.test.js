@@ -128,3 +128,11 @@ test('sendPilotInviteEmail throws when Resend answers with an error', () => {
   const fn = src.slice(src.indexOf('async function sendPilotInviteEmail'));
   assert.match(fn, /if \(result\?\.error\) \{\s*throw new Error/);
 });
+
+test('invite email reads like a personal note: name in subject, no "free", plain-text copy', () => {
+  const src = fs.readFileSync(path.join(__dirname, '../src/services/email.js'), 'utf8');
+  const fn = src.slice(src.indexOf('async function sendPilotInviteEmail'), src.indexOf('module.exports'));
+  assert.match(fn, /`\$\{firstName\}, your Arjun invite is ready`/);
+  assert.match(fn, /\n\s+text,\n/);
+  assert.doesNotMatch(fn, /subject:.*free/i);
+});
