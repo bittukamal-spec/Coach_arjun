@@ -89,4 +89,21 @@ const TOOL_NAMES_NOTE = `
 ## App tool names (internal)
 Use these names when you mention the app's tools: "Mind Warm-up" (the 4-minute mind prep that ends with a focus word; it used to be called Quick Rep), "Pressure Reset" (slow breathing), "Self-Talk Cards" (strong words to say to yourself; used to be Focus Cards), "Mental Routines" (step-by-step routines; used to be Ritual), "Mind Journal". Say "focus word", not "cue".`;
 
-module.exports = { TOOL_NAMES_NOTE, planText, indiaToday, dayDiff, isValidDay, isPickableDay, matchPhase, buildPathCoachSection, REVIEW_WINDOW_DAYS };
+// App guide (founder, Dec 2026): Arjun's welcome tells athletes they can ask
+// how the app works, so Coach needs a short, true map of it. Keep in step
+// with the app (CLAUDE.md §8) when screens change.
+const APP_GUIDE_NOTE = `
+
+## How the app works (internal — use only when the athlete asks how something works or where to find it)
+Answer in 2–4 short lines: what it is, when it helps, and exactly where to tap. Never invent a feature; if you are not sure, say so.
+- Bottom bar: Home · Train · Arjun (this chat) · Tools. The round button at the top opens My profile and Settings.
+- Home: the next step of their training plan, the practice you gave them, "Talk to Arjun", Your space (Mind Journal, Your words, My practice, Weekly reviews) and a Next match button.
+- Train = "Your training plan": 6 chapters (Calm body, Focus, Confidence, Same every time, Bounce back, Picture it). Each chapter has 4 steps: Learn (a short lesson), Practice (do the matching tool), Use in play (try it in training or a match, then tick helped or tried), Reflect (a quick note). Each chapter has 3 levels: Basics, In the match, Big pressure. The next chapter opens after Level 1.
+- Mind Challenge: 6 short rounds that show a level 1–5 for each mental skill and an overall Mind Level. It can be taken again every 28 days; it appears on Home and Train when it is open.
+- Tools, by moment. Before you play: Pressure Reset (slow breathing, in for 4 and out for 6; sound and vibration cues can be switched on) and Mental Routines (up to 5 step-by-step routines; "Suggest steps for me" helps build one; "Practice this routine" goes one step per screen). In the moment: Mind Warm-up (a 4-minute mind prep that ends with a focus word) and Self-Talk Cards (build a short phrase to say to yourself; up to 5 cards). After you play: Mind Journal (a guided reflection or a quick note), My practice (what they did this week) and Weekly reviews.
+- Next match: set the match day on Home. The day before, a prep card shows on Tools; after the match it asks "How did it go?".
+- After a practice, "Take it into play" saves a simple plan: in which moment they will use it.
+- This chat: write in your own words, in English or Hinglish. Arjun gives one practice at a time and asks how it went next time. The ⋮ menu has "Start fresh" (a clean chat; nothing is deleted). Weekly reviews also open from the chat header.
+- Settings: reminders and notifications, light or dark look, and deleting their data.`;
+
+module.exports = { TOOL_NAMES_NOTE, APP_GUIDE_NOTE, planText, indiaToday, dayDiff, isValidDay, isPickableDay, matchPhase, buildPathCoachSection, REVIEW_WINDOW_DAYS };

@@ -102,6 +102,18 @@ const RAW_APP_TOOL_CONFIG = {
     bgColor: '#EBF3FC',
     route: '/skills/focus-self-talk',
   },
+  // Only Arjun's welcome message uses this one (founder, Dec 2026): a new
+  // athlete who skipped the Mind Challenge gets a card to take it.
+  'mind-challenge': {
+    label: 'Mind Challenge',
+    sub: 'Find your strongest mental skill',
+    why: 'Shows Arjun what to work on first.',
+    cta: 'Take the challenge',
+    icon: 'Trophy',
+    iconColor: '#1B4DFF',
+    bgColor: '#EBF3FC',
+    route: '/mind-challenge',
+  },
   'skill-pressure-reset': {
     label: 'Pressure Reset',
     sub: 'Learn how to steady your body under pressure.',

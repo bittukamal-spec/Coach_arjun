@@ -26,6 +26,7 @@ export const ACTIVE_TOOL_ROUTES = [
   '/skills/focus-self-talk',
   '/skills/pressure-reset',
   '/mental-rep',
+  '/mind-challenge',
 ];
 
 export function isActiveToolRoute(route) {

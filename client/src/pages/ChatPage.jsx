@@ -1,6 +1,6 @@
 import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
 import { useLocation, useNavigate, Link } from 'react-router-dom';
-import { Info, History, Eye, RotateCcw, ClipboardList, NotebookPen, MessageSquare, Target, RefreshCw, Layers, Dumbbell, GraduationCap, ChevronLeft, X, MoreVertical, Lock } from 'lucide-react';
+import { Info, History, Eye, RotateCcw, ClipboardList, NotebookPen, MessageSquare, Target, RefreshCw, Layers, Dumbbell, GraduationCap, Trophy, ChevronLeft, X, MoreVertical, Lock } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 import { translations } from '../i18n/translations';
 import { apiFetch } from '../api';
@@ -100,7 +100,7 @@ function TypingIndicator() {
 
 // ─── Lucide icon lookup for APP tool cards ────────────────────────────────────
 
-const ICON_MAP = { Eye, RotateCcw, ClipboardList, NotebookPen, MessageSquare, Target, RefreshCw, Layers, Dumbbell, GraduationCap };
+const ICON_MAP = { Eye, RotateCcw, ClipboardList, NotebookPen, MessageSquare, Target, RefreshCw, Layers, Dumbbell, GraduationCap, Trophy };
 
 // ─── ArjunText: formats Arjun's plain-text responses ─────────────────────────
 
@@ -519,7 +519,8 @@ function ChatPage() {
                 setActiveSession(mainSession.sessionType);
               }
               // No follow-up claim here either — same reasoning as above.
-              await fetchSessionMessages(mainSession.id);
+              const count = await fetchSessionMessages(mainSession.id);
+              if (count === 0) await claimWelcome(mainSession.id);
               sessionLoaded = true;
             }
           } else {
@@ -738,8 +739,27 @@ function ChatPage() {
         // Open at the most recent message, after layout settles.
         stickToBottomRef.current = true;
         scrollToLatest('auto');
+        return processed.length;
       }
     } catch { /* ignore */ }
+    return null;
+  }
+
+  // Arjun's welcome (founder, Dec 2026): for an athlete with no chat yet, the
+  // server writes Arjun's first message from their onboarding answers and
+  // Mind Challenge (fixed rules, no AI) and saves it once. Never blocks chat.
+  async function claimWelcome(sessionId) {
+    if (!sessionId || consentPending) return;
+    try {
+      const res = await apiFetch('/api/coach-welcome', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+        body: JSON.stringify({ chatSessionId: sessionId }),
+      });
+      if (!res.ok) return;
+      const data = await res.json().catch(() => ({}));
+      if (data.claimed) await fetchSessionMessages(sessionId);
+    } catch { /* never blocks chat */ }
   }
 
   // Claim the deterministic next-open prescription follow-up opener (PR-11).
@@ -815,11 +835,13 @@ function ChatPage() {
       if (existingSession.sessionType && existingSession.sessionType !== 'general') {
         setActiveSession(existingSession.sessionType);
       }
-      await fetchSessionMessages(existingSession.id);
+      const count = await fetchSessionMessages(existingSession.id);
+      if (count === 0) await claimWelcome(existingSession.id);
       await claimFollowUpOpener(existingSession.id);
       setShowStartScreen(false);
     } else {
       const id = await createSession('general', 'main');
+      await claimWelcome(id);
       await claimFollowUpOpener(id);
     }
   }
