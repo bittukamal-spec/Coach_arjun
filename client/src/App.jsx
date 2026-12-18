@@ -29,6 +29,7 @@ import DebriefRedirect from './pages/DebriefRedirect';
 import FocusLockGame from './pages/games/FocusLockGame';
 import ResetRallyGame from './pages/games/ResetRallyGame';
 import ForgotPasswordPage from './pages/ForgotPasswordPage';
+import DeleteAccountPage from './pages/DeleteAccountPage';
 import ResetPasswordPage from './pages/ResetPasswordPage';
 import GuardianConsentPage from './pages/GuardianConsentPage';
 import PricingPage from './pages/PricingPage';
@@ -117,6 +118,7 @@ function App() {
       <Route path="/refund" element={<NoPaymentsInPlayApp><RefundPage /></NoPaymentsInPlayApp>} />
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+      <Route path="/delete-account" element={<DeleteAccountPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
       <Route path="/guardian-consent" element={<GuardianConsentPage />} />
 

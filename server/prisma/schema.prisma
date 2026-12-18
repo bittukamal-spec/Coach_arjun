@@ -139,6 +139,7 @@ model User {
   checkIns               CheckIn[]
   memories               UserMemory[]
   passwordResets         PasswordResetToken[]
+  accountDeletionTokens  AccountDeletionToken[]
   achievements           UserAchievement[]
   drillCompletions       DrillCompletion[]
   debriefs               Debrief[]
@@ -305,6 +306,20 @@ model PasswordResetToken {
   expiresAt DateTime
   used      Boolean  @default(false)
   createdAt DateTime @default(now())
+}
+
+// Delete-account link (founder, Dec 2026; Google Play needs a web way to ask
+// for deletion). Emailed on request from /delete-account; one use, 24 hours.
+// Only the SHA-256 of the token is stored.
+model AccountDeletionToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
 }
 
 model MentalFitnessEntry {

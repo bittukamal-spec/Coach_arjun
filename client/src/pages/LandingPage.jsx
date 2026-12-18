@@ -434,6 +434,7 @@ function LandingPage() {
               <Link to="/terms#ai-child-safety" className="flex min-h-[36px] items-center">{t.footerChildSafety}</Link>
               {!playApp && <Link to="/refund" className="flex min-h-[36px] items-center">{t.footerRefund}</Link>}
               <Link to="/contact" className="flex min-h-[36px] items-center">{t.footerContact}</Link>
+              <Link to="/delete-account" className="flex min-h-[36px] items-center">{t.footerDelete}</Link>
             </nav>
           </div>
           <p className="mt-6 border-t border-inkblock/10 pt-5 text-[13px] text-inkblock/65">{t.copyright(new Date().getFullYear())}</p>
