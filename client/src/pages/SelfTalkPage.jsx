@@ -14,6 +14,7 @@ import { practiceHome } from '../utils/practiceReturn';
 import { introExamples } from '../i18n/sportExamples';
 import usePlan from '../hooks/usePlan';
 import ProLockedScreen from '../components/pro/ProLockedScreen';
+import { proStrings } from '../utils/storeApp';
 
 const TI = translations.en.toolIntro;
 
@@ -170,7 +171,7 @@ export default function SelfTalkPage() {
   const Header = ({ progress }) => <PracticeHeader onBack={goBack} progress={progress} />;
 
   // ── SCREEN 1: Learn ──────────────────────────────────────────────────────
-  if (trialFull) return <ProLockedScreen title={(translations[language] || translations.en).pro.cardsFullTitle} line={(translations[language] || translations.en).pro.cardsFullLine} />;
+  if (trialFull) return <ProLockedScreen title={proStrings(language).cardsFullTitle} line={proStrings(language).cardsFullLine} />;
 
   if (screen === 1) return (
     <PracticeIntro

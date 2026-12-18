@@ -14,6 +14,7 @@ import useInstallPrompt from '../hooks/useInstallPrompt';
 import ApplySheet from '../components/site/ApplySheet';
 import { pilotInviteOnly } from '../utils/pilotInvite';
 import { isInstalledApp } from '../hooks/useLaunchHold';
+import { isPlayApp } from '../utils/storeApp';
 
 // Real screenshots of the app with a demo athlete (scripts/site-screens.cjs).
 // `bg` = each screen's top colour, so the drawn status bar blends in.
@@ -109,6 +110,8 @@ function LandingPage() {
   // app" pop-up again (inside the installed app: straight to sign-up).
   const goSignup = () => navigate('/auth?tab=signup');
   const inviteOnly = pilotInviteOnly();
+  // Play Store app: no prices, plans or refund pages (payments are web-only).
+  const playApp = isPlayApp();
   const startFree = () => (inviteOnly ? setShowApply(true) : isInstalledApp() ? goSignup() : setShowInstall(true));
   const menuItem = 'flex min-h-[44px] w-full items-center rounded-xl px-3 text-left text-[15px] text-ink hover:bg-dark-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500';
 
@@ -380,9 +383,11 @@ function LandingPage() {
               <ArrowRight size={18} strokeWidth={2.6} aria-hidden="true" />
             </button>
             <p className="-mt-1 text-[14px] text-[#4A5273]" data-testid="site-no-card">{t.noCard}</p>
+            {!playApp && (
             <Link to="/premium" data-testid="site-premium-link" className="flex min-h-[44px] items-center px-2 text-[15px] underline underline-offset-4 rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500">
               {t.freeMore}
             </Link>
+            )}
           </div>
         </section>
 
@@ -391,7 +396,7 @@ function LandingPage() {
           <div className="mx-auto max-w-3xl px-5">
             <h2 className={`mb-4 ${H2}`}>{t.faqTitle}</h2>
             <ul className="space-y-2">
-              {t.faqs.map((f, i) => {
+              {(playApp ? t.faqs.filter(f => !f.payment) : t.faqs).map((f, i) => {
                 const open = openFaq === i;
                 return (
                   <li key={f.q} className="rounded-[18px] bg-dark-900">
@@ -427,7 +432,7 @@ function LandingPage() {
               <Link to="/privacy" className="flex min-h-[36px] items-center">{t.footerPrivacy}</Link>
               <Link to="/terms" className="flex min-h-[36px] items-center">{t.footerTerms}</Link>
               <Link to="/terms#ai-child-safety" className="flex min-h-[36px] items-center">{t.footerChildSafety}</Link>
-              <Link to="/refund" className="flex min-h-[36px] items-center">{t.footerRefund}</Link>
+              {!playApp && <Link to="/refund" className="flex min-h-[36px] items-center">{t.footerRefund}</Link>}
               <Link to="/contact" className="flex min-h-[36px] items-center">{t.footerContact}</Link>
             </nav>
           </div>

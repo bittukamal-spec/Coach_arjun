@@ -62,6 +62,13 @@ import ProtectedRoute from './components/ProtectedRoute';
 import BottomNav from './components/BottomNav';
 import AppUpdatePrompt from './components/AppUpdatePrompt';
 import { translations } from './i18n/translations';
+import { isPlayApp } from './utils/storeApp';
+
+// Play Store app (founder, Dec 2026): payments are on the website only, so the
+// plans, checkout and refund pages are never shown inside the Play app.
+function NoPaymentsInPlayApp({ children }) {
+  return isPlayApp() ? <Navigate to="/" replace /> : children;
+}
 
 function App() {
   const { loading, language, user } = useAuth();
@@ -102,12 +109,12 @@ function App() {
       <Route path="/" element={user ? <Navigate to="/dashboard" replace /> : <LandingPage />} />
       <Route path="/install" element={<InstallPage />} />
       <Route path="/auth" element={user ? <Navigate to="/dashboard" replace /> : <AuthPage />} />
-      <Route path="/premium" element={<PremiumPage />} />
-      <Route path="/pro" element={<PremiumPage />} />
-      <Route path="/plans" element={<PlansPage />} />
+      <Route path="/premium" element={<NoPaymentsInPlayApp><PremiumPage /></NoPaymentsInPlayApp>} />
+      <Route path="/pro" element={<NoPaymentsInPlayApp><PremiumPage /></NoPaymentsInPlayApp>} />
+      <Route path="/plans" element={<NoPaymentsInPlayApp><PlansPage /></NoPaymentsInPlayApp>} />
       <Route path="/privacy" element={<PrivacyPage />} />
       <Route path="/terms" element={<TermsPage />} />
-      <Route path="/refund" element={<RefundPage />} />
+      <Route path="/refund" element={<NoPaymentsInPlayApp><RefundPage /></NoPaymentsInPlayApp>} />
       <Route path="/contact" element={<ContactPage />} />
       <Route path="/forgot-password" element={<ForgotPasswordPage />} />
       <Route path="/reset-password" element={<ResetPasswordPage />} />
@@ -314,17 +321,17 @@ function App() {
       <Route
         path="/pricing"
         element={
-          <ProtectedRoute requireOnboarding={true}>
+          <NoPaymentsInPlayApp><ProtectedRoute requireOnboarding={true}>
             <PricingPage />
-          </ProtectedRoute>
+          </ProtectedRoute></NoPaymentsInPlayApp>
         }
       />
       <Route
         path="/payment-success"
         element={
-          <ProtectedRoute requireOnboarding={true}>
+          <NoPaymentsInPlayApp><ProtectedRoute requireOnboarding={true}>
             <PaymentSuccessPage />
-          </ProtectedRoute>
+          </ProtectedRoute></NoPaymentsInPlayApp>
         }
       />
 

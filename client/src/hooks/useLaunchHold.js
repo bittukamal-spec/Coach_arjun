@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { isPlayApp } from '../utils/storeApp';
 
 // Opening the installed app (home-screen icon) shows the Teer launch screen
 // for a moment (founder, Nov 2026: "no loading thing" when opening the app).
@@ -10,7 +11,7 @@ const SEEN_KEY = 'arjun_launch_seen';
 
 export function isInstalledApp() {
   try {
-    return window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    return isPlayApp() || window.matchMedia?.('(display-mode: standalone)').matches || window.navigator.standalone === true;
   } catch {
     return false;
   }

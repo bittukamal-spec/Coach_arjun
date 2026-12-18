@@ -9,6 +9,7 @@ import { markFromPath } from '../../utils/practiceReturn';
 import usePlan from '../../hooks/usePlan';
 import { lockedForTrial, TRIAL_PATH_CHAPTERS } from '../../utils/trialLock';
 import { ProLockBadge } from '../pro/GoProTag';
+import { isPlayApp, proStrings } from '../../utils/storeApp';
 import { translations } from '../../i18n/translations';
 
 // "Your path" on the Train tab: the chapters as a winding road, the current
@@ -23,7 +24,7 @@ export default function PathSection() {
   const navigate = useNavigate();
   // Free trial (Dec 2026): only Chapter 1 / Level 1 is open; the rest shows 🔒 Pro.
   const { locked: trialLocked } = usePlan();
-  const pro = (translations[language] || translations.en).pro || translations.en.pro;
+  const pro = proStrings(language);
   // The Mind Challenge card above shows when one can be played; the stats
   // mini card shows the rest of the time.
   const showStats = !!(mc?.latest && !mc.canTake);
@@ -65,7 +66,7 @@ export default function PathSection() {
           <span className="inline-flex items-center gap-1.5 rounded-full bg-sun px-3 py-1 text-[12px] font-extrabold text-inkblock"><Lock size={12} aria-hidden="true" />{pro.badge}</span>
           <p className="mt-3 text-[19px] font-extrabold leading-tight">{pro.unlockChapter}</p>
           <p className="mt-1 text-[14px] text-white/85">{pro.unlockChapterLine}</p>
-          <button type="button" onClick={() => navigate('/pricing')} className="mt-4 flex min-h-[56px] w-full items-center justify-center rounded-[18px] bg-sun text-[16px] font-extrabold text-inkblock focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">{pro.goPro}</button>
+          {!isPlayApp() && <button type="button" onClick={() => navigate('/pricing')} className="mt-4 flex min-h-[56px] w-full items-center justify-center rounded-[18px] bg-sun text-[16px] font-extrabold text-inkblock focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">{pro.goPro}</button>}
         </div>
       ) : !path.next ? (
         <div className="mt-3 rounded-[20px] bg-mint p-4 text-inkblock">
