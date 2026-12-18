@@ -2,12 +2,14 @@ import { useNavigate } from 'react-router-dom';
 import { Sparkles, Lock } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { translations } from '../../i18n/translations';
+import { isPlayApp } from '../../utils/storeApp';
 
 // Small sun "Go Pro" pill (founder, Dec 2026). Opens the Go Pro page.
 export function GoProTag({ className = '' }) {
   const navigate = useNavigate();
   const { language } = useAuth();
   const t = (translations[language] || translations.en).pro || translations.en.pro;
+  if (isPlayApp()) return null; // no buy buttons in the Play Store app
   return (
     <button
       type="button"

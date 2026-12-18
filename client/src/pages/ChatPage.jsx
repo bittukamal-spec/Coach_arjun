@@ -9,6 +9,7 @@ import { FocusArt } from '../components/visuals/TrainArt';
 import Teer from '../components/visuals/Teer';
 import ConsentBanner, { needsGuardianConsent } from '../components/ConsentBanner';
 import { parseArjunMessage, APP_TOOL_CONFIG } from '../utils/parseArjunMessage';
+import { isPlayApp } from '../utils/storeApp';
 import { shouldShowAiReminder, BREAK_REMINDER_MS } from '../utils/chatReminders';
 import { parseServerCardEvent, mergeUniqueServerCard } from '../utils/serverCardEvent';
 import RoutineProposalCard from '../components/coach/RoutineProposalCard';
@@ -368,6 +369,7 @@ function ArjunBubble({ message, isStreaming, revealedText }) {
 function ChatPage() {
   const { token, language, user } = useAuth();
   const consentPending = needsGuardianConsent(user);
+  const playApp = isPlayApp(); // Play Store app: no buy buttons
   const t = translations[language].chat;
   const hi = language === 'hi';
   const location = useLocation();
@@ -1463,18 +1465,20 @@ function ChatPage() {
               <Lock size={18} className="shrink-0" aria-hidden="true" />
               <p className="flex-1 text-sm leading-snug">
                 {dailyHit ? t.dailyLimitReached(dailyLimit) : t.limitReached}{' '}
-                <span className="text-white/85">{t.dailyLimitHint}</span>
+                {!playApp && <span className="text-white/85">{t.dailyLimitHint}</span>}
               </p>
+              {!playApp && (
               <button onClick={() => navigate('/pricing')} className="min-h-[44px] shrink-0 rounded-xl bg-sun px-4 text-sm font-extrabold text-inkblock focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">
                 {t.goPro}
               </button>
+              )}
             </div>
           )}
 
           {onTrial && !atLimit && (
             <p className="mb-2 text-center text-[12.5px] text-slt" data-testid="chat-left">
-              {t.messagesLeft(leftToday, dailyLimit)} ·{' '}
-              <button type="button" onClick={() => navigate('/pricing')} className="font-bold text-brand-500 underline underline-offset-2">{t.goPro}</button>
+              {t.messagesLeft(leftToday, dailyLimit)}
+              {!playApp && <>{' · '}<button type="button" onClick={() => navigate('/pricing')} className="font-bold text-brand-500 underline underline-offset-2">{t.goPro}</button></>}
             </p>
           )}
 

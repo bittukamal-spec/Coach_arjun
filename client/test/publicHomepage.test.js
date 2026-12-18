@@ -214,8 +214,9 @@ test('premium and plans pages lead to sign-up — no invented checkout', () => {
 // ── 5. Routes, footer and scope ─────────────────────────────────────────────
 
 test('App renders the website at /, and /premium and /plans are public', () => {
-  assert.match(app, /<Route path="\/premium" element=\{<PremiumPage \/>\} \/>/);
-  assert.match(app, /<Route path="\/plans" element=\{<PlansPage \/>\} \/>/);
+  // Public on the website; the Play Store app sends them Home (payments are web-only).
+  assert.match(app, /<Route path="\/premium" element=\{<NoPaymentsInPlayApp><PremiumPage \/><\/NoPaymentsInPlayApp>\} \/>/);
+  assert.match(app, /<Route path="\/plans" element=\{<NoPaymentsInPlayApp><PlansPage \/><\/NoPaymentsInPlayApp>\} \/>/);
   assert.match(app, /path="\/auth"/);
 });
 

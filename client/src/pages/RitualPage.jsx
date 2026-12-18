@@ -16,6 +16,7 @@ import RoutineRun from '../components/ritual/RoutineRun';
 import { practiceHome } from '../utils/practiceReturn';
 import { toolExamples, sportBlock } from '../i18n/sportExamples';
 import { GoProTag } from '../components/pro/GoProTag';
+import { proStrings } from '../utils/storeApp';
 
 // ─── Ritual rebuild (PR 3) — the athlete's saved routines. /ritual now reads
 // and writes /api/routines (up to 5 routines) instead of the legacy single
@@ -544,7 +545,7 @@ function DeleteConfirm({ t, deleting, error, onCancel, onConfirm }) {
 function RitualPage() {
   const { token, language, user } = useAuth();
   const t = translations[language].ritual;
-  const proT = (translations[language] || translations.en).pro || translations.en.pro;
+  const proT = proStrings(language);
 
   // view.name: loading | error | list | detail | build
   // view.id:   the routine shown (detail) or edited (build; null = new)

@@ -19,6 +19,16 @@ export const translations = {
       routinesFull: (n) => `Your free trial includes ${n} routines. Go Pro for up to 5.`,
       noteLocked: "Your free trial included Arjun's note on 3 resets. Go Pro to get one every time.",
       weeklyTrial: 'Your free trial includes your first weekly review. Go Pro for one every week.',
+      // Play Store app (founder, Dec 2026): payments live on the website only,
+      // so inside the Play app these say what's included, never "Go Pro".
+      playApp: {
+        unlockChapter: 'This is part of Arjun Pro',
+        unlockChapterLine: 'Your free trial includes Chapters 1 and 2.',
+        cardsFullLine: 'Your free trial includes 2 Self-Talk Cards.',
+        routinesFull: (n) => `Your free trial includes ${n} routines.`,
+        noteLocked: "Your free trial included Arjun's note on 3 resets.",
+        weeklyTrial: 'Your free trial includes your first weekly review.',
+      },
     },
     // ── Public website (Playbook redesign, Nov 2026). English only (Hindi UI
     // is off); pages fall back to translations.en.site. Prices live in
@@ -663,7 +673,7 @@ export const translations = {
         { q: 'Which sports?', a: 'Any sport. Arjun asks about your sport, position and level, and fits its advice to you.' },
         { q: 'Can I talk in Hinglish?', a: 'Yes. Write in English or Hinglish and Arjun replies the same way.' },
         { q: 'Is it free forever?', a: "It's free for now. We'll email you before that changes. Then you can choose a plan to keep everything, or keep using the free parts. Pressure Reset, Mental Routines and your Mind Journal stay free." },
-        { q: 'Can I cancel?', a: 'Yes, any time from your account. You keep Pro until the end of the period you paid for. See our Refund policy for refunds.' },
+        { q: 'Can I cancel?', a: 'Yes, any time from your account. You keep Pro until the end of the period you paid for. See our Refund policy for refunds.', payment: true },
       ],
       finalPhotoAlt: 'The Arjun app on a phone, showing the Mind Challenge: How strong is your mind game?',
       footerPrivacy: 'Privacy',

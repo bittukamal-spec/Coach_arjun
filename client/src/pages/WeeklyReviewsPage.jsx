@@ -7,6 +7,7 @@ import { translations } from '../i18n/translations';
 import { apiFetch } from '../api';
 import usePlan from '../hooks/usePlan';
 import { GoProTag } from '../components/pro/GoProTag';
+import { proStrings } from '../utils/storeApp';
 import { PageHeader, SectionLabel } from '../components/ui';
 
 // ─── Weekly Reviews — weekly coaching summaries OUTSIDE the live chat ────────
@@ -44,7 +45,7 @@ export default function WeeklyReviewsPage() {
 
   // Free trial (founder, Dec 2026): the first weekly review; Pro: every week.
   const { locked } = usePlan();
-  const proT = (translations[language] || translations.en).pro || translations.en.pro;
+  const proT = proStrings(language);
 
   useEffect(() => {
     apiFetch('/api/weekly-reports', { headers: { Authorization: `Bearer ${token}` } })

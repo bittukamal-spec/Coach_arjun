@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from 'react';
+import { isPlayApp } from '../utils/storeApp';
 import { useNavigate, useLocation, Link } from 'react-router-dom';
 import { PageHeader } from '../components/ui';
 import HelplineList from '../components/HelplineList';
@@ -451,9 +452,11 @@ function AccountPage({ view = 'main' }) {
                   {trialDaysRemaining === 0 ? t.trialEnded : t.trialDaysLeft(trialDaysRemaining)}
                 </span>
               </span>
+              {!isPlayApp() && (
               <button onClick={() => navigate('/pricing')} className="min-h-[44px] px-4 rounded-[14px] bg-sun text-inkblock text-[13px] font-extrabold" data-testid="account-go-pro">
                 {((translations[language] || translations.en).pro || translations.en.pro).goPro}
               </button>
+              )}
             </div>
           )}
         </section>
