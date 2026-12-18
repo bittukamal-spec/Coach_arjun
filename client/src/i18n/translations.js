@@ -34,6 +34,38 @@ export const translations = {
     // is off); pages fall back to translations.en.site. Prices live in
     // constants/plans.js, never in copy.
     // ── Forgot / reset password (Playbook redesign, Nov 2026) ──
+    // ── Delete your account without the app (founder, Dec 2026; Google Play
+    // requires a web page for this). Page: /delete-account.
+    deleteAccount: {
+      back: 'Back',
+      title: 'Delete your Arjun account',
+      sub: 'You can delete your account and everything in it at any time.',
+      inAppTitle: 'Have the app?',
+      inAppSteps: ['Open Arjun and tap the round button at the top.', 'Tap Settings.', 'Scroll to the bottom, tap Delete account, then type DELETE to confirm.'],
+      noAppTitle: "No app, or can't sign in?",
+      noAppLine: "Enter the email you signed up with. We'll email you a link to delete your account.",
+      emailLabel: 'Email',
+      emailPlaceholder: 'you@example.com',
+      send: 'Email me the link',
+      sending: 'Sending…',
+      whatTitle: 'What gets deleted',
+      whatLine: "Your account, your chats with Arjun, journal, routines, Self-Talk Cards, practice history and profile. It's deleted straight away and can't be undone. Backup copies are gone within 30 days.",
+      sentTitle: 'Check your email',
+      sentBody: (email) => `If an account uses ${email}, we've sent it a link to delete the account. The link works for 24 hours. Not in your inbox? Look in Promotions, Updates or Spam.`,
+      confirmTitle: 'Delete your account for good?',
+      confirmLine: "This deletes your account and everything in it. It can't be undone.",
+      confirmBtn: 'Yes, delete my account',
+      deleting: 'Deleting…',
+      keep: 'Keep my account',
+      checking: 'Checking your link…',
+      invalidTitle: 'This link has expired',
+      invalidLine: 'Links work once, for 24 hours. Ask for a new one.',
+      newLink: 'Ask for a new link',
+      doneTitle: 'Your account is deleted',
+      doneLine: "Everything is gone. We've sent you a confirmation email. Take care.",
+      home: 'Go to the website',
+      generic: 'Something went wrong. Please try again.',
+    },
     passwordHelp: {
       back: 'Back to sign in',
       forgotTitle: 'Forgot your password?',
@@ -680,6 +712,7 @@ export const translations = {
       footerTerms: 'Terms',
       footerRefund: 'Refund',
       footerContact: 'Contact',
+      footerDelete: 'Delete account',
       footerChildSafety: 'Child safety',
       copyright: (year) => `© ${year} Arjun · AI mental performance coaching`,
       // Free vs Pro page

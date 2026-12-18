@@ -96,6 +96,17 @@ app.use('/api/mind-challenge',  require('./routes/mindChallenge'));
 app.use('/api/prescriptions',   require('./routes/prescriptions'));
 app.use('/api/coach-welcome',   require('./routes/coachWelcome')());
 app.use('/api/pilot',           require('./routes/pilot'));
+{
+  // Public "delete my account" page (Google Play requirement, Dec 2026).
+  const { PrismaClient } = require('@prisma/client');
+  const { createAccountDeletionRouter } = require('./routes/accountDeletion');
+  const { deleteUserAccount } = require('./services/account/deleteAccount');
+  const { sendAccountDeletionLinkEmail } = require('./services/email');
+  const { authLimiter } = require('./middleware/rateLimits');
+  app.use('/api/account-deletion', createAccountDeletionRouter({
+    prisma: new PrismaClient(), sendLink: sendAccountDeletionLinkEmail, deleteAccount: deleteUserAccount, limiter: authLimiter,
+  }));
+}
 app.use('/api/founder',         require('./routes/founder'));
 app.use('/api/founder/auth',            require('./routes/founderAuth'));
 app.use('/api/founder/safety-events',   require('./routes/founderSafetyEvents'));

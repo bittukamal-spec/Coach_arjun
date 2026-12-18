@@ -269,7 +269,36 @@ async function sendPilotInviteEmail(toEmail, name, inviteUrl) {
   return result?.data || null;
 }
 
+// Delete-account link (founder, Dec 2026): requested on /delete-account by
+// someone who can't sign in. Opening the link asks once more, then deletes.
+async function sendAccountDeletionLinkEmail(toEmail, name, deleteUrl) {
+  const resend = getResend();
+  const firstName = escapeHtml(name ? name.trim().split(' ')[0] : 'there');
+  const result = await resend.emails.send({
+    from: `Arjun <${FROM}>`,
+    to: toEmail,
+    subject: 'Your request to delete your Arjun account',
+    text: [
+      `Hi ${name ? name.trim().split(' ')[0] : 'there'},`, '',
+      'Someone asked to delete the Arjun account that uses this email.',
+      'To delete it for good, open this link (it works for 24 hours):', deleteUrl, '',
+      "If you didn't ask for this, ignore this email. Your account stays as it is.",
+    ].join('\n'),
+    html: `
+      <div style="font-family: Arial, sans-serif; max-width: 480px; margin: 0 auto; padding: 32px 24px; background: #FFFFFF; color: #101533;">
+        <p style="font-size: 16px; line-height: 1.6; margin: 0 0 12px;">Hi ${firstName},</p>
+        <p style="font-size: 15px; line-height: 1.6; margin: 0 0 12px;">Someone asked to delete the Arjun account that uses this email.</p>
+        <p style="font-size: 15px; line-height: 1.6; margin: 0 0 24px; color: #4A5273;">To delete it for good, tap the button. The link works for 24 hours.</p>
+        <a href="${deleteUrl}" style="display: inline-block; background: #101533; color: #FFFFFF; text-decoration: none; padding: 14px 28px; border-radius: 14px; font-weight: 800; font-size: 15px;">Delete my account</a>
+        <p style="font-size: 14px; line-height: 1.6; margin: 24px 0 0; color: #4A5273;">If you didn't ask for this, ignore this email. Your account stays as it is.</p>
+      </div>
+    `,
+  });
+  if (result?.error) throw new Error(result.error.message || 'Email provider refused the email');
+}
+
 module.exports = {
+  sendAccountDeletionLinkEmail,
   sendPasswordResetEmail, sendWelcomeEmail, sendDeletionEmail, sendGuardianConsentEmail,
   sendContactEmail, sendRawEmail, escapeHtml, sendPilotInviteEmail,
 };

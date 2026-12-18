@@ -31,7 +31,7 @@ Read at the start of every session. Verified against the code on **2026-10-21** 
 - `server/src/services/safety/` — deterministic safety screen (`screenSafetyText`), `recordSafetyEvent`, fixed guidance (`safetyMessages.js`)
 - `server/src/middleware/requireGuardianConsent.js` — blocks coaching endpoints for under-18s until a guardian consents
 - `server/src/routes/auth.js:15` — `SAFE_SELECT` — user fields safe to return
-- `server/prisma/schema.prisma` — 42 models (additive changes only)
+- `server/prisma/schema.prisma` — 43 models (additive changes only)
 - `server/src/index.js` — all route mounts, CORS allowlist, starts the push scheduler
 - `client/src/App.jsx` — all routes + redirects of retired pages
 - `client/src/i18n/translations.js` — every UI string, EN + HI (~4,400 lines — grep the namespace first). `client/src/i18n/languages.js` — `HINDI_ENABLED` switch
@@ -40,7 +40,7 @@ Read at the start of every session. Verified against the code on **2026-10-21** 
 - `client/tailwind.config.js` / `client/src/index.css` — design tokens + theme system
 - `client/src/api.js` — `apiFetch()` returns the raw Response; always `.then(r => r.json())`
 
-## 4. DATABASE MODELS (42)
+## 4. DATABASE MODELS (43)
 
 Additive changes only — never drop/rename. User has 30 relations; all cascade on user delete except as noted.
 
@@ -48,7 +48,7 @@ Additive changes only — never drop/rename. User has 30 relations; all cascade 
 - **Coaching loop:** `UserCoachingState`, `CoachingCycle`, `Prescription`, `ActiveCoachingSelection` (Restrict FKs to cycle/prescription), `CurrentCoachingFocus`, `Plan`, `PlanSession`, `SkillProgress`
 - **Onboarding/profile:** `OnboardingSession`, `ActiveOnboardingSession`, `StartingPerformanceProfile`, `StartingProfileWording`
 - **Tools & records:** `MindJournalEntry`, `ToolReport`, `SelfTalkCard`, `BodyResetSession` (Pressure Reset), `Routine` + `RitualLegacyImport` (Ritual), `Debrief`, `GameSession`, `WeeklyReport`
-- **Safety & ops:** `PilotApplication` (invite-only pilot: name, email unique, age, sport, status pending/accepted/declined/joined, `inviteToken`; not linked to User), `SafetyEvent` (structured fields only, no message content; founder review status), `ProcessedWebhookEvent` (Razorpay dedup), `PilotCommunication` + `Target` + `Response`, `PushNotificationPreference`, `PushSubscription`, `FounderEmailCampaign`, `FounderEmailDelivery`
+- **Safety & ops:** `PilotApplication` (invite-only pilot: name, email unique, age, sport, status pending/accepted/declined/joined, `inviteToken`; not linked to User), `AccountDeletionToken` (Dec 2026: sha256 hash of the emailed one-use delete link, 24 h, cascade), `SafetyEvent` (structured fields only, no message content; founder review status), `ProcessedWebhookEvent` (Razorpay dedup), `PilotCommunication` + `Target` + `Response`, `PushNotificationPreference`, `PushSubscription`, `FounderEmailCampaign`, `FounderEmailDelivery`
 - **Learning path (Nov 2026):** `PathProgress` (one per athlete: chapter `order` JSON, `startedAt`; next match `nextMatchDay` "YYYY-MM-DD" India time + optional `nextMatchType` practice/league/tournament/selection/final, `lastMatchDay`, `lastMatchFeel` well/mixed/tough; `playPlan` Json {tool reset|rep|ritual, moment, cue?, at} — the if–then play plan, cleared by the match review), `PathStep` (finished steps: chapterKey × stepKey learn/practise/play/reflect, `outcome` helped/tried for play; unique per user+chapter+step; **levels** (Nov 2026): Level 1 uses the plain chapter key, Levels 2–3 are stored as `focus:2` / `focus:3` — `levelKey`/`parseLevelKey` in `pathConfig.js`, no schema change). Both cascade on user delete. `MindChallengeResult` (points + levels JSON per skill, `mindLevel`, investment `focusSkill`/`nextMatch`; one per 28 days; cascade).
 - **Legacy, still in schema:** `CheckIn`, `MentalFitnessEntry`, `UserAchievement`, `DrillCompletion` (no route writes `CheckIn`/`DrillCompletion` any more)
 - `Routine`: steps JSON `[{id,kind,instruction,cue,origin}]`, max 5 per user under a User-row lock (`services/routines/routineStore.js`). `RitualLegacyImport` keeps legacy `User.ritualName/ritualSteps` mirrored to the imported routine (Coach still reads those legacy fields).
@@ -92,6 +92,7 @@ Mounted in `server/src/index.js`. All need JWT (`authenticate` → `req.userId`)
 | `/api/coach-welcome` | POST {chatSessionId} | Arjun's welcome (founder, Dec 2026): for an athlete with no chat messages at all, writes Arjun's first message once from fixed rules (`services/coaching/welcomeMessage.js`: name, sport + role, focus goal, first signal, Mind Challenge strongest/build skill — or a nudge + `[APP:mind-challenge]` card), saved as an assistant Message under a User-row lock. No AI. Consent. Called by ChatPage only when the chat is empty |
 | `/api/contact` | POST | public, rate-limited |
 | `/api/pilot` | POST apply, GET invite/:token | public; apply rate-limited (`applyLimiter`), never reveals if the email applied before; invite = only accepted, unused invites |
+| `/api/account-deletion` | POST request {email}, POST check {token}, POST confirm {token} | public (Google Play's delete-account web page `/delete-account`, `pages/DeleteAccountPage.jsx`, strings `deleteAccount`); `authLimiter`; request always answers ok (never reveals if an email has an account) and emails a one-use 24 h link; confirm runs the same deletion as DELETE /api/auth/account (`services/account/deleteAccount.js`) |
 | `/api/founder/*` | auth (login/session), pulse, safety-events (list/get/review), pilot-overview, pilot-access (grant/revoke), pilot-applications (list/accept/decline), pilot-communications, email (athletes/test/send/list), push-test | **founder auth** (`founderAuthenticate`), not athlete JWT |
 | `/api/health` | GET | public |
 
@@ -188,7 +189,7 @@ Retired → redirects: `/bounce-back`, `/before-you-play`, `/games` → `/train`
 
 ## 12. DELETION RULES
 
-Full account deletion (`DELETE /api/auth/account`): read user → Razorpay cancel (best-effort) → delete Messages → ChatSessions → `user.delete()` (cascades) → audit log + confirmation email.
+Full account deletion (`DELETE /api/auth/account`): read user → Razorpay cancel (best-effort) → delete Messages → ChatSessions → `user.delete()` (cascades) → audit log + confirmation email. Shared code: `services/account/deleteAccount.js` (`deleteUserAccount`), also used by the web page `/delete-account` (no app / can't sign in: email → one-use 24 h link → confirm; Google Play's data-deletion URL `https://coacharjun.in/delete-account`).
 
 Selective deletion (`DELETE /api/user/data/:type`): 6 types — `chat-history`, `reflections` (Debrief), `mental-profile`, `cue-word`, `checkin-history` (MentalFitnessEntry **and** CheckIn), `routines` (all routines + legacy ritual, import marked so nothing is recreated). No selective option for ToolReport / SelfTalkCard / BodyResetSession / MindJournalEntry (Mind Journal has its own per-entry delete).
 

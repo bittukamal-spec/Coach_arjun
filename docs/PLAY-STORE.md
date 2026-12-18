@@ -33,7 +33,7 @@ normal Chrome is never affected. Test it in any browser: open
 | 4 | Send me the **SHA-256 fingerprint** from Play Console → *Setup → App signing* | I add `/.well-known/assetlinks.json` to the website. Without it the app shows a browser bar at the top |
 | 5 | **Closed test: at least 12 testers for 14 days** | Required for new personal accounts before going public. Your pilot athletes are perfect testers (they need Android + a Gmail) |
 | 6 | Fill in the store listing and forms | Privacy policy `https://coacharjun.in/privacy` · Target age **13+** (not a children's app) · Data safety (account info, chats, app activity; encrypted; deletable) · Content rating questionnaire · Ads: none |
-| 7 | **Account deletion link** (Play requires a web page to ask for deletion) | Not built yet — next small task |
+| 7 | **Account deletion link** (Play requires a web page to ask for deletion) | Done: `https://coacharjun.in/delete-account` — put this in Play Console's data-deletion field. Shows the in-app steps, and a form that emails a one-use link for people without the app |
 | 8 | Apply for **Production** after the 14-day test | Google reviews it (a few days) |
 
 ## Rules to keep
