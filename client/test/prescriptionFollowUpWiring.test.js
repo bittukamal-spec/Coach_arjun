@@ -61,11 +61,12 @@ test('ChatPage: clicking Continue (handleContinueMain) triggers exactly one clai
 
   const existingSessionMatches = body.match(/claimFollowUpOpener\(existingSession\.id\)/g) || [];
   assert.equal(existingSessionMatches.length, 1, 'exactly one claim call for the existing-session branch');
-  assert.match(body, /await fetchSessionMessages\(existingSession\.id\);\s*\n\s*await claimFollowUpOpener\(existingSession\.id\);/);
+  // Arjun's welcome (Dec 2026) may run first, only for an empty chat.
+  assert.match(body, /const count = await fetchSessionMessages\(existingSession\.id\);\s*\n\s*if \(count === 0\) await claimWelcome\(existingSession\.id\);\s*\n\s*await claimFollowUpOpener\(existingSession\.id\);/);
 
   const newSessionMatches = body.match(/claimFollowUpOpener\(id\)/g) || [];
   assert.equal(newSessionMatches.length, 1, 'exactly one claim call for the freshly-created-session branch');
-  assert.match(body, /const id = await createSession\('general', 'main'\);\s*\n\s*await claimFollowUpOpener\(id\);/);
+  assert.match(body, /const id = await createSession\('general', 'main'\);\s*\n\s*await claimWelcome\(id\);\s*\n\s*await claimFollowUpOpener\(id\);/);
 });
 
 test('ChatPage: claimFollowUpOpener is never referenced inside the entry-choice screen JSX render', () => {

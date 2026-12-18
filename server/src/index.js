@@ -94,6 +94,7 @@ app.use('/api/playbook',        require('./routes/playbook'));
 app.use('/api/path',            require('./routes/path'));
 app.use('/api/mind-challenge',  require('./routes/mindChallenge'));
 app.use('/api/prescriptions',   require('./routes/prescriptions'));
+app.use('/api/coach-welcome',   require('./routes/coachWelcome')());
 app.use('/api/pilot',           require('./routes/pilot'));
 app.use('/api/founder',         require('./routes/founder'));
 app.use('/api/founder/auth',            require('./routes/founderAuth'));
