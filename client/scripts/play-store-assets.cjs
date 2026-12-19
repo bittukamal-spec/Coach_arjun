@@ -101,7 +101,7 @@ async function main() {
     h1{font-size:92px;font-weight:800;letter-spacing:-2px}
     p{font-size:40px;font-weight:700;line-height:1.2;margin-top:10px}
     span{display:inline-block;margin-top:30px;background:#FFC629;color:#101533;font-size:24px;font-weight:700;padding:12px 24px;border-radius:999px}
-  </style></head><body><div class="glow"></div><img src="${teer}"><div class="txt"><h1>Arjun</h1><p>Your mental coach<br>for sport</p><span>For young Indian athletes</span></div></body></html>`);
+  </style></head><body><div class="glow"></div><img src="${teer}"><div class="txt"><h1>Arjun</h1><p>Your mental coach<br>for sport</p><span>For athletes in every sport</span></div></body></html>`);
   await fg.evaluate(() => document.fonts.ready);
   await fg.waitForTimeout(400);
   await fg.screenshot({ path: path.join(OUT, 'feature-graphic.png') });

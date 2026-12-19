@@ -15,12 +15,12 @@ Arjun: Mental Coach for Sport
 
 **Short description** (80 max)
 ```
-AI mental coach for young athletes. Stay calm, focused and confident in matches.
+AI mental coach for athletes. Stay calm, focused and confident in every match.
 ```
 
 **Full description** (4,000 max)
 ```
-Arjun is a mental coach in your pocket for young athletes in India.
+Arjun is a mental coach in your pocket for athletes.
 
 Talent gets you selected. Your mind decides how you play when it matters. Arjun helps you handle nerves before a big match, stay focused under pressure and bounce back after mistakes, with short practices you can use in training and in the game.
 
@@ -43,7 +43,7 @@ Answer a few quick questions and play a short focus game to see your mind streng
 MATCH DAY READY
 Add your next match. Arjun helps you prepare the day before and asks how it went afterwards, so every match teaches you something.
 
-MADE FOR INDIAN ATHLETES
+MADE FOR YOUR SPORT
 Cricket, football, badminton, hockey, kabaddi, tennis, athletics and more. Examples in your own sport, written the way you talk.
 
 SAFE AND PRIVATE
