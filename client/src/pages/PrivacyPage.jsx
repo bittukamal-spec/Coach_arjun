@@ -2,6 +2,12 @@ import { useNavigate } from 'react-router-dom';
 import { LegalSection, LegalHeader, LegalTitle, InShort } from '../components/site/LegalBits';
 
 
+const CONTACT_EMAIL = 'support@coacharjun.in';
+
+function EmailLink() {
+  return <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-400 hover:text-brand-700 underline underline-offset-2">{CONTACT_EMAIL}</a>;
+}
+
 function PrivacyPage() {
   const navigate = useNavigate();
   return (
@@ -9,7 +15,7 @@ function PrivacyPage() {
       <LegalHeader />
 
       <main className="mx-auto max-w-3xl px-5 pb-16 pt-3">
-        <LegalTitle title="Privacy Policy" updated="Last updated: 26 August 2026" />
+        <LegalTitle title="Privacy Policy" updated="Last updated: 19 December 2026" />
 
         {/* Plain-language summary (founder-approved Nov 2026). */}
         <InShort points={[
@@ -19,84 +25,108 @@ function PrivacyPage() {
         ]} />
 
         <LegalSection title="1. Who we are">
-          <p>Arjun is an AI mental performance coaching service operated by Prabhanshu Kamal ("we", "us", "our"). Our contact email is <a href="mailto:kamal.prabhanshu@outlook.com" className="text-brand-400 hover:text-brand-700 underline underline-offset-2">kamal.prabhanshu@outlook.com</a>.</p>
-          <p>This Privacy Policy explains how we collect, use, and protect your personal data when you use Arjun at <strong className="text-ink">coacharjun.in</strong>.</p>
+          <p>Arjun is an AI mental performance coaching service operated by Prabhanshu Kamal ("we", "us", "our"). Our contact email is <EmailLink />.</p>
+          <p>This Privacy Policy explains how we collect, use, and protect your personal data when you use Arjun on our website <strong className="text-ink">coacharjun.in</strong> or in the Arjun app.</p>
         </LegalSection>
 
         <LegalSection title="2. What data we collect">
-          <p><strong className="text-ink">Account data:</strong> Your name, email address, and password (stored as a secure hash — we never see your actual password).</p>
-          <p><strong className="text-ink">Profile data:</strong> Your sport, competition level, experience level, primary mental challenge, and goals — information you provide during onboarding to personalize coaching.</p>
-          <p><strong className="text-ink">Check-in data:</strong> Daily mood, focus, and confidence ratings (1–5 scale) and optional written reflections you submit.</p>
-          <p><strong className="text-ink">Coaching conversations:</strong> Messages you exchange with Arjun. These are stored to maintain conversation context and allow Arjun to remember important things about you over time.</p>
-          <p><strong className="text-ink">Usage data:</strong> Your login timestamps and app activity (streaks, check-in dates). We do not use third-party analytics.</p>
+          <p><strong className="text-ink">Account data:</strong> Your name, email address, date of birth (to check your age), and password (stored as a secure hash — we never see your actual password). If you are under 18, we also collect your parent or guardian's email address so they can give consent.</p>
+          <p><strong className="text-ink">Application data:</strong> If you apply for a spot before you have an account, we collect your name, email address, age, and sport so we can send you an invite.</p>
+          <p><strong className="text-ink">Profile data:</strong> Information you give during onboarding and later in your profile: your sport and role, competition level, the situation you want help with, how pressure shows up for you, where pressure comes from, what already helps you, when you usually train, and your next match day.</p>
+          <p><strong className="text-ink">Mind Challenge results:</strong> Your scores and the skill levels worked out from them.</p>
+          <p><strong className="text-ink">Coaching conversations:</strong> Messages you exchange with Arjun, and short notes Arjun saves about you (for example, your sport or what helped last time). These are stored to keep the conversation going and so Arjun can remember important things about you over time.</p>
+          <p><strong className="text-ink">What you create in the tools:</strong> Mind Journal entries, Pressure Reset sessions (including how tense you felt before and after), Mental Routines, Self-Talk Cards, your training plan progress, practice results, and weekly reviews.</p>
+          <p><strong className="text-ink">Safety checks:</strong> If something you write shows signs of a crisis, Arjun shows you helplines. We record that this check happened (the type of check, the time and where in the app), but not your message, so we can review it.</p>
+          <p><strong className="text-ink">Usage data:</strong> When you last signed in and used the app, and which practices you completed. We do not use third-party analytics or advertising tools.</p>
+          <p><strong className="text-ink">Payment data:</strong> Payments are handled by Razorpay on our website. We store your subscription status and Razorpay subscription ID. We never see or store your card or bank details. The Arjun app on Google Play does not take payments.</p>
+          <p><strong className="text-ink">Messages to us:</strong> If you use our contact form or email us, we keep what you send so we can reply.</p>
         </LegalSection>
 
         <LegalSection title="3. How we use your data">
           <p>We use your data for the following purposes:</p>
           <ul className="list-disc list-inside space-y-2 ml-2">
             <li>To provide personalized AI mental performance coaching through Arjun</li>
-            <li>To track your progress and show you trends over time</li>
-            <li>To send you transactional emails (welcome email, password reset)</li>
+            <li>To build your training plan and show you your progress over time</li>
+            <li>To keep athletes safe, including asking a parent or guardian for consent for athletes under 18</li>
+            <li>To send you emails you need (invite, welcome, consent, password reset, account deletion) and reminders you turn on</li>
             <li>To maintain your account and authenticate you securely</li>
           </ul>
           <p>We do <strong className="text-ink">not</strong> use your data for advertising, sell it to third parties, or use it to train AI models.</p>
         </LegalSection>
 
         <LegalSection title="4. AI processing — important disclosure">
-          <p>Arjun's coaching responses are generated by <strong className="text-ink">Claude</strong>, an AI model made by <strong className="text-ink">Anthropic, PBC</strong> (anthropic.com). When you send a message to Arjun, your message and relevant context from your profile and check-ins are sent to Anthropic's API to generate a response.</p>
+          <p>Arjun's coaching responses are generated by <strong className="text-ink">Claude</strong>, an AI model made by <strong className="text-ink">Anthropic, PBC</strong> (anthropic.com). When you send a message to Arjun, or use a feature where Arjun writes something for you (for example, a review of your journal entry, Self-Talk Cards, routine suggestions, or your weekly review), what you wrote and relevant context from your profile and recent practice are sent to Anthropic's API to generate a response.</p>
           <p>Anthropic's data processing is governed by their <strong className="text-ink">API usage policy</strong>. Anthropic does not use API inputs and outputs to train their models by default.</p>
-          <p>Your coaching conversations are processed on Anthropic's servers, which may be located outside India.</p>
+          <p>This processing happens on Anthropic's servers, which may be located outside India.</p>
         </LegalSection>
 
-        <LegalSection title="5. Data storage and security">
-          <p>Your data is stored in a PostgreSQL database hosted by <strong className="text-ink">Railway</strong> (railway.app), a cloud infrastructure provider. Railway's servers are located in the United States.</p>
+        <LegalSection title="5. Who helps us run Arjun">
+          <p>We share data only with the service providers we need to run Arjun, and only for that purpose:</p>
+          <ul className="list-disc list-inside space-y-2 ml-2">
+            <li><strong className="text-ink">Anthropic</strong> — writes Arjun's replies (see section 4)</li>
+            <li><strong className="text-ink">Railway</strong> — hosts our server and database</li>
+            <li><strong className="text-ink">Vercel</strong> — hosts our website and app</li>
+            <li><strong className="text-ink">Resend</strong> — sends our emails</li>
+            <li><strong className="text-ink">Razorpay</strong> — handles payments on our website</li>
+            <li>Your browser or phone's push service — delivers reminders, if you turn them on</li>
+          </ul>
+        </LegalSection>
+
+        <LegalSection title="6. Data storage and security">
+          <p>Your data is stored in a PostgreSQL database hosted by <strong className="text-ink">Railway</strong> (railway.app), a cloud infrastructure provider. Its servers may be located outside India.</p>
           <p>We protect your data using:</p>
           <ul className="list-disc list-inside space-y-1 ml-2">
             <li>Encrypted HTTPS connections (TLS) for all data in transit</li>
             <li>Bcrypt hashing for passwords (we cannot see your password)</li>
-            <li>JWT tokens with expiry for session management</li>
+            <li>Login tokens that expire</li>
           </ul>
         </LegalSection>
 
-        <LegalSection title="6. Your rights under India's DPDP Act 2023">
+        <LegalSection title="7. Your rights under India's DPDP Act 2023">
           <p>Under the Digital Personal Data Protection Act, 2023, you have the right to:</p>
           <ul className="list-disc list-inside space-y-2 ml-2">
             <li><strong className="text-ink">Access:</strong> Request a copy of the personal data we hold about you</li>
-            <li><strong className="text-ink">Correction:</strong> Ask us to correct inaccurate data</li>
-            <li><strong className="text-ink">Erasure:</strong> Delete your account and all associated data at any time from Settings → Account → Delete Account</li>
+            <li><strong className="text-ink">Correction:</strong> Ask us to correct inaccurate data. You can also change your profile answers in the app</li>
+            <li><strong className="text-ink">Erasure:</strong> Delete your account and all associated data at any time (see section 8)</li>
             <li><strong className="text-ink">Grievance:</strong> Raise a complaint about how we handle your data</li>
           </ul>
-          <p>To exercise any of these rights, email us at <a href="mailto:kamal.prabhanshu@outlook.com" className="text-brand-400 hover:text-brand-700 underline underline-offset-2">kamal.prabhanshu@outlook.com</a>. We will respond within 30 days.</p>
+          <p>To exercise any of these rights, email us at <EmailLink />. We will respond within 30 days.</p>
         </LegalSection>
 
-        <LegalSection title="7. Data retention">
-          <p>We retain your data for as long as your account is active. If you delete your account, all your data — including check-ins, coaching conversations, memories, and achievements — is permanently deleted within 24 hours.</p>
-          <p>We do not keep backups of deleted accounts beyond 30 days.</p>
+        <LegalSection title="8. Deleting your data">
+          <p><strong className="text-ink">In the app:</strong> tap the round button at the top, then Settings → Delete account, and type DELETE to confirm. In Settings you can also delete parts of your data, such as your chat history or your routines, and keep your account.</p>
+          <p><strong className="text-ink">Without the app:</strong> go to <a href="/delete-account" className="text-brand-400 hover:text-brand-700 underline underline-offset-2">coacharjun.in/delete-account</a>, enter the email you signed up with, and tap the link we email you.</p>
+          <p>When you delete your account, everything linked to it — your profile, coaching conversations, journal entries, routines, cards, practice history, and saved notes — is deleted straight away. It cannot be undone.</p>
         </LegalSection>
 
-        <LegalSection title="8. Minors">
-          <p>Arjun is available to users aged <strong className="text-ink">13 and above</strong>. Users under 18 should have parental awareness before using the service. We do not knowingly collect data from children under 13. If you believe a child under 13 has created an account, contact us immediately.</p>
+        <LegalSection title="9. Data retention">
+          <p>We retain your data for as long as your account is active, or until you delete it. Backup copies of deleted data are gone within 30 days.</p>
+          <p>If you applied for a spot but did not create an account, email us and we will delete your application.</p>
         </LegalSection>
 
-        <LegalSection title="9. Cookies and local storage">
-          <p>We do not use cookies. We use your browser's <strong className="text-ink">localStorage</strong> to store your login token and language preference. This data stays on your device and is not sent to any third party.</p>
+        <LegalSection title="10. Minors">
+          <p>Arjun is available to users aged <strong className="text-ink">13 and above</strong>. You must give your date of birth when you sign up, and we do not create accounts for anyone under 13. If you are under 18, we email your parent or guardian, and Arjun's coaching tools stay locked until they give consent. If you believe a child under 13 has created an account, contact us immediately.</p>
         </LegalSection>
 
-        <LegalSection title="10. Push notifications">
-          <p>Push notifications are <strong className="text-ink">optional</strong> and off by default. We only ever ask your browser for notification permission after you turn the Push notifications toggle on in Account settings — never automatically.</p>
-          <p>When enabled, Arjun sends one short, performance-focused reminder per day, around a fixed time we set (for example, a nudge to take a couple of minutes for a mental rep) — never more than one per day. Notification text never contains your journal entries, coaching conversations, reflections, or any inferred mental or emotional state — it is always generic, non-personal reminder copy.</p>
-          <p>To deliver notifications, we store a technical push subscription identifier for your device (provided by your browser), along with your local timezone. This is used only to schedule and deliver your own reminders, never shared with third parties beyond the standard push delivery service your browser uses (e.g. your browser vendor's push service), and never used for advertising.</p>
-          <p>You can turn notifications off at any time from Account settings, or by changing notification permissions in your browser or device settings. Athletes under 18 need parent or guardian consent (the same consent already required to use Arjun's coaching tools) before notifications can be enabled.</p>
+        <LegalSection title="11. Cookies and local storage">
+          <p>We do not use cookies. We use your browser's <strong className="text-ink">localStorage</strong> to store your login token and app settings (such as your theme and language). This data stays on your device and is not sent to any third party.</p>
         </LegalSection>
 
-        <LegalSection title="11. Changes to this policy">
+        <LegalSection title="12. Push notifications">
+          <p>Push notifications are <strong className="text-ink">optional</strong> and off by default. We only ever ask for notification permission after you turn the Push notifications toggle on in Settings — never automatically.</p>
+          <p>When enabled, Arjun sends at most one short, performance-focused reminder per day, around the time you usually train (for example, a nudge before your match or to take a couple of minutes for a mental rep). Notification text never contains your journal entries, coaching conversations, reflections, or any inferred mental or emotional state — it is always fixed, non-personal reminder copy.</p>
+          <p>To deliver notifications, we store a technical push subscription identifier for your device (provided by your browser or phone), along with your local timezone. This is used only to schedule and deliver your own reminders, never shared with third parties beyond the standard push delivery service your device uses, and never used for advertising.</p>
+          <p>You can turn notifications off at any time from Settings, or by changing notification permissions in your browser or device settings. Athletes under 18 need parent or guardian consent (the same consent already required to use Arjun's coaching tools) before notifications can be enabled.</p>
+        </LegalSection>
+
+        <LegalSection title="13. Changes to this policy">
           <p>If we make significant changes to this policy, we will notify you by email or by showing a notice in the app. Continued use of Arjun after changes means you accept the updated policy.</p>
         </LegalSection>
 
-        <LegalSection title="12. Contact and grievances">
+        <LegalSection title="14. Contact and grievances">
           <p>Data Controller / Grievance Officer:<br />
           <strong className="text-ink">Prabhanshu Kamal</strong><br />
-          Email: <a href="mailto:kamal.prabhanshu@outlook.com" className="text-brand-400 hover:text-brand-700 underline underline-offset-2">kamal.prabhanshu@outlook.com</a><br />
+          Email: <EmailLink /><br />
           Response time: within 30 days</p>
         </LegalSection>
       </main>
