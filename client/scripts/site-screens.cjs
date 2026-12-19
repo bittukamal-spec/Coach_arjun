@@ -143,4 +143,6 @@ async function main() {
   await shot('challenge', '/mind-challenge', 'aarav', { '/api/mind-challenge': { latest: null, previous: null, nextAt: null, canTake: true } });
   await browser.close();
 }
-main().catch(e => { console.error(e); process.exit(1); });
+// The Play Store pack (scripts/play-store-assets.cjs) reuses this demo data.
+module.exports = { DEMO, CHAT, PEOPLE, FOOTBALL_CHAT, TENNIS_CARDS };
+if (require.main === module) main().catch(e => { console.error(e); process.exit(1); });
